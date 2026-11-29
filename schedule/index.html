@@ -199,7 +199,8 @@ function blockParts(d){const ds=pd(d).getTime(),de=ds+864e5,out=[];for(const b o
  const cap=Math.max(0,24-(+S.settings.sleep||0)),tot=sum(out.map(x=>x.h));if(tot>cap)out.forEach(x=>x.h*=cap/tot);return out}
 const blockH=d=>sum(blockParts(d).map(x=>x.h));
 const fullBlock=d=>blockH(d)>=Math.min(12,Math.max(0,24-(+S.settings.sleep||0))-0.05);
-function raw(i){const d=add(today(),i);let b=baseH(d),f=Math.min((fullBlock(d)?0:fixedH(d))+blockH(d),b),k=i===0?frac():1;return{d,b:b*k,f:f*k,c0:Math.max(0,b-f)*k,wt:Math.max(0,b-f)>0?k:0}}
+/* fixed blocks always count in full; every working day carries its share of ongoing work, even when fixed blocks already fill it */
+function raw(i){const d=add(today(),i),fb=fullBlock(d);let b=baseH(d),f=(fb?0:fixedH(d))+blockH(d),k=i===0?frac():1;return{d,b:b*k,f:f*k,c0:Math.max(0,b-f)*k,wt:b>0&&!fb?k:0}}
 /* ongoing projects with a target: hours left divided evenly over the workable days left, recomputed every day */
 let OGP={};
 let MIG=false;
