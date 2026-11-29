@@ -76,6 +76,7 @@
       <a href="/resume/">Résumé</a>
       <a href="/cv/">CV</a>
       <a href="/ecs1100/">ECS 1100</a>
+      <a href="/schedule/">My Schedule</a>
       <div class="nav-drop">
         <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="tools-menu"><span class="spark" aria-hidden="true">✦</span> Tools I made</button>
         <div class="nav-drop-menu" id="tools-menu" hidden>
@@ -198,6 +199,20 @@
     <div class="stat"><b>120+</b><span>Field design faults found and resolved</span></div>
     <div class="stat"><b>~30,000</b><span>Man-hours saved on refinery projects</span></div>
   </div>
+</section>
+
+<section class="wrap kp-now-wrap" aria-label="Today on the schedule">
+  <a class="kp-now" href="/schedule/">
+    <span class="kp-live" aria-hidden="true"></span>
+    <b class="kp-clock" id="kpClock">--:--:--</b>
+    <span class="kp-date" id="kpDate"></span>
+    <span class="kp-dot" aria-hidden="true">·</span>
+    <span id="kpTaken">Reading today's schedule</span>
+    <span class="kp-dot" aria-hidden="true">·</span>
+    <span id="kpSleep"></span>
+    <span class="kp-go">My Schedule &rarr;</span>
+  </a>
+  <iframe id="kpFrame" src="/schedule/?embed=1" title="Schedule data" aria-hidden="true" tabindex="-1" loading="eager" style="display:none"></iframe>
 </section>
 
 <section id="focus" class="wrap">
@@ -424,6 +439,7 @@
       <a href="/resume/">Résumé</a>
       <a href="/cv/">CV</a>
       <a href="/ecs1100/">ECS 1100</a>
+      <a href="/schedule/">My Schedule</a>
       <a href="https://www.linkedin.com/in/musa314/" rel="me">LinkedIn</a>
       <a href="https://scholar.google.com/citations?user=M83P0KoAAAAJ&amp;hl=en" rel="me">Scholar</a>
       <a href="mailto:musa314@utdallas.edu">Email</a>
@@ -547,6 +563,26 @@
     }
   });
   window.addEventListener('resize', function () { if (!menu.hidden) place(); });
+})();
+</script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const hrs = x => (Math.round(x * 10) / 10).toString().replace(/\.0$/, '') + 'h';
+  const tick = () => {
+    const n = new Date(); let h = n.getHours(); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12;
+    $('kpClock').textContent = h + ':' + pad(n.getMinutes()) + ':' + pad(n.getSeconds()) + ' ' + ap;
+    $('kpDate').textContent = DAYS[n.getDay()] + ', ' + MON[n.getMonth()] + ' ' + n.getDate();
+  };
+  tick(); setInterval(tick, 1000);
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !e.data || e.data.type !== 'kp-plate') return;
+    const d = e.data, sleep = Math.max(0, d.sleep), short = d.sleep < d.target - 0.05;
+    $('kpTaken').textContent = hrs(d.taken) + ' of KP\'s 24 hours taken today';
+    $('kpSleep').textContent = d.sleep < 0 ? 'no sleep possible tonight' : hrs(sleep) + ' left for sleep';
+    $('kpSleep').classList.toggle('kp-short', short);
+  });
 })();
 </script>
 </body>

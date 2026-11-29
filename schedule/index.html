@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KP's Schedule</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<meta name="description" content="Musa Ibne Mannan's live schedule: how full each day, week and month is, work against a 40 hour limit, and how much sleep is left.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://musamannan.com/schedule/">
+<script src="config.js"></script>
+<style>
+/* VOICE: calm and direct, a personal ledger of hours, no pep talk
+   IDEA: a dinner plate; every request gets served onto it until there is no room left
+   PICTURE: this week drawn as a plate: fixed blocks, owed work, bare plate is free room, orange spill is overflow
+   COLOUR and TYPE: white ceramic with cobalt glaze, one orange for overflow (blue/orange stays readable for colorblind eyes); Source Serif 4 + Inter, matching musamannan.com
+   LAYOUT: plate beside the numbers and the "can I take this" checker, then 14-day plan, commitments, sleep, setup */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#121a2e,#e9edf7);--mut:light-dark(#5b6478,#98a2ba);--co:light-dark(#1f43b8,#7593f2);--mid:light-dark(#a9bbee,#2f467f);--og:light-dark(#5b7bd6,#5470c9);--pale:light-dark(#eef2fb,#18213a);--rule:light-dark(#dbe1ec,#28324c);--or:light-dark(#d9650a,#f39a3d);--card:light-dark(#f7f9fd,#121a2d);--plate:light-dark(#ffffff,#1a2340);--rim:light-dark(#e3e9f6,#253055);--slp:light-dark(#8d95a8,#55607a);--glare:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:'Source Serif 4',Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.sub{color:var(--mut);margin:6px 0 0}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+#save{font-size:13px;color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;font-size:14px;white-space:nowrap}nav a:hover{background:var(--pale)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.platefig{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:520/460}.platefig svg{width:100%;height:100%;display:block;overflow:visible}
+.pp{cursor:pointer}.pp.hl{filter:drop-shadow(0 0 4px var(--ink))}
+#tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;max-width:240px;line-height:1.35}#tip b{display:block;font-size:15px}
+#plist{list-style:none;margin:10px auto 0;padding:0;max-width:520px}#plist li{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-bottom:1px solid var(--rule);font-size:14px;border-radius:6px}#plist li.hl{background:var(--pale)}#plist b{white-space:nowrap}
+.wtog{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.wtog button[aria-pressed=false]{background:transparent;color:var(--co)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:14px;margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font:600 clamp(24px,3vw,32px)/1.1 'Source Serif 4',Georgia,serif;white-space:nowrap}.stat span{font-size:13px;color:var(--mut)}
+.stat.warn b{color:var(--or)}
+.check{margin-top:16px;border:2px solid var(--co);border-radius:14px;padding:16px}
+.check h3{margin:0 0 8px;font-size:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:9px 10px;min-height:44px}
+input[type=number]{width:96px}input[type=checkbox]{min-height:auto;width:20px;height:20px}
+button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--co);background:var(--co);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--co)}button.sm{min-height:36px;padding:0 10px;font-size:14px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+#verdict{margin-top:12px;font-size:16px}#verdict .no{color:var(--or);font-weight:600}#verdict .yes{color:var(--co);font-weight:600}
+.alt{background:var(--pale)}
+.days{display:grid;gap:8px;margin-top:14px}
+.day{display:grid;grid-template-columns:86px minmax(0,1fr) 92px;gap:12px;align-items:center}
+.day .lb{font-size:14px;font-weight:500;white-space:nowrap}.day .lb.t{color:var(--co)}
+.track{height:22px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);display:flex;overflow:hidden}
+.track i{display:block;height:100%}.fx{background:var(--co)}.wk{background:var(--mid)}.ogb{background:repeating-linear-gradient(135deg,var(--og) 0 5px,var(--plate) 5px 8px)}
+.hide{display:none!important}
+nav.site{border-bottom:1px solid var(--rule);background:var(--bg)}.sitebar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}.brand{font-weight:700;color:var(--ink);text-decoration:none}.brand:hover{color:var(--co)}.crumb{color:var(--mut);font-size:14px}.crumb::before{content:"/";margin-right:12px;color:var(--rule)}.sitebar .sp{flex:1}.mode{font-size:13px;color:var(--mut)}body:not(.ro) .mode{color:var(--co);font-weight:600}
+body.ro .form,body.ro #taskF,body.ro .acts,body.ro #setup,body.ro button[data-a]:not(.chip),body.ro #eDel,body.ro #sleepF,body.ro #doneList .acts{display:none!important}
+body.ro .chip,body.ro .lnk,body.ro .wtg,body.ro #plist li{pointer-events:none}body.ro .lnk{text-decoration:none}body.ro .wtg input{opacity:.7}
+body.ro a[href="#setup"]{display:none}.ppb{background:repeating-linear-gradient(135deg,var(--mut) 0 5px,var(--plate) 5px 8px)}.wtg{display:inline-flex;flex-direction:row;align-items:center;gap:5px;font-size:13px;color:var(--mut);margin-left:6px;cursor:pointer;white-space:nowrap;vertical-align:middle}.wtg input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--co)}.pchip{border-color:var(--mut)}.pnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}.pnav button{min-width:44px;font-size:20px}.pnav button:disabled{opacity:.35;cursor:default}
+.wbar{height:8px;border-radius:4px;background:var(--pale);overflow:hidden;margin-top:4px;min-width:90px}.wbar i{display:block;height:100%;background:var(--co)}.rtb{background:radial-gradient(circle,var(--plate) 1.3px,transparent 1.6px) 0 0/5px 5px,color-mix(in srgb,var(--co) 60%,var(--plate))}.slb{background:var(--mut)}.rob{background:radial-gradient(circle,var(--ink) 1.2px,transparent 1.5px) 0 0/5px 5px,color-mix(in srgb,var(--mut) 30%,var(--plate))}
+.d24{margin-top:16px;border:1px solid var(--rule);border-radius:14px;padding:16px}.d24 h3{margin:0 0 4px;font-size:18px}.d24 .track{height:30px;margin:10px 0 6px}.d24 .lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.d24 .lgd span{white-space:nowrap}.d24 p{margin:8px 0 0;font-size:14px}.ovb{background:var(--or)}
+.chips{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:6px;vertical-align:middle}.chip{min-height:30px;padding:0 10px;font-size:13px;border-radius:99px;background:var(--pale);color:var(--ink);border:1px dashed var(--og)}
+#pwP,#edP{position:fixed;inset:0;background:rgba(10,14,30,.45);display:grid;place-items:center;z-index:20;padding:16px;overflow:auto}#pwP>form,#edP>form{background:var(--bg);border-radius:14px;padding:22px;max-width:560px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}#edP.hide,#pwP.hide{display:none}.ehl{margin:0;padding:10px 12px;background:var(--pale);border-radius:8px}
+.lnk{all:unset;cursor:pointer;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}.lnk:hover{text-decoration-color:var(--co)}.lnk:focus-visible{outline:3px solid var(--or)}
+header .wrap{flex-direction:column-reverse;align-items:stretch!important}.clock{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:6px}.clock #save{margin:0 0 0 auto!important;font-size:13px}.clock b{display:block;font:600 clamp(26px,4vw,40px)/1 'Source Serif 4',Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}.clock span{font-size:14px;color:var(--mut)}
+#adjP{position:fixed;inset:0;background:rgba(10,14,30,.45);display:grid;place-items:center;z-index:20;padding:16px}#adjP>form{background:var(--bg);border-radius:14px;padding:20px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.day .rt{font-size:13px;text-align:right;white-space:nowrap;color:var(--mut)}
+.day .tl{grid-column:2/4;font-size:13px;color:var(--mut);margin-top:-4px}
+@media(max-width:600px){.day{grid-template-columns:62px minmax(0,1fr) 64px;gap:8px}.stats{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th{font-size:13px;color:var(--mut);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule)}
+td{padding:10px 6px;border-bottom:1px solid var(--rule);vertical-align:middle}td.n{text-align:right;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--pale);white-space:nowrap}
+.tag.bad{background:var(--or);color:#fff}.tag.ok{background:transparent;border:1px solid var(--co);color:var(--co)}
+.acts{display:flex;flex-wrap:wrap;gap:6px}.acts input{width:70px;min-height:36px;padding:4px 8px}
+.form{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:14px;margin-top:16px}
+.empty{color:var(--mut);padding:18px 0}
+.sleep{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.sleep{grid-template-columns:minmax(0,1fr)}}
+.bars{position:relative;height:220px;display:flex;align-items:end;gap:4px;margin-top:22px;border-bottom:1px solid var(--rule)}
+.bars .c{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;position:relative}
+.bars .c i{display:block;width:100%;max-width:34px;border-radius:5px 5px 0 0;background:var(--co)}.bars .c i.low{background:var(--or)}
+.bars .c em{font-style:normal;font-size:12px;color:var(--mut);margin-bottom:3px}
+.tgt{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none}
+.tgt span{position:absolute;right:0;top:-22px;font-size:12px;background:var(--bg);padding:0 4px}
+.dl{display:flex;gap:4px;font-size:12px;color:var(--mut)}.dl span{flex:1;text-align:center}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.grid7 input{width:100%}
+.list{margin:8px 0 0;padding:0;list-style:none}.list li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.wd{display:flex;flex-wrap:wrap;gap:8px}.wd label{flex-direction:row;align-items:center;gap:4px;color:var(--ink);font-size:14px}
+textarea{width:100%;min-height:90px;font-size:13px}
+.note{font-size:13px;color:var(--mut)}
+details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){.track i,.bars i{transition:width .4s,height .4s}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body class="ro">
+<nav class="site"><div class="sitebar"><a class="brand" href="/">Musa Ibne Mannan</a><span class="crumb">My Schedule</span><span class="sp"></span><span id="mode" class="mode">View only</span><button type="button" class="sm ghost" id="lockBtn">Edit</button></div></nav>
+<div id="pwP" class="hide"><form id="pwF"><h3 style="margin:0 0 6px;font-family:'Source Serif 4',Georgia,serif;font-size:24px">Edit KP's schedule</h3><p class="note" style="margin:0 0 12px">Changes need the password. Without it the page stays view only.</p><div class="row"><label style="flex:1 1 220px">Password<input id="pwI" type="password" autocomplete="current-password" required></label></div><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink);margin-top:10px"><input type="checkbox" id="pwR">Keep this device unlocked for 30 days</label><p class="note" id="pwM" aria-live="polite"></p><div class="row"><button>Unlock</button><button type="button" class="ghost" id="pwX">Cancel</button></div></form></div>
+<header class="band" style="padding-bottom:18px"><div class="wrap"><div><h1 id="headline">What's on KP's plate</h1><p class="sub" id="subline">Hours left before each deadline, and the sleep owed.</p></div><div class="clock"><b id="clk"></b><span id="clkD"></span><div id="save" style="margin-top:4px">Loading…</div></div></div></header>
+<nav class="scroll"><a href="#top">Plate</a><a href="#plan">Next 14 days</a><a href="#work">Commitments</a><a href="#sleep">Sleep</a><a href="#setup">Setup</a></nav>
+<section class="band" id="top"><div class="wrap hero">
+ <div><div class="wtog" role="tablist"><button type="button" class="sm" data-pt="day" aria-pressed="false">Day · 24h</button><button type="button" class="sm" data-pt="week" aria-pressed="true">Week · 168h</button><button type="button" class="sm" data-pt="month" aria-pressed="false">Month · 720h</button></div><div class="pnav"><button type="button" class="sm ghost" id="pprev" aria-label="Earlier">‹</button><b id="plab"></b><button type="button" class="sm ghost" id="pnext" aria-label="Later">›</button></div><div class="platefig"><svg id="plate" viewBox="0 0 520 460" role="img" aria-label="This week as a plate, each portion is a commitment"></svg><div id="tip" hidden><b></b><span></span></div></div><p class="note" id="pwork" style="text-align:center;margin:6px 0 0"></p><ul id="plist"></ul></div>
+ <div><div class="stats" id="stats"></div>
+  <form class="check" id="checkF"><h3>A new request came in. Can KP take it?</h3>
+   <div class="row"><label>What is it<input id="cT" placeholder="e.g. Review a manuscript" style="width:220px"></label><label>Hours it needs<input id="cH" type="number" min="0.5" step="0.5" value="4" required></label><label>Due<input id="cD" type="date" required></label><button>Check</button></div>
+   <div id="verdict" aria-live="polite"></div></form>
+  <div class="d24" id="d24"></div></div>
+</div></section>
+<section class="band alt" id="plan"><div class="wrap"><h2>Next 14 days</h2><p class="sub">Suggested plan: earliest deadline first. Bar length is the hours available for work that day.</p><div class="days" id="days"></div></div></section>
+<section class="band" id="work"><div class="wrap"><h2>Commitments</h2>
+ <form class="form" id="taskF"><div class="row"><label>Type<select id="tK"><option value="deadline">Has a deadline</option><option value="ongoing">Ongoing, no deadline</option></select></label><label>Task<input id="tT" required style="width:240px"></label><label>Category<select id="tC"></select></label><label>Total hours (best guess)<input id="tE" type="number" min="0.5" step="0.5" required></label><label>Hours already done<input id="tS" type="number" min="0" step="0.5" value="0"></label><label id="tDL">Due<input id="tD" type="date"></label><label id="tPL" class="hide">Target finish<input id="tP" type="date"></label><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="tW" checked>Counts as work</label><button id="tBtn">Add to plate</button><button type="button" class="ghost" id="tCancel" hidden>Cancel</button></div>
+ <p class="note" id="tHint">The due date is the last day work can happen on it. If KP is away right before, the trip goes under Blocked time.</p></form>
+ <h3 style="margin:26px 0 0">With a deadline</h3><p class="sub">"Buffer" is the spare time still left before that deadline after everything due earlier or at the same time.</p>
+ <div id="tasks"></div>
+ <h3 style="margin:30px 0 0">Ongoing, no deadline</h3><p class="sub">These come out of every day before anything else: hours left divided evenly over the workable days until the target. The split is redone daily, so a day spent on something more urgent pushes those hours onto the days that remain, and the daily share grows. Hours get logged as the work happens, and a click on any project chip in the 14-day plan resets how much is really left.</p>
+ <div id="ogs"></div>
+ <h3 style="margin:30px 0 0">Blocked time</h3><p class="sub">One-off stretches that are already spoken for: an interview, a trip, an appointment. They come out of that day's work hours. On days with 12 or more blocked hours, routines and fixed blocks are paused.</p>
+ <ul class="list" id="blkList"></ul>
+ <form class="form row" id="blkF"><label>What<input id="bN" required placeholder="e.g. Interview in Indiana"></label><label>From<input id="bS" type="datetime-local" required></label><label>To<input id="bE" type="datetime-local" required></label><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="bW" checked>Counts as work</label><button>Block it</button></form>
+ <h3 style="margin:30px 0 0">Weekly must-dos</h3><p class="sub">Things that have to happen every week but not on a set day: groceries, laundry, a weekly upload. Whatever is still left this week is spread over the days that remain until Sunday. Hours get logged as it gets done.</p>
+ <div id="wks"></div>
+ <form class="form row" id="wkF"><label>Name<input id="wN" required></label><label>Hours a week<input id="wH" type="number" min="0.25" step="0.25" required></label><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="wI">Comes out of KP's work hours</label><button>Add weekly must-do</button></form>
+ <details style="margin-top:10px"><summary id="doneSum">Done</summary><ul class="list" id="doneList"></ul></details>
+</div></section>
+<section class="band alt" id="sleep"><div class="wrap"><h2 id="sleepH">Sleep</h2><p class="sub" id="sleepSub"></p>
+ <div class="sleep"><div><div class="bars" id="bars"></div><div class="dl" id="dl"></div><p class="note">Last 14 nights. Orange bars fall short of the target. Nights not logged are left out of the debt.</p></div>
+ <div><form class="form" id="sleepF" style="margin-top:0"><div class="row"><label>Woke up on<input id="sD" type="date" required></label><label>Went to bed<input id="sB" type="time" value="01:00"></label><label>Woke at<input id="sW" type="time" value="08:00"></label><label>Or hours<input id="sHr" type="number" min="0" max="16" step="0.25" placeholder="auto"></label><button>Log night</button></div></form>
+ <ul class="list" id="sleepList"></ul></div></div></div></section>
+<section class="band" id="setup"><div class="wrap"><h2>Setup</h2><p class="sub">How many hours KP can really work on each weekday, and what is already fixed.</p>
+ <div class="form"><b>Hours KP can work, by weekday</b><div class="grid7" id="avail" style="margin-top:8px"></div>
+  <div class="row" style="margin-top:12px"><label>Default window for ongoing work (days)<input id="stO" type="number" min="7" max="730" step="1"></label><label>Weekly limit, plate size (h)<input id="stL" type="number" min="5" max="120" step="1"></label><label>Sleep target (h)<input id="stS" type="number" min="4" max="12" step="0.25"></label><label>Day starts (hour)<input id="stA" type="number" min="0" max="23"></label><label>Day ends (hour)<input id="stB" type="number" min="1" max="24"></label></div>
+  <p class="note">Today's capacity shrinks as the day goes on, based on these start and end hours.</p></div>
+ <div class="form"><b>Daily routines</b> <span class="note">(chores, a daily video, the gym: things done most days. Tick "Comes out of KP's work hours" if it eats into the time above.)</span><ul class="list" id="rtList"></ul>
+  <form id="rtF" class="row" style="margin-top:10px"><label>Name<input id="rN" required></label><label>Hours a day<input id="rH" type="number" min="0.25" step="0.25" required></label><div class="wd" id="rW"></div><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="rI">Comes out of KP's work hours</label><button>Add routine</button></form></div>
+ <div class="form"><b>Fixed blocks</b> <span class="note">(teaching, lab runs, meetings: hours that come out of a day's capacity every week)</span><ul class="list" id="fixList"></ul>
+  <form id="fixF" class="row" style="margin-top:10px"><label>Name<input id="fN" required></label><label>Hours<input id="fH" type="number" min="0.25" step="0.25" required></label><div class="wd" id="fW"></div><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="fWk" checked>Counts as work</label><button>Add block</button></form></div>
+ <div class="form"><b>Special days</b> <span class="note">(travel, holidays, a conference: set the hours available for work that date)</span><ul class="list" id="ovList"></ul>
+  <form id="ovF" class="row" style="margin-top:10px"><label>From<input id="oD" type="date" required></label><label>To (optional)<input id="oT" type="date"></label><label>Workable hours<input id="oH" type="number" min="0" step="0.5" value="0" required></label><label>Note<input id="oN"></label><button>Add day</button></form></div>
+ <div class="form"><b>Backup</b><p class="note">Copy this text somewhere safe, or paste a backup and import it.</p><textarea id="bk"></textarea><div class="row" style="margin-top:8px"><button type="button" class="ghost" id="bkC">Copy backup</button><button type="button" class="ghost" id="bkI">Import pasted backup</button></div><p class="note" id="bkMsg"></p></div>
+</div></section>
+<div id="edP" class="hide"><form id="edF"><h3 style="margin:0 0 6px;font-family:'Source Serif 4',Georgia,serif;font-size:24px" id="eTi"></h3><div id="eHist"></div><div class="row" id="eBody" style="margin-top:12px"></div><p class="note" id="ePrev"></p><div class="row" style="margin-top:10px"><button>Save</button><button type="button" class="ghost" id="eX">Cancel</button><button type="button" class="ghost" id="eDel" style="margin-left:auto;border-color:var(--or);color:var(--or)">Delete</button></div></form></div>
+<div id="adjP" class="hide"><form id="adjF"><h3 style="margin:0 0 4px" id="aTi"></h3><p class="note" id="aNo" style="margin:0 0 12px"></p><div class="row"><label>Hours left from today<input id="aL" type="number" min="0" step="0.5" required></label><label>Target finish<input id="aT" type="date" required></label></div><p class="note" id="aPrev"></p><div class="row"><button>Recalibrate</button><button type="button" class="ghost" id="aX">Cancel</button></div></form></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const today=()=>ds(new Date());
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const fmtD=s=>{const d=pd(s);return DOW[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate()};
+const h1=x=>{const r=Math.round(x*10)/10;return (Number.isInteger(r)?r:r.toFixed(1))+'h'};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const CATS=['Research','Teaching','Writing','Commentary','Personal','Other'];
+const blank=()=>({v:1,at:0,settings:{limit:40,ogDays:28,sleep:7.5,dayStart:9,dayEnd:23,avail:[4,8,8,8,8,8,4]},fixed:[],routines:[],weekly:[],blocks:[],overrides:[],tasks:[],sleep:[]});
+let S=blank(),editId=null;
+
+const oFrom=o=>o.from||o.date,oTo=o=>o.to||o.from||o.date;
+function baseH(d){const o=S.overrides.find(x=>d>=oFrom(x)&&d<=oTo(x));return o?+o.hours||0:+S.settings.avail[pd(d).getDay()]||0}
+const rtOn=(w,inW)=>S.routines.filter(r=>!!r.inWork===inW&&r.days.includes(w));
+function fixedW(w){return sum(S.fixed.filter(f=>!f.personal&&f.days.includes(w)).map(f=>+f.hours||0))+sum(rtOn(w,true).map(r=>+r.hours||0))}
+const fixedH=d=>fixedW(pd(d).getDay())+sum(wkOn(true).map(x=>wkShare(x,d)));
+function frac(){if(FULL)return 1;const n=new Date(),h=n.getHours()+n.getMinutes()/60,a=+S.settings.dayStart,b=+S.settings.dayEnd;return Math.max(0,Math.min(1,(b-h)/Math.max(1,b-a)))}
+const left=t=>Math.max(0,(+t.est||0)-(+t.spent||0));
+const isOg=t=>t.kind==='ongoing';
+const open=l=>l.filter(t=>!t.doneFlag&&left(t)>0&&!isOg(t)&&!t.personal);
+const dlAll=()=>S.tasks.filter(t=>!t.doneFlag&&left(t)>0&&!isOg(t));
+const ogAll=()=>S.tasks.filter(t=>isOg(t)&&!t.doneFlag&&left(t)>0);
+/* personal items live outside work hours: hours left spread evenly over every day until their date */
+const pDate=t=>isOg(t)?t.target:t.due,pDays=t=>Math.max(0,diff(today(),pDate(t)))+1,pRate=t=>left(t)/pDays(t);
+const ongoing=()=>ogAll().filter(t=>!t.personal),_og0=()=>S.tasks.filter(t=>isOg(t)&&!t.doneFlag&&left(t)>0);
+/* raw free hours of day i (after fixed blocks), and how much of it counts as a day */
+let FULL=false;
+const wkStart=d=>add(d,-((pd(d).getDay()+6)%7));
+function wkShare(it,d){const t0=today(),cw=wkStart(t0);if(d<t0)return 0;if(wkStart(d)===cw){const rem=Math.max(0,(+it.hours||0)-(+(it.log||{})[cw]||0));return rem/(diff(t0,add(cw,6))+1)}return(+it.hours||0)/7}
+const wkOn=inW=>(S.weekly||[]).filter(x=>!!x.inWork===inW);
+/* the whole-day picture: every hour of every day in the next n days, today counted as a full day */
+function model(n){FULL=true;let D,A;try{prepOg();D=days(S.tasks,n);A=alap(S.tasks,D)}finally{FULL=false;prepOg()}
+ const C=D.slice(0,n).map((x,i)=>{const w=pd(x.d).getDay(),fb=fullBlock(x.d),on=x.base>0&&!fb,c=[];
+  for(const p of blockParts(x.d))c.push({src:'blk',id:p.b.id,k:p.b.isWork?'blk':'blkl',name:p.b.name,h:p.h,note:`blocked ${fmtDT(p.b.start)} to ${fmtDT(p.b.end)}`});
+  if(!fb)for(const r of S.routines)if(r.days.includes(w)&&(!r.inWork||on))c.push({src:'rt',id:r.id,k:r.inWork?'rt':'life',name:r.name,h:+r.hours||0,note:`${h1(+r.hours)} a day`});
+  if(!fb)for(const q of S.weekly||[])if(!q.inWork||on){const h=wkShare(q,x.d);if(h>0)c.push({src:'wk',id:q.id,k:q.inWork?'rt':'life',name:q.name,h,note:`${h1(+q.hours)} a week`})}
+  for(const f of S.fixed)if(f.days.includes(w)&&(f.personal?!fb:on))c.push({src:'fx',id:f.id,k:f.personal?'life':'fixed',name:f.name,h:+f.hours||0,note:`${h1(+f.hours)} on ${f.days.map(z=>DOW[z]).join(', ')}`});
+  const T={};S.tasks.forEach(t=>T[t.id]=t);
+  for(const t of S.tasks)if(t.personal&&!t.doneFlag&&left(t)>0&&pDate(t)&&i<=Math.max(0,diff(today(),pDate(t))))c.push({src:'task',id:t.id,k:'pp',name:t.title,h:pRate(t),note:`personal, ${h1(pRate(t))} a day until ${fmtD(pDate(t))}`});
+  for(const id in x.by)c.push({src:'task',id,k:'og',name:T[id]?.title||'',h:x.by[id],note:`${h1(x.by[id])} a day until ${T[id]?.target?fmtD(T[id].target):''}`});
+  for(const id in A.alloc[i])c.push({src:'task',id,k:'dl',name:T[id]?.title||'',h:A.alloc[i][id],note:`due ${T[id]?fmtD(T[id].due):''}, the least that must be done in this span`});
+  for(const t of open(S.tasks))if(idx(t,D.length)===i&&A.short[t.id]>0)c.push({src:'task',id:t.id,k:'dl',name:t.title,h:A.short[t.id],note:`due ${fmtD(t.due)}, the part that did not fit earlier`});
+  return c});
+ return{D,C}}
+/* blocked time: hours of each block that fall on a date, capped so sleep still fits */
+function blockParts(d){const ds=pd(d).getTime(),de=ds+864e5,out=[];for(const b of S.blocks||[]){const s0=new Date(b.start).getTime(),e0=new Date(b.end).getTime();const ov=(Math.min(e0,de)-Math.max(s0,ds))/36e5;if(ov>0.01)out.push({b,h:ov})}
+ const cap=Math.max(0,24-(+S.settings.sleep||0)),tot=sum(out.map(x=>x.h));if(tot>cap)out.forEach(x=>x.h*=cap/tot);return out}
+const blockH=d=>sum(blockParts(d).map(x=>x.h));
+const fullBlock=d=>blockH(d)>=Math.min(12,Math.max(0,24-(+S.settings.sleep||0))-0.05);
+function raw(i){const d=add(today(),i);let b=baseH(d),f=Math.min((fullBlock(d)?0:fixedH(d))+blockH(d),b),k=i===0?frac():1;return{d,b:b*k,f:f*k,c0:Math.max(0,b-f)*k,wt:Math.max(0,b-f)>0?k:0}}
+/* ongoing projects with a target: hours left divided evenly over the workable days left, recomputed every day */
+let OGP={};
+let MIG=false;
+function prepOg(){OGP={};for(const t of ogAll()){if(!t.target){t.target=add(today(),+S.settings.ogDays||28);t.autoT=1;MIG=true}if(t.personal)continue;const n=Math.max(0,diff(today(),t.target));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;if(w<=0)w=1;OGP[t.id]={last:n,per:left(t)/w};if(!(+t.rate0>0))t.rate0=OGP[t.id].per}}
+const rateNow=t=>OGP[t.id]?OGP[t.id].per:0;
+function dayInfo(i){const r=raw(i),by={};let need=0;for(const id in OGP){const p=OGP[id];if(i<=p.last||(p.last<0&&i===0)){const v=p.per*(r.wt||(i===0&&p.last<=0?1:0));if(v>0){by[id]=v;need+=v}}}
+ const res=Math.min(r.c0,need);return{d:r.d,base:r.b,fixed:r.f,res,resOver:need-res,by,cap:Math.max(0,r.c0-res)}}
+function eta(D,E){const og=ongoing().filter(t=>!t.target),rem={},out={};og.forEach(t=>rem[t.id]=left(t));
+ for(let i=0;i<1500&&Object.keys(out).length<og.length;i++){const x=i<D.length?D[i]:dayInfo(i);let spare=i<D.length?E.free[i]:x.cap;
+  for(let g=0;g<3&&spare>1e-6;g++){const act=og.filter(t=>rem[t.id]>1e-6);if(!act.length)break;const sh=spare/act.length;for(const t of act){const k=Math.min(sh,rem[t.id]);rem[t.id]-=k;spare-=k}}
+  for(const t of og)if(rem[t.id]<=1e-6&&out[t.id]==null)out[t.id]=i}
+ return out}
+const fmtDT=v=>{const t=new Date(v);if(isNaN(t))return'';let h=t.getHours(),m=t.getMinutes(),ap=h<12?'AM':'PM';h=h%12||12;return`${DOW[t.getDay()]} ${t.getMonth()+1}/${t.getDate()} ${h}${m?':'+pad(m):''} ${ap}`};
+const fmtL=i=>{const d=pd(add(today(),i));return`${d.getMonth()+1}/${d.getDate()}/${String(d.getFullYear()).slice(2)}`};
+function days(l,extra=0){let m=13;for(const t of open(l))m=Math.max(m,diff(today(),t.due));m=Math.max(m,extra);return Array.from({length:Math.min(m+1,400)},(_,i)=>dayInfo(i))}
+const idx=(t,H)=>Math.max(0,Math.min(H-1,diff(today(),t.due)));
+/* latest-possible schedule: shows the least you must do each day, so leftover = true free room */
+function alap(l,D){const H=D.length,free=D.map(x=>x.cap),alloc=D.map(()=>({})),short={};
+ for(const t of open(l).sort((a,b)=>a.due<b.due?1:a.due>b.due?-1:0)){let r=left(t);for(let i=idx(t,H);i>=0&&r>1e-6;i--){const k=Math.min(free[i],r);if(k>0){free[i]-=k;r-=k;alloc[i][t.id]=(alloc[i][t.id]||0)+k}}short[t.id]=r>1e-6?r:0}
+ return{free,alloc,short}}
+/* earliest-deadline-first plan: what to actually work on each day */
+function edf(l,D){const free=D.map(x=>x.cap),alloc=D.map(()=>({})),fin={},ts=open(l).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0),rem={};ts.forEach(t=>rem[t.id]=left(t));
+ D.forEach((x,i)=>{for(const t of ts){if(free[i]<=1e-6)break;if(rem[t.id]<=1e-6)continue;const k=Math.min(free[i],rem[t.id]);free[i]-=k;rem[t.id]-=k;alloc[i][t.id]=k;if(rem[t.id]<=1e-6)fin[t.id]=i}});
+ return{free,alloc,fin}}
+function test(h,due){prepOg();const nt={id:'_new',title:'New request',est:h,spent:0,due},l=[...S.tasks,nt],D=days(l),b=alap(S.tasks,D),w=alap(l,D);
+ const extra=sum(Object.values(w.short))-sum(Object.values(b.short));const hit=S.tasks.filter(t=>(w.short[t.id]||0)>(b.short[t.id]||0)+0.05);
+ return{ok:extra<0.05,extra,hit,newShort:w.short._new||0}}
+
+const PC={x:260,y:215},PR=178,WELL=124;
+const pt=(r,a)=>[PC.x+r*Math.sin(a),PC.y-r*Math.cos(a)];
+const P=p=>p.map(v=>v.toFixed(1)).join(' ');
+/* a food portion: wedge with a lumpy outer edge so it reads as a heap on the plate */
+function portion(a0,a1,seed){const r0=50,st=Math.max(2,Math.ceil((a1-a0)/0.06));let d='M'+P(pt(r0,a0));
+ for(let j=0;j<=st;j++){const a=a0+(a1-a0)*j/st,ed=Math.min(1,j/2,(st-j)/2),r=108+ed*(6+4*Math.sin(a*7+seed)+2.5*Math.sin(a*17+seed*3));d+=' L'+P(pt(r,a))}
+ d+=' L'+P(pt(r0,a1));const lg=a1-a0>Math.PI?1:0;d+=` A${r0} ${r0} 0 ${lg} 0 ${P(pt(r0,a0))}Z`;return d}
+function arcBand(r0,r1,a0,a1){const lg=a1-a0>Math.PI?1:0;return`M${P(pt(r1,a0))} A${r1} ${r1} 0 ${lg} 1 ${P(pt(r1,a1))} L${P(pt(r0,a1))} A${r0} ${r0} 0 ${lg} 0 ${P(pt(r0,a0))}Z`}
+const KIND={pp:'Personal project',blk:'Blocked time, counts as work',blkl:'Blocked time, not work',sleep:'nightly target',life:'Outside work',rt:'Daily routine, eats work hours',fixed:'Fixed block',og:'Ongoing project',dl:'Deadline work'};
+function shade(k,j){const m=Math.max(45,100-j*14);return k==='pp'?`color-mix(in srgb,var(--mut) ${m*0.7}%,var(--plate))`:k==='blk'?`color-mix(in srgb,var(--ink) ${m*0.75}%,var(--plate))`:k==='blkl'?`color-mix(in srgb,var(--ink) ${m*0.4}%,var(--plate))`:k==='sleep'?`color-mix(in srgb,var(--mut) 80%,var(--plate))`:k==='life'?`color-mix(in srgb,var(--mut) ${m*0.45}%,var(--plate))`:k==='rt'?`color-mix(in srgb,var(--co) ${m*0.6}%,var(--plate))`:k==='fixed'?`color-mix(in srgb,var(--co) ${m}%,var(--plate))`:k==='og'?`color-mix(in srgb,var(--og) ${m}%,var(--plate))`:`color-mix(in srgb,var(--mid) ${m}%,var(--co))`}
+let PITEMS=[];
+/* smooth irregular blob, the building block of the spill */
+function blob(cx,cy,rx,ry,sd){const n=11,q=[];for(let j=0;j<n;j++){const a=j/n*Math.PI*2,w=1+0.13*Math.sin(j*2.3+sd*1.9)+0.07*Math.cos(j*3.7+sd);q.push([cx+rx*w*Math.cos(a),cy+ry*w*Math.sin(a)])}
+ const m=(u,v)=>[(u[0]+v[0])/2,(u[1]+v[1])/2];let d='M'+P(m(q[n-1],q[0]));for(let j=0;j<n;j++)d+=` Q${P(q[j])} ${P(m(q[j],q[(j+1)%n]))}`;return`<path d="${d}Z"/>`}
+function drawPlate(items,limit,wlim=0){const nights=Math.max(1,Math.round(limit/24)),stg=(+S.settings.sleep||0)*nights;const tot=sum(items.map(x=>x.h)),over=Math.max(0,tot-limit),full=Math.max(tot,limit),cnt={};PITEMS=items;
+ let s=`<defs><radialGradient id="pg" cx="42%" cy="36%" r="72%"><stop offset="0" stop-color="var(--plate)"/><stop offset=".8" stop-color="var(--rim)"/><stop offset="1" stop-color="var(--rule)"/></radialGradient>
+ <radialGradient id="wg" cx="50%" cy="45%" r="60%"><stop offset=".75" stop-color="var(--plate)"/><stop offset="1" stop-color="var(--rim)"/></radialGradient>
+ <pattern id="h2" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="7" fill="var(--plate)" opacity=".55"/></pattern><pattern id="shh" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="3" height="9" fill="var(--or)" opacity=".55"/></pattern><pattern id="dk" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="var(--ink)" opacity=".35"/></pattern><pattern id="dt" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.8" fill="var(--plate)" opacity=".8"/></pattern></defs>
+ <ellipse cx="${PC.x+10}" cy="${PC.y+16}" rx="${PR+4}" ry="${PR}" fill="#000" opacity=".12"/><circle cx="${PC.x}" cy="${PC.y}" r="${PR}" fill="url(#pg)" stroke="var(--rule)"/>
+ <circle cx="${PC.x}" cy="${PC.y}" r="${PR-10}" fill="none" stroke="var(--co)" stroke-width="2" opacity=".55"/><circle cx="${PC.x}" cy="${PC.y}" r="${PR-15}" fill="none" stroke="var(--co)" stroke-width=".8" opacity=".4"/>
+ <circle cx="${PC.x}" cy="${PC.y}" r="${WELL}" fill="url(#wg)" stroke="var(--rule)"/><path d="M${P(pt(PR-6,-1.1))} A${PR-6} ${PR-6} 0 0 1 ${P(pt(PR-6,-0.4))}" stroke="var(--glare)" stroke-width="5" stroke-linecap="round" fill="none"/>`;
+ let a=0;items.forEach((it,i)=>{const b=a+Math.PI*2*it.h/full,j=cnt[it.k]=(cnt[it.k]??-1)+1,d=portion(a,Math.min(b,Math.PI*2-1e-4),i*1.7+1);it.fill=shade(it.k,j);
+  s+=`<g class="pp" data-i="${i}"><path d="${d}" fill="${it.fill}" stroke="var(--plate)" stroke-width="2"/>${it.k==='og'||it.k==='pp'?`<path d="${d}" fill="url(#h2)"/>`:it.k==='rt'?`<path d="${d}" fill="url(#dt)"/>`:it.k==='life'?`<path d="${d}" fill="url(#dk)"/>`:''}</g>`;a=b});
+ {const lifeH=sum(items.filter(x=>['sleep','life','blkl','pp'].includes(x.k)).map(x=>x.h)),workH=tot-lifeH,ang=h=>Math.min(Math.PI*2-1e-4,Math.PI*2*h/full),aL=ang(lifeH),aIn=ang(lifeH+Math.min(workH,wlim)),aW=ang(tot),aR=ang(lifeH+wlim),band=(a0,a1,f,i,x='')=>a1-a0>0.004?`<path class="pp" data-i="${i}" d="${arcBand(128,147,a0,a1)}" fill="${f}" ${x}/>`:'';
+  s+=band(0,aL,'var(--mut)','rim-life','opacity=".55"')+band(aL,aIn,'var(--co)','rim-in')+(workH>wlim?band(aIn,aW,'var(--or)','rim-over'):band(aW,aR,'transparent','rim-room','stroke="var(--co)" stroke-width="1.5" stroke-dasharray="4 3"'));
+  if(wlim>0){const al=ang(lifeH+wlim),[x1,y1]=pt(124,al),[x2,y2]=pt(PR+6,al),[tx,ty]=pt(PR+22,al);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.5"/><text x="${tx}" y="${ty+4}" text-anchor="${tx>PC.x+8?'start':tx<PC.x-8?'end':'middle'}" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(h1(wlim))} work limit</text>`}
+  Object.assign(PLATE,{lifeH,workH,wlim})}
+ if(tot<limit){const d=portion(a,Math.PI*2-1e-4,9.3),sh=limit-tot<stg-0.05;s+=`<g class="pp" data-i="sleep"><path d="${d}" fill="var(--slp)" stroke="var(--plate)" stroke-width="2"/>${sh?`<path d="${d}" fill="url(#shh)"/>`:''}</g>`}
+ if(over>0){const k=Math.min(1,over/limit*2),ac=2.3,lob=(r,a2,rad,sd)=>{const[cx,cy]=pt(r,a2);return blob(cx,cy,rad,rad*0.82,sd)};
+  const[px,py]=pt(PR+34+46*k,ac+0.06),pr=40+44*k;
+  s+=`<g class="pp" data-i="over" fill="var(--or)"><path d="M${P(pt(96,ac))} Q${P(pt(PR,ac+0.03))} ${P([px-pr*0.3,py-pr*0.2])}" stroke="var(--or)" stroke-width="${36+16*k}" stroke-linecap="round" fill="none"/>${lob(96,ac,30+10*k,1)}${lob(PR-24,ac+0.02,26+12*k,2)}${lob(PR+4,ac+0.05,24+14*k,3)}${blob(px,py,pr,pr*0.62,4)}${lob(PR+pr*0.9+40*k,ac-0.36,6+5*k,5)}${lob(PR+20+30*k,ac+0.5,5+3*k,6)}
+  <text x="${px+4}" y="${py+7}" text-anchor="middle" font-size="${16+5*k}" font-weight="600" fill="#fff">+${esc(h1(over))}</text></g>`}
+ s+=`<circle cx="${PC.x}" cy="${PC.y}" r="47" fill="var(--plate)"/><text x="${PC.x}" y="${PC.y+4}" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="30" font-weight="600" fill="${limit-tot<stg-0.05?'var(--or)':'var(--ink)'}">${esc(h1(Math.max(0,limit-tot)/nights))}</text><text x="${PC.x}" y="${PC.y+24}" text-anchor="middle" font-size="12.5" fill="var(--mut)">sleep a night</text>`;
+ s=s.replace('<g class="pp" data-i="over"','<g class="pp" data-i="over"');
+ $('#plate').innerHTML=s;
+ $('#plist').innerHTML=items.map((it,i)=>`<li data-i="${i}"><span><i class="sw${it.k==='og'?' ogb':it.k==='pp'?' ppb':it.k==='rt'?' rtb':it.k==='life'?' rob':''}" style="${['og','pp','rt','life'].includes(it.k)?'':'background:'+it.fill}"></i>${esc(it.name)} <span class="note">${esc(KIND[it.k])}</span></span><b>${esc(h1(it.h))}</b></li>`).join('')+(over>0?`<li data-i="over"><span><i class="sw" style="background:var(--or)"></i>More than the ${esc(h1(limit))} that exist</span><b style="color:var(--or)">${esc(h1(over))}</b></li>`:tot<limit?`<li data-i="sleep"><span><i class="sw" style="background:var(--slp)"></i>Possible sleep <span class="note">${esc(h1((limit-tot)/nights))} a night, target ${esc(h1(stg/nights))}</span></span><b style="${limit-tot<stg-0.05?'color:var(--or)':''}">${esc(h1(limit-tot))}</b></li>`:'');
+ Object.assign(PLATE,{tot,over,limit,nights,stg})}
+let PLATE={tot:0,over:0,limit:40};
+function tipText(i){const P=PLATE;if(i==='over')return[`Overflow: ${h1(P.over)}`,`More hours than exist in this span (${h1(P.limit)}), even with zero sleep. Something has to move.`];if(i==='sleep'){const sl=P.limit-P.tot;return[`Possible sleep: ${h1(sl/P.nights)} a night`,sl<P.stg-0.05?`${h1((P.stg-sl)/P.nights)} a night short of the ${h1(P.stg/P.nights)} target, before meals or commute are counted`:`Everything left once all of this is done. ${h1((sl-P.stg)/P.nights)} a night above target.`]}
+ if(i==='rim-life')return[`Life outside work: ${h1(P.lifeH)}`,'Routines, must-dos and blocked time that are not work'];if(i==='rim-in')return[`Work within the limit: ${h1(Math.min(P.workH,P.wlim))}`,`The limit for this span is ${h1(P.wlim)}`];
+ if(i==='rim-over')return[`Work past the limit: ${h1(P.workH-P.wlim)}`,`${h1(P.workH)} of work against a ${h1(P.wlim)} limit`];if(i==='rim-room')return[`Work room left: ${h1(P.wlim-P.workH)}`,'Hours still open for work before the limit is hit'];const it=PITEMS[+i];return it?[`${it.name}: ${h1(it.h)}`,`${KIND[it.k]}${it.note?', '+it.note:''}${it.src?'. Click to edit.':''}`]:null}
+function showTip(i,e){const t=tipText(i),tip=$('#tip');if(!t){tip.hidden=true;return}tip.children[0].textContent=t[0];tip.children[1].textContent=t[1];tip.hidden=false;
+ const r=$('.platefig').getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+tip.offsetWidth>r.width)x=Math.max(0,x-tip.offsetWidth-28);tip.style.left=x+'px';tip.style.top=y+'px';
+ document.querySelectorAll('.pp.hl,#plist li.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${i}"],#plist li[data-i="${i}"]`).forEach(n=>n.classList.add('hl'))}
+function hideTip(){$('#tip').hidden=true;document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'))}
+
+let TODAY=null;const EMBED=/[?&]embed/.test(location.search);
+function render(){
+ try{renderInner()}finally{if(MIG){MIG=false;if(!RO){clearTimeout(tmr);tmr=setTimeout(persist,600)}}if(EMBED&&TODAY&&LOADED)try{parent.postMessage({type:'kp-plate',...TODAY},location.origin)}catch(e){}}}
+function renderInner(){
+ prepOg();const t0=today(),D=days(S.tasks),A=alap(S.tasks,D),E=edf(S.tasks,D),T={};S.tasks.forEach(t=>T[t.id]=t);
+ let tot=0,fx=0,og=0,must=0,fr=0,ogOver=0;for(let i=0;i<7;i++){tot+=D[i].base;fx+=D[i].fixed;og+=D[i].res;ogOver+=D[i].resOver;fr+=A.free[i];must+=D[i].cap-A.free[i]}
+ const over=sum(Object.values(A.short))+ogOver,risk=open(S.tasks).filter(t=>A.short[t.id]>0||t.due<t0);
+ const M=model(30),PER={day:()=>({r:[PO],lab:PO===0?'Today':fmtD(M.D[PO].d)}),week:()=>({r:[...Array(7)].map((_,j)=>PO*7+j),lab:PO===0?'Next 7 days':`${fmtD(M.D[PO*7].d)} to ${fmtD(M.D[PO*7+6].d)}`}),month:()=>({r:[...Array(30)].map((_,j)=>j),lab:'Next 30 days'})}[PT]();
+ {const acc={};for(const i of PER.r)for(const c of M.C[i]){const key=c.k+'|'+c.name;(acc[key]=acc[key]||{src:c.src,id:c.id,k:c.k,name:c.name,h:0,note:c.note}).h+=c.h}
+  const its=Object.values(acc).filter(x=>x.h>0.05),ko={sleep:0,life:1,blkl:2,pp:3,rt:4,blk:5,fixed:6,og:7,dl:8};its.sort((a,b)=>ko[a.k]-ko[b.k]||b.h-a.h);
+  const hrs=24*PER.r.length,work=sum(its.filter(x=>!['sleep','life','blkl','pp'].includes(x.k)).map(x=>x.h)),lim=PT==='day'?(+S.settings.limit||40)/5:(+S.settings.limit||40)*PER.r.length/7;
+  drawPlate(its,hrs,lim);PLATE.work=work;PLATE.wlim=lim;PLATE.lab=PER.lab;
+  const un=hrs-sum(its.map(x=>x.h));$('#pwork').innerHTML=`Work <b>${esc(h1(work))}</b> of a ${esc(h1(lim))} limit${work>lim+0.05?` <b style="color:var(--or)">(${esc(h1(work-lim))} over)</b>`:` (${esc(h1(lim-work))} of work room left)`}. Left for sleep <b style="${un<PLATE.stg?'color:var(--or)':''}">${esc(h1(Math.max(0,un)/PLATE.nights))} a night</b> (target ${esc(h1(PLATE.stg/PLATE.nights))}).${work<lim&&un>0?` Using the remaining ${esc(h1(lim-work))} of work room would cut that to ${esc(h1(Math.max(0,un-(lim-work))/PLATE.nights))}.`:''}`;
+  $('#plab').textContent=PER.lab;$('#pprev').disabled=PT==='month'||PO===0;$('#pnext').disabled=PT==='month'||(PT==='day'?PO>=29:PO>=3)}
+ const STG=+S.settings.sleep||0,n24=i=>{const c=M.C[i]||[],g=k=>sum(c.filter(x=>k.includes(x.k)).map(x=>x.h)),rout=g(['life','blkl','pp']),work=g(['blk','rt','fixed','og','dl']),tot=rout+work;return{d:M.D[i].d,rout,work,tot,sl:24-tot}};
+ {const t=n24(0);TODAY={taken:t.tot,work:t.work,sleep:t.sl,target:STG,date:t.d}}
+ {const rows=[...Array(7)].map((_,j)=>n24(j)),av=k=>sum(rows.map(r=>r[k]))/7,a={rout:av('rout'),work:av('work')};a.tot=a.rout+a.work;a.sl=24-a.tot;
+  const worst=rows.reduce((m,r)=>r.tot>m.tot?r:m,rows[0]),sc=Math.max(24,a.tot),seg=(v,c,st='')=>`<i class="${c}" style="width:${v/sc*100}%;${st}"></i>`;
+  $('#d24').innerHTML=`<h3>How much sleep is left?</h3><span class="note">Average of the next 7 days. Routines, must-dos, blocked time and work go first; whatever remains of 24 hours is the sleep still possible.</span>
+  <div class="track" style="position:relative">${seg(a.rout,'rob')}${seg(a.work,'fx')}${a.sl>0?seg(a.sl,'','background:var(--slp)'):seg(-a.sl,'ovb')}<span title="sleep target" style="position:absolute;left:${(24-STG)/sc*100}%;top:-4px;bottom:-4px;border-left:2px dashed var(--ink)"></span></div>
+  <div class="lgd"><span><i class="sw rob"></i>Outside work ${h1(a.rout)}</span><span><i class="sw fx"></i>Work and things that eat work hours ${h1(a.work)}</span><span>${a.sl>=0?`<i class="sw" style="background:var(--slp)"></i>Possible sleep ${h1(a.sl)}`:`<i class="sw ovb"></i>Past 24h ${h1(-a.sl)}`}</span><span>Dashed line: the ${h1(STG)} target</span></div>
+  <p>${a.sl<STG-0.05?`<b style="color:var(--or)">On average, sleep possible is ${h1(Math.max(0,a.sl))}, ${h1(STG-Math.max(0,a.sl))} short of the target.</b> `:''}${worst.sl<0?`<b style="color:var(--or)">${esc(fmtD(worst.d))} needs ${h1(worst.tot)}</b>, more than a day has even with no sleep.`:`Worst night: ${esc(fmtD(worst.d))}, ${h1(worst.sl)} of sleep possible.`}</p>`}
+ const debt=sleepStats();
+ {const P=PLATE,sp={day:'day',week:'week',month:'month'}[PT],un=P.limit-P.tot;
+  const sn=Math.max(0,un)/P.nights,wn=PER.r.map(n24).reduce((m,r)=>r.sl<m.sl?r:m),wt=PER.r.length>1&&wn.sl<STG-0.05?(wn.sl<=0?`, but ${fmtD(wn.d)} leaves none`:`, but only ${h1(wn.sl)} on ${fmtD(wn.d)}`):'';
+  $('#headline').textContent=P.over>0?`KP's ${sp} needs ${h1(P.over)} more than it has, even with no sleep`:`Doing all this leaves ${h1(sn)} of sleep a night${PER.r.length>1?' on average':''}${wt}`;
+  $('#subline').textContent=`${PLATE.lab}: the whole ${h1(P.limit)}. Everything else goes first and the gray remainder is the sleep still possible. The outer rim shows work against KP's limit. Hover or tap any part to see its hours.`;}
+ $('#stats').innerHTML=[[h1(A.free[0]),'room left today'],[h1(fr),'room in the next 7 days'],[h1(og),'ongoing projects need, 7 days'],[String(risk.length),risk.length===1?'deadline at risk':'deadlines at risk',risk.length>0],[debt.n?h1(Math.max(0,debt.debt)):'no data','sleep debt, 14 nights',debt.debt>5],[debt.n7?h1(debt.avg7):'no data','avg sleep, last 7']].map(([v,l,w])=>`<div class="stat${w?' warn':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+ const mx=Math.max(1,...D.slice(0,14).map(x=>Math.max(baseH(x.d),x.fixed+x.res+x.resOver)));
+ $('#days').innerHTML=D.slice(0,14).map((x,i)=>{const work=x.cap-E.free[i],items=Object.entries(E.alloc[i]).filter(([,v])=>v>0.05).map(([id,v])=>`${esc(T[id]?.title)} ${h1(v)}`).join(', '),due=open(S.tasks).filter(t=>t.due===x.d).map(t=>esc(t.title)),
+  chips=(M.C[i]||[]).filter(c=>c.k==='pp').map(c=>`<button type="button" class="chip pchip" data-a="ed" data-k="task" data-id="${esc(c.id)}" title="Personal, click to edit">${esc(c.name)} ${h1(c.h)}</button>`).join('')+Object.entries(x.by).filter(([,v])=>v>0.05).map(([id,v])=>`<button type="button" class="chip" data-a="adj" data-id="${esc(id)}" title="Click to update hours left">${esc(T[id]?.title)} ${h1(v)}</button>`).join('');
+  return`<div class="day"><span class="lb${i?'':' t'}">${i?fmtD(x.d):'Today'}</span><div class="track" title="${esc(h1(x.base))} workable"><i class="fx" style="width:${x.fixed/mx*100}%"></i><i class="ogb" style="width:${x.res/mx*100}%"></i><i class="wk" style="width:${work/mx*100}%"></i><i style="width:${E.free[i]/mx*100}%"></i>${x.resOver>0.05?`<i class="ovb" style="width:${x.resOver/mx*100}%"></i>`:''}</div><span class="rt">${x.resOver>0.05?`<b style="color:var(--or)">over ${h1(x.resOver)}</b>`:`${h1(E.free[i])} free of ${h1(x.base)}`}</span>${items||due.length||chips||n24(i).sl<STG-0.05||blockParts(x.d).length?`<div class="tl">${chips?`<span class="chips">${chips}</span>`:''}${blockParts(x.d).map(p=>`<span class="tag">Blocked: ${esc(p.b.name)} ${h1(p.h)}</span> `).join('')}${n24(i).sl<STG-0.05?`<b style="color:var(--or)">${n24(i).sl<0?`Needs ${h1(n24(i).tot)} of 24h. `:`Sleep possible ${h1(n24(i).sl)}. `}</b>`:''}${items?'Work on: '+items:''}${due.length?`${items?'. ':''}<b style="color:var(--ink)">Due: ${due.join(', ')}</b>`:''}</div>`:''}</div>`}).join('');
+ const ot=dlAll().sort((a,b)=>a.due<b.due?-1:1);
+ const acts=(t,adj)=>`<div class="acts"><input type="number" min="0.25" step="0.25" placeholder="hrs" aria-label="Hours worked" id="lg_${esc(t.id)}"><button class="sm" data-a="log" data-id="${esc(t.id)}">Log</button>${adj?`<button class="sm ghost" data-a="adj" data-id="${esc(t.id)}">Update hours left</button>`:''}<button class="sm ghost" data-a="done" data-id="${esc(t.id)}">Done</button><button class="sm ghost" data-a="edit" data-id="${esc(t.id)}">Edit</button><button class="sm ghost" data-a="del" data-id="${esc(t.id)}">Delete</button></div>`;
+ $('#tasks').innerHTML=ot.length?`<table class="stack"><thead><tr><th>Task</th><th>Due</th><th style="text-align:right">Hours left</th><th>Status</th><th>Log or change</th></tr></thead><tbody>${ot.map(t=>{const sh=A.short[t.id],buf=sum(A.free.slice(0,idx(t,D.length)+1)),f=E.fin[t.id],dd=diff(t0,t.due);
+  const st=t.personal?`<span class="tag">Personal: ${h1(pRate(t))} a day until due</span>`:t.due<t0?`<span class="tag bad">Overdue ${-dd}d</span>`:sh>0?`<span class="tag bad">Won't fit, short ${h1(sh)}</span>`:`<span class="tag ok">Buffer ${h1(buf)}</span>`;
+  return`<tr><td>${edLink('task',t.id,esc(t.title))}${wTog('task',t.id,!t.personal)} <span class="tag">${esc(t.cat)}</span>${t.ex?' <span class="note">example</span>':''}${lastSaid(t)}</td><td style="white-space:nowrap">${esc(fmtD(t.due))}<div class="note">${dd>0?'in '+dd+' days':dd===0?'today':''}</div></td><td class="n">${h1(left(t))}<div class="note">of ${h1(+t.est)}</div></td><td>${st}${f!=null?`<div class="note">Plan finishes ${i2(f)}</div>`:''}</td><td>${acts(t)}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">No deadline work yet. Add it with the form above, or fill the page with an example week from Setup.</p>`;
+ function i2(f){return f===0?'today':fmtD(D[f].d)}
+ const og2=ogAll().sort((a,b)=>(a.target||'9')<(b.target||'9')?-1:1),ET=eta(D,E);
+ $('#ogs').innerHTML=og2.length?`<table class="stack"><thead><tr><th>Project</th><th style="text-align:right">Hours left</th><th>Target finish</th><th>Daily load</th><th>Log or change</th></tr></thead><tbody>${og2.map(t=>{let load,tg;
+  if(t.personal){tg=`<b>${esc(fmtL(diff(t0,t.target)))}</b><div class="note">${Math.max(1,Math.round(diff(t0,t.target)/7))} weeks left</div>`;load=`<b>${h1(pRate(t))} a day</b><div class="note">Personal, outside work hours</div>`}
+  else if(t.target){const p=rateNow(t),wk=sum(D.slice(0,7).map(x=>x.by[t.id]||0)),r0=+t.rate0||p,dd=diff(t0,t.target);
+   tg=`<b>${esc(fmtL(dd))}</b>${t.autoT?' <span class="tag">default date</span>':''}<div class="note">${dd>=0?Math.max(1,Math.round(dd/7))+' weeks left':'past target'}</div>`;
+   load=`<b>${h1(p)} a day</b><div class="note">${h1(wk)} in the next 7 days</div>${dd<0?'<span class="tag bad">Past target, all of it lands today</span>':p>r0*1.1+0.05?`<span class="tag bad">Up from ${h1(r0)} a day</span>`:p<r0*0.9-0.05?`<span class="tag ok">Down from ${h1(r0)} a day</span>`:`<span class="tag ok">On track</span>`}`}
+
+  return`<tr><td>${edLink('task',t.id,esc(t.title))}${wTog('task',t.id,!t.personal)} <span class="tag">${esc(t.cat)}</span>${t.ex?' <span class="note">example</span>':''}${lastSaid(t)}</td><td class="n">${h1(left(t))}<div class="note">of ${h1(+t.est)}</div></td><td>${tg}</td><td>${load}</td><td>${acts(t,1)}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">No ongoing projects yet. Big ones go here, with a best guess of total hours and a target finish date.</p>`;
+ const dn=S.tasks.filter(t=>t.doneFlag||left(t)<=0);$('#doneSum').textContent=`Done (${dn.length})`;
+ $('#doneList').innerHTML=dn.map(t=>`<li><span>${esc(t.title)} <span class="note">${h1(+t.spent)} logged</span></span><span class="acts"><button class="sm ghost" data-a="undo" data-id="${esc(t.id)}">Reopen</button><button class="sm ghost" data-a="del" data-id="${esc(t.id)}">Delete</button></span></li>`).join('');
+ renderSleep(debt);renderSetup();
+ if(!$('#cD').value)$('#cD').value=add(t0,7);if(!$('#tD').value)$('#tD').value=add(t0,7);if(!$('#sD').value)$('#sD').value=t0;
+}
+function sleepStats(){const t0=today(),tg=+S.settings.sleep,r=S.sleep.filter(s=>{const d=diff(s.date,t0);return d>=0&&d<14}),r7=r.filter(s=>diff(s.date,t0)<7),p7=r.filter(s=>diff(s.date,t0)>=7);
+ return{n:r.length,n7:r7.length,debt:sum(r.map(s=>tg-s.hours)),add7:sum(r7.map(s=>tg-s.hours)),addP:sum(p7.map(s=>tg-s.hours)),avg7:r7.length?sum(r7.map(s=>s.hours))/r7.length:0}}
+function renderSleep(st){const t0=today(),tg=+S.settings.sleep,top=Math.max(10,tg+1);
+ $('#sleepH').textContent=!st.n?'Sleep':st.debt>0?`Sleep: KP owes ${h1(st.debt)}`:`Sleep: ${h1(-st.debt)} ahead`;
+ $('#sleepSub').textContent=!st.n?`Logging the last few nights shows the debt against a ${h1(tg)} target.`:`Against a ${h1(tg)} target. This week ${st.add7>=0?'added '+h1(st.add7):'paid back '+h1(-st.add7)}${p7(st)}.`;
+ function p7(s){return s.n>s.n7?`, the week before ${s.addP>=0?'added '+h1(s.addP):'paid back '+h1(-s.addP)}`:''}
+ const ds14=Array.from({length:14},(_,i)=>add(t0,i-13));
+ $('#bars').innerHTML=ds14.map(d=>{const s=S.sleep.find(x=>x.date===d);return`<div class="c">${s?`<em>${h1(s.hours)}</em><i class="${s.hours<tg-0.01?'low':''}" style="height:${s.hours/top*100}%"></i>`:`<em>·</em>`}</div>`}).join('')+`<div class="tgt" style="bottom:${tg/top*100}%"><span>target ${esc(h1(tg))}</span></div>`;
+ $('#dl').innerHTML=ds14.map((d,i)=>`<span>${i%2&&i!==13?'':pd(d).getMonth()+1+'/'+pd(d).getDate()}</span>`).join('');
+ $('#sleepList').innerHTML=S.sleep.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,10).map(s=>`<li><span>${esc(fmtD(s.date))}: <b>${h1(s.hours)}</b>${s.bed?` <span class="note">${esc(s.bed)} to ${esc(s.wake)}</span>`:''}</span><button class="sm ghost" data-a="sdel" data-id="${esc(s.id)}">Delete</button></li>`).join('')}
+function renderSetup(){const st=S.settings;
+ if(!$('#avail').dataset.on){$('#avail').innerHTML=DOW.map((d,i)=>`<label>${d}<input type="number" min="0" max="24" step="0.5" data-av="${i}"></label>`).join('');$('#fW').innerHTML=DOW.map((d,i)=>`<label><input type="checkbox" value="${i}">${d}</label>`).join('');$('#rW').innerHTML=DOW.map((d,i)=>`<label><input type="checkbox" value="${i}" checked>${d}</label>`).join('');$('#tC').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('#avail').dataset.on=1}
+ document.querySelectorAll('[data-av]').forEach(el=>{if(document.activeElement!==el)el.value=st.avail[el.dataset.av]});
+ for(const[k,id]of[['ogDays','#stO'],['limit','#stL'],['sleep','#stS'],['dayStart','#stA'],['dayEnd','#stB']])if(document.activeElement!==$(id))$(id).value=st[k];
+ {const cw=wkStart(today()),dl=diff(today(),add(cw,6))+1,W=S.weekly||[];
+  $('#wks').innerHTML=W.length?`<table class="stack"><thead><tr><th>Must-do</th><th style="text-align:right">Per week</th><th>This week</th><th>Log</th></tr></thead><tbody>${W.map(q=>{const dn=+(q.log||{})[cw]||0,h=+q.hours||0,rem=Math.max(0,h-dn);
+   return`<tr><td>${edLink('wk',q.id,esc(q.name))} ${wTog('wk',q.id,q.inWork)}${q.ex?' <span class="note">example</span>':''}</td><td class="n">${h1(h)}</td><td>${rem<=0?'<span class="tag ok">Done this week</span>':`${h1(dn)} of ${h1(h)} done<div class="note">${h1(rem/dl)} a day for the ${dl} day${dl>1?'s':''} left</div>`}<div class="wbar"><i style="width:${h?Math.min(100,dn/h*100):0}%"></i></div></td><td><div class="acts"><input type="number" min="0.25" step="0.25" placeholder="hrs" aria-label="Hours done" id="wl_${esc(q.id)}"><button class="sm" data-a="wlog" data-id="${esc(q.id)}">Log</button><button class="sm ghost" data-a="wdone" data-id="${esc(q.id)}">Done this week</button><button class="sm ghost" data-a="wdel" data-id="${esc(q.id)}">Remove</button></div></td></tr>`}).join('')}</tbody></table>`:'<p class="empty">No weekly must-dos yet.</p>'}
+ {const B=(S.blocks||[]).slice().sort((a,b)=>a.start<b.start?-1:1),t0=today();
+  $('#blkList').innerHTML=B.length?B.map(b=>{const hrs=(new Date(b.end)-new Date(b.start))/36e5,past=b.end.slice(0,10)<t0;return`<li${past?' style="opacity:.55"':''}><span>${edLink('blk',b.id,esc(b.name))} ${esc(fmtDT(b.start))} to ${esc(fmtDT(b.end))} <span class="note">${esc(h1(hrs))}${hrs>24?', sleep still counted':''}</span> ${wTog('blk',b.id,b.isWork)}</span><button class="sm ghost" data-a="bdel" data-id="${esc(b.id)}">Remove</button></li>`}).join(''):'<li class="note">Nothing blocked yet.</li>'}
+ $('#rtList').innerHTML=S.routines.length?S.routines.map(r=>`<li><span>${edLink('rt',r.id,esc(r.name))} ${h1(+r.hours)} a day on ${r.days.length===7?'every day':r.days.map(d=>DOW[d]).join(', ')} ${wTog('rt',r.id,r.inWork)}${r.ex?' <span class="note">example</span>':''}</span><button class="sm ghost" data-a="rdel" data-id="${esc(r.id)}">Remove</button></li>`).join(''):'<li class="note">None yet.</li>';
+ $('#fixList').innerHTML=S.fixed.length?S.fixed.map(f=>`<li><span>${edLink('fx',f.id,esc(f.name))}${wTog('fx',f.id,!f.personal)} ${h1(+f.hours)} on ${f.days.map(d=>DOW[d]).join(', ')}${f.ex?' <span class="note">example</span>':''}</span><button class="sm ghost" data-a="fdel" data-id="${esc(f.id)}">Remove</button></li>`).join(''):'<li class="note">None yet.</li>';
+ $('#ovList').innerHTML=S.overrides.length?S.overrides.slice().sort((a,b)=>oFrom(a)<oFrom(b)?-1:1).map(o=>`<li><span><b>${esc(fmtD(oFrom(o)))}${oTo(o)!==oFrom(o)?' to '+esc(fmtD(oTo(o))):''}</b> ${h1(+o.hours)} workable ${esc(o.note||'')}</span><button class="sm ghost" data-a="ed" data-k="ov" data-id="${esc(o.id)}">Edit</button><button class="sm ghost" data-a="odel" data-id="${esc(o.id)}">Remove</button></li>`).join(''):'<li class="note">None yet.</li>';
+ if(document.activeElement!==$('#bk'))$('#bk').value=JSON.stringify(S)}
+
+let tmr,BASE=0,RO=true,TOKEN='',saving=false,LOADED=false;
+const API=(window.PLATE_API||'').trim();
+const status=t=>$('#save').textContent=t;
+const hhmm=()=>{const n=new Date();let h=n.getHours();const ap=h<12?'AM':'PM';h=h%12||12;return`${h}:${pad(n.getMinutes())} ${ap}`};
+function setRO(v){RO=v;document.body.classList.toggle('ro',v);$('#mode').textContent=v?'View only':'Editing';$('#lockBtn').textContent=v?'Edit':'Lock'}
+function save(){if(RO){render();return}S.at=Date.now();render();clearTimeout(tmr);tmr=setTimeout(persist,700)}
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'});return r.json()}
+async function persist(){if(RO||!API)return;if(saving){clearTimeout(tmr);tmr=setTimeout(persist,800);return}saving=true;status('Saving…');
+ try{const r=await api({action:'save',token:TOKEN,base:BASE,json:JSON.stringify(S)});
+  if(r.ok){BASE=r.at;status('Saved at '+hhmm())}
+  else if(r.error==='conflict'){load(JSON.parse(r.json));BASE=r.at;render();status('Changed on another device, reloaded')}
+  else if(r.error==='auth'){lock();status('Edit session expired, unlock again')}
+  else status('Save failed: '+(r.error||'unknown'))}
+ catch(e){status('Save failed, retrying');clearTimeout(tmr);tmr=setTimeout(persist,8000)}finally{saving=false}}
+async function fetchState(){try{if(API){const r=await fetch(API+'?t='+Date.now(),{redirect:'follow'}).then(x=>x.json());if(r.ok&&r.json){load(JSON.parse(r.json));BASE=r.at;LOADED=true;render();status(RO?'Updated '+hhmm():'Editing, saves automatically');return}}
+  const sd=await fetch('seed.json',{cache:'no-store'}).then(x=>x.json());load(sd);BASE=0;LOADED=true;render();status(API?'Starting data, saved online on the first change':'Showing saved data')}
+ catch(e){status('Could not load the schedule')}}
+function lock(){TOKEN='';try{localStorage.removeItem('kp_tok');sessionStorage.removeItem('kp_tok')}catch(e){}setRO(true);render()}
+$('#lockBtn').addEventListener('click',()=>{if(!RO){lock();status('Locked');return}if(!API){status('Editing turns on once the backend is connected');return}$('#pwM').textContent='';$('#pwP').classList.remove('hide');setTimeout(()=>$('#pwI').focus(),30)});
+$('#pwX').addEventListener('click',()=>$('#pwP').classList.add('hide'));
+$('#pwP').addEventListener('click',e=>{if(e.target.id==='pwP')$('#pwP').classList.add('hide')});
+$('#pwF').addEventListener('submit',async e=>{e.preventDefault();$('#pwM').textContent='Checking…';
+ try{const r=await api({action:'login',pw:$('#pwI').value,days:$('#pwR').checked?30:1});$('#pwI').value='';
+  if(!r.ok){$('#pwM').textContent=r.error==='locked'?'Too many wrong tries. Try again in 15 minutes.':'That password is not right.';return}
+  TOKEN=r.token;try{($('#pwR').checked?localStorage:sessionStorage).setItem('kp_tok',TOKEN)}catch(e){}
+  $('#pwP').classList.add('hide');setRO(false);await fetchState()}
+ catch(err){$('#pwM').textContent='Could not reach the server.'}});
+function load(o){if(!o||o.v!==1)return false;const b=blank();S=Object.assign(b,o);S.settings=Object.assign(b.settings,o.settings||{});for(const t of S.tasks)if(isOg(t)&&!t.target&&+t.pace>0){t.target=add(today(),Math.ceil(left(t)/t.pace*7));delete t.pace}return true}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||RO)return;e.preventDefault();const id=b.dataset.id,a=b.dataset.a,t=S.tasks.find(x=>x.id===id);
+ if(a==='log'&&t){const v=+$('#lg_'+id).value;if(v>0){t.spent=(+t.spent||0)+v;stamp(t,{log:v,left:left(t)});if(left(t)<=0)t.doneFlag=true;save()}}
+ if(a==='done'&&t){t.doneFlag=true;save()}if(a==='undo'&&t){t.doneFlag=false;if(left(t)<=0)t.est=(+t.spent||0)+1;save()}
+ if(a==='del'){S.tasks=S.tasks.filter(x=>x.id!==id);save()}
+ if(a==='ed'){openEdit(b.dataset.k,id);return}
+ if((a==='edit'||a==='adj')&&t){openEdit('task',id);return}
+ if(a==='edit'&&t){editId=id;$('#tK').value=isOg(t)?'ongoing':'deadline';kindUI();$('#tP').value=t.target||'';$('#tT').value=t.title;$('#tC').value=t.cat;$('#tE').value=t.est;$('#tS').value=t.spent;$('#tD').value=t.due;$('#tBtn').textContent='Save changes';$('#tCancel').hidden=false;$('#taskF').scrollIntoView({block:'center'});$('#tT').focus()}
+ if(a==='sdel'){S.sleep=S.sleep.filter(x=>x.id!==id);save()}{const q=(S.weekly||[]).find(x=>x.id===id),cw=wkStart(today());if(q){q.log=q.log||{};if(a==='wlog'){const v=+$('#wl_'+id).value;if(v>0){q.log[cw]=(+q.log[cw]||0)+v;save()}}if(a==='wdone'){q.log[cw]=+q.hours||0;save()}if(a==='wdel'){S.weekly=S.weekly.filter(x=>x.id!==id);save()}}}
+ if(a==='bdel'){S.blocks=(S.blocks||[]).filter(x=>x.id!==id);save()}
+ if(a==='rdel'){S.routines=S.routines.filter(x=>x.id!==id);save()}if(a==='fdel'){S.fixed=S.fixed.filter(x=>x.id!==id);save()}if(a==='odel'){S.overrides=S.overrides.filter(x=>x.id!==id);save()}
+ if(a==='adj'&&t){adjId=id;$('#aTi').textContent=t.title;$('#aNo').textContent=`${h1(left(t))} was left. Change it to what is really left now.`;$('#aL').value=Math.round(left(t)*10)/10;$('#aT').value=t.target||'';prev();$('#adjP').classList.remove('hide');$('#aL').focus()}
+ if(a==='take'){const v=JSON.parse(b.dataset.v);S.tasks.push({id:uid(),title:v.t||'New request',cat:'Other',est:v.h,spent:0,due:v.d});$('#verdict').innerHTML=`<span class="yes">Added to KP's plate.</span>`;save()}});
+function kindUI(){const og=$('#tK').value==='ongoing';$('#tDL').classList.toggle('hide',og);$('#tPL').classList.toggle('hide',!og);$('#tD').required=!og;$('#tP').required=og;if(og&&!$('#tP').value)$('#tP').value=add(today(),+S.settings.ogDays||28);
+ $('#tHint').textContent=og?'Its hours left get split evenly over every workable day until the target and held back each day before anything else. Skip a day and the daily share grows. The date only sets the spread, so the latest acceptable date works best.':'The due date is the last day work can happen on it. If KP is away right before, the trip goes under Blocked time.'}
+$('#tK').addEventListener('change',kindUI);
+/* one editor for everything; every save leaves a dated note of what was said last time */
+const COL={task:()=>S.tasks,rt:()=>S.routines,wk:()=>S.weekly,fx:()=>S.fixed,blk:()=>S.blocks,ov:()=>S.overrides};
+const nowISO=()=>{const n=new Date();return ds(n)+'T'+pad(n.getHours())+':'+pad(n.getMinutes())};
+const stamp=(o,e={})=>{o.hist=(o.hist||[]).concat([{at:nowISO(),...e}]).slice(-8)};
+function histLine(o,kind){const H=o.hist||[];if(!H.length)return'<p class="note">No changes recorded yet. Saving now starts the record.</p>';
+ const ln=h=>kind==='task'?(h.log!=null?`On ${fmtDT(h.at)}, ${h1(h.log)} was logged, leaving ${h1(h.left)}.`:`On ${fmtDT(h.at)}, it was marked as needing ${h1(h.left).slice(0,-1)} more hours${h.due?` by ${fmtD(h.due)}`:''}.`):`${h.added?'Added':'Changed'} on ${fmtDT(h.at)}.`;
+ const L=H.slice().reverse();return`<p class="ehl"><b>${esc(ln(L[0]))}</b></p>${L.length>1?`<details><summary class="note">Earlier (${L.length-1})</summary><ul class="list">${L.slice(1).map(h=>`<li class="note">${esc(ln(h))}</li>`).join('')}</ul></details>`:''}`}
+let ED=null;
+function fieldHTML(f){const id='e_'+f.k;if(f.t==='days')return`<div class="wd" style="flex-basis:100%">${DOW.map((d,i)=>`<label><input type="checkbox" name="${id}" value="${i}"${f.v.includes(i)?' checked':''}>${d}</label>`).join('')}</div>`;
+ if(f.t==='check')return`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="${id}"${f.v?' checked':''}>${esc(f.l)}</label>`;
+ if(f.t==='select')return`<label>${esc(f.l)}<select id="${id}">${f.o.map(x=>`<option${x===f.v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
+ return`<label${f.wide?' style="flex:1 1 220px"':''}>${esc(f.l)}<input id="${id}" type="${f.t}" ${f.t==='number'?'min="0" step="0.25"':''} value="${esc(f.v??'')}"${f.req?' required':''}></label>`}
+function openEdit(kind,id){if(RO)return;const o=(COL[kind]?.()||[]).find(x=>x.id===id);if(!o)return;let F,title;
+ if(kind==='task'){const og=isOg(o);title=o.title;F=[{k:'title',l:'Name',t:'text',v:o.title,req:1,wide:1},{k:'cat',l:'Category',t:'select',o:CATS,v:o.cat},{k:'left',l:'Hours it still needs',t:'number',v:Math.round(left(o)*10)/10,req:1},og?{k:'target',l:'Target finish',t:'date',v:o.target,req:1}:{k:'due',l:'Due',t:'date',v:o.due,req:1},{k:'work',l:'Counts as work',t:'check',v:!o.personal}]}
+ else if(kind==='rt'){title=o.name;F=[{k:'name',l:'Name',t:'text',v:o.name,req:1,wide:1},{k:'hours',l:'Hours a day',t:'number',v:o.hours,req:1},{k:'days',t:'days',v:o.days},{k:'inWork',l:"Comes out of KP's work hours",t:'check',v:o.inWork}]}
+ else if(kind==='wk'){title=o.name;F=[{k:'name',l:'Name',t:'text',v:o.name,req:1,wide:1},{k:'hours',l:'Hours a week',t:'number',v:o.hours,req:1},{k:'doneW',l:'Done so far this week',t:'number',v:+(o.log||{})[wkStart(today())]||0},{k:'inWork',l:"Comes out of KP's work hours",t:'check',v:o.inWork}]}
+ else if(kind==='fx'){title=o.name;F=[{k:'name',l:'Name',t:'text',v:o.name,req:1,wide:1},{k:'hours',l:'Hours',t:'number',v:o.hours,req:1},{k:'days',t:'days',v:o.days},{k:'work',l:'Counts as work',t:'check',v:!o.personal}]}
+ else if(kind==='blk'){title=o.name;F=[{k:'name',l:'What',t:'text',v:o.name,req:1,wide:1},{k:'start',l:'From',t:'datetime-local',v:o.start,req:1},{k:'end',l:'To',t:'datetime-local',v:o.end,req:1},{k:'isWork',l:'Counts as work',t:'check',v:o.isWork}]}
+ else{title='Special day';F=[{k:'from',l:'From',t:'date',v:oFrom(o),req:1},{k:'to',l:'To',t:'date',v:oTo(o)},{k:'hours',l:'Workable hours',t:'number',v:o.hours,req:1},{k:'note',l:'Note',t:'text',v:o.note||'',wide:1}]}
+ ED={kind,id,F};$('#eTi').textContent=title;$('#eHist').innerHTML=histLine(o,kind);$('#eBody').innerHTML=F.map(fieldHTML).join('');$('#eDel').textContent='Delete';$('#eDel').dataset.armed='';edPrev();$('#edP').classList.remove('hide');setTimeout(()=>{const f=$('#eBody input');if(f)f.focus()},30)}
+function edPrev(){if(!ED||ED.kind!=='task'){$('#ePrev').textContent='';return}const o=S.tasks.find(x=>x.id===ED.id),L=+$('#e_left').value,tg=(isOg(o)?$('#e_target'):$('#e_due')).value;if(!tg){$('#ePrev').textContent='';return}
+ const n=Math.max(0,diff(today(),tg));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;$('#ePrev').textContent=`${h1(L)} over ${n+1} day${n?'s':''} until ${fmtD(tg)}: about ${h1(L/Math.max(w,1))} on each workable day.`}
+const closeEd=()=>{$('#edP').classList.add('hide');ED=null};
+$('#eX').addEventListener('click',closeEd);$('#edP').addEventListener('click',e=>{if(e.target.id==='edP')closeEd()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ED)closeEd()});
+$('#eBody').addEventListener('input',edPrev);
+$('#eDel').addEventListener('click',()=>{if(!ED)return;const b=$('#eDel');if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Click again to delete';return}
+ const C=ED.kind==='task'?'tasks':{rt:'routines',wk:'weekly',fx:'fixed',blk:'blocks',ov:'overrides'}[ED.kind];S[C]=S[C].filter(x=>x.id!==ED.id);closeEd();save()});
+$('#edF').addEventListener('submit',e=>{e.preventDefault();if(!ED)return;const o=(COL[ED.kind]()||[]).find(x=>x.id===ED.id);if(!o)return closeEd();const g=k=>$('#e_'+k),val={};
+ for(const f of ED.F){if(f.t==='days')val[f.k]=[...document.querySelectorAll(`input[name="e_${f.k}"]:checked`)].map(x=>+x.value);else if(f.t==='check')val[f.k]=g(f.k).checked;else if(f.t==='number')val[f.k]=Math.max(0,+g(f.k).value||0);else val[f.k]=g(f.k).value.trim()}
+ if(val.days&&!val.days.length)return;
+ if(ED.kind==='blk'&&val.end<=val.start){g('end').setCustomValidity('End has to be after the start');g('end').reportValidity();return}
+ if('work' in val){o.personal=!val.work;delete val.work}
+ if(ED.kind==='task'){o.title=val.title;o.cat=val.cat;o.est=(+o.spent||0)+val.left;if(isOg(o)){if(val.target!==o.target||Math.abs(val.left-left(o))>0.01)o.rate0=null;o.target=val.target;o.autoT=0}else o.due=val.due;o.doneFlag=val.left<=0;stamp(o,{left:val.left,due:isOg(o)?o.target:o.due})}
+ else if(ED.kind==='wk'){o.name=val.name;o.hours=val.hours;o.inWork=val.inWork;o.log=o.log||{};o.log[wkStart(today())]=val.doneW;stamp(o)}
+ else if(ED.kind==='ov'){o.from=val.from;o.to=val.to&&val.to>=val.from?val.to:val.from;delete o.date;o.hours=val.hours;o.note=val.note;stamp(o)}
+ else{Object.assign(o,val);stamp(o)}
+ closeEd();save()});
+const wTog=(k,id,on)=>`<label class="wtg" title="Untick for personal, outside work"><input type="checkbox" data-tg="${k}" data-id="${esc(id)}"${on?' checked':''}>Work</label>`;
+const edLink=(k,id,txt)=>`<button type="button" class="lnk" data-a="ed" data-k="${k}" data-id="${esc(id)}" title="Edit">${txt}</button>`;
+const lastSaid=t=>{const h=(t.hist||[]).slice(-1)[0];return h?`<div class="note">${h.log!=null?`Logged ${h1(h.log)} on ${esc(fmtD(h.at.slice(0,10)))}`:`Marked ${h1(h.left)} left on ${esc(fmtD(h.at.slice(0,10)))}`}</div>`:''};
+let adjId=null,PT='week',PO=0;
+document.querySelectorAll('[data-pt]').forEach(b=>b.addEventListener('click',()=>{PT=b.dataset.pt;PO=0;document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+$('#pprev').addEventListener('click',()=>{if(PO>0){PO--;render()}});$('#pnext').addEventListener('click',()=>{PO++;render()});
+$('#plate').addEventListener('pointermove',e=>{const g=e.target.closest('.pp');g?showTip(g.dataset.i,e):hideTip()});
+$('#plate').addEventListener('pointerdown',e=>{const g=e.target.closest('.pp');if(g)showTip(g.dataset.i,e)});
+$('#plate').addEventListener('pointerleave',hideTip);
+document.addEventListener('change',e=>{const c=e.target.closest('[data-tg]');if(!c)return;if(RO){c.checked=!c.checked;return}const k=c.dataset.tg,o=(COL[k]?.()||[]).find(x=>x.id===c.dataset.id);if(!o)return;const on=c.checked;
+ if(k==='task'){o.personal=!on;o.rate0=null;stamp(o,{left:left(o),due:isOg(o)?o.target:o.due})}else if(k==='fx'){o.personal=!on;stamp(o)}else if(k==='blk'){o.isWork=on;stamp(o)}else{o.inWork=on;stamp(o)}save()});
+$('#plate').addEventListener('click',e=>{const g=e.target.closest('.pp'),it=g&&PITEMS[+g.dataset.i];if(it&&it.src){hideTip();openEdit(it.src,it.id)}});
+$('#plist').addEventListener('click',e=>{const li=e.target.closest('li'),it=li&&PITEMS[+li.dataset.i];if(it&&it.src)openEdit(it.src,it.id)});
+$('#plist').addEventListener('pointermove',e=>{const li=e.target.closest('li');if(!li)return;document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${li.dataset.i}"],#plist li[data-i="${li.dataset.i}"]`).forEach(n=>n.classList.add('hl'))});
+$('#plist').addEventListener('pointerleave',hideTip);
+function prev(){const L=+$('#aL').value,tg=$('#aT').value;if(!tg||!(L>=0)){$('#aPrev').textContent='Pick a target date.';return}const n=Math.max(0,diff(today(),tg));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;$('#aPrev').textContent=`That is about ${h1(L/Math.max(w,1))} on each workable day until ${fmtD(tg)}.`}
+$('#aL').addEventListener('input',prev);$('#aT').addEventListener('input',prev);
+const closeAdj=()=>{$('#adjP').classList.add('hide');adjId=null};$('#aX').addEventListener('click',closeAdj);$('#adjP').addEventListener('click',e=>{if(e.target.id==='adjP')closeAdj()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&adjId)closeAdj()});
+$('#adjF').addEventListener('submit',e=>{e.preventDefault();const t=S.tasks.find(x=>x.id===adjId);if(!t)return closeAdj();const L=Math.max(0,+$('#aL').value||0);t.est=(+t.spent||0)+L;t.target=$('#aT').value||t.target;t.autoT=0;t.rate0=null;if(L<=0)t.doneFlag=true;closeAdj();save()});
+function resetTask(){editId=null;const k=$('#tK').value;$('#taskF').reset();$('#tK').value=k;kindUI();$('#tS').value=0;$('#tD').value=add(today(),7);$('#tBtn').textContent='Add to plate';$('#tCancel').hidden=true}
+$('#tCancel').addEventListener('click',resetTask);
+$('#taskF').addEventListener('submit',e=>{e.preventDefault();const og=$('#tK').value==='ongoing',v={personal:!$('#tW').checked,kind:og?'ongoing':'deadline',title:$('#tT').value.trim(),cat:$('#tC').value,est:+$('#tE').value,spent:+$('#tS').value||0,due:og?'':$('#tD').value,target:og?$('#tP').value:'',autoT:0,rate0:null};if(!v.title||(!og&&!v.due))return;
+ if(editId){Object.assign(S.tasks.find(x=>x.id===editId),v)}else{const nt={id:uid(),...v};stamp(nt,{left:left(nt),due:nt.kind==='ongoing'?nt.target:nt.due});S.tasks.push(nt)};resetTask();save()});
+$('#checkF').addEventListener('submit',e=>{e.preventDefault();const h=+$('#cH').value,d=$('#cD').value,ti=$('#cT').value.trim();if(!(h>0)||!d)return;const r=test(h,d),v=esc(JSON.stringify({t:ti,h,d}));
+ let earliest=null;if(!r.ok)for(let k=0;k<=365;k++){const dd=add(today(),k);if(dd<=d)continue;if(test(h,dd).ok){earliest=dd;break}}
+ const name=ti?esc(ti):'This';
+ $('#verdict').innerHTML=r.ok?`<span class="yes">Yes, it fits.</span> ${name} (${h1(h)} by ${esc(fmtD(d))}) leaves every current deadline and ongoing project's daily hours intact${ongoing().some(t=>!t.target)?', though it takes spare time from projects that have no target':''}. <button type="button" class="sm" data-a="take" data-v="${v}">Add it to KP's plate</button>`
+ :`<span class="no">No, not by ${esc(fmtD(d))}.</span> Taking it means ${h1(r.extra)} of work won't get done in time${r.hit.length?`, and these slip: ${r.hit.map(t=>esc(t.title)).join(', ')}`:''}. ${earliest?`The earliest date that could honestly be promised is <b>${esc(fmtD(earliest))}</b>.`:'There is no room for it in the next year at the current hours.'}${earliest?` <button type="button" class="sm ghost" data-a="take" data-v="${esc(JSON.stringify({t:ti,h,d:earliest}))}">Add it due ${esc(fmtD(earliest))}</button>`:''}`});
+$('#sleepF').addEventListener('submit',e=>{e.preventDefault();const d=$('#sD').value;let h=+$('#sHr').value,bed=$('#sB').value,wk=$('#sW').value;
+ if(!(h>0)){const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};h=((m(wk)-m(bed)+1440)%1440)/60}else{bed='';wk=''}
+ if(!d||!(h>0))return;S.sleep=S.sleep.filter(x=>x.date!==d);S.sleep.push({id:uid(),date:d,hours:Math.round(h*100)/100,bed,wake:wk});$('#sHr').value='';$('#sD').value=add(d,1)>today()?today():add(d,1);save()});
+$('#avail').addEventListener('change',e=>{const i=e.target.dataset.av;if(i!=null){S.settings.avail[i]=Math.max(0,+e.target.value||0);save()}});
+for(const[k,id]of[['ogDays','#stO'],['limit','#stL'],['sleep','#stS'],['dayStart','#stA'],['dayEnd','#stB']])$(id).addEventListener('change',e=>{S.settings[k]=+e.target.value||0;save()});
+$('#blkF').addEventListener('submit',e=>{e.preventDefault();const st=$('#bS').value,en=$('#bE').value;if(!st||!en||en<=st){$('#bE').setCustomValidity('End has to be after the start');$('#bE').reportValidity();return}$('#bE').setCustomValidity('');S.blocks=S.blocks||[];S.blocks.push({id:uid(),hist:[{at:nowISO(),added:1}],name:$('#bN').value.trim(),start:st,end:en,isWork:$('#bW').checked});e.target.reset();$('#bW').checked=true;save()});
+$('#bE').addEventListener('input',()=>$('#bE').setCustomValidity(''));
+$('#bS').addEventListener('change',()=>{if(!$('#bE').value)$('#bE').value=$('#bS').value});
+$('#wkF').addEventListener('submit',e=>{e.preventDefault();S.weekly=S.weekly||[];S.weekly.push({id:uid(),hist:[{at:nowISO(),added:1}],name:$('#wN').value.trim(),hours:+$('#wH').value,inWork:$('#wI').checked,log:{}});e.target.reset();save()});
+$('#rtF').addEventListener('submit',e=>{e.preventDefault();const dd=[...document.querySelectorAll('#rW input:checked')].map(x=>+x.value);if(!dd.length)return;S.routines.push({id:uid(),hist:[{at:nowISO(),added:1}],name:$('#rN').value.trim(),hours:+$('#rH').value,days:dd,inWork:$('#rI').checked});$('#rN').value='';$('#rH').value='';$('#rI').checked=false;document.querySelectorAll('#rW input').forEach(x=>x.checked=true);save()});
+$('#fixF').addEventListener('submit',e=>{e.preventDefault();const dd=[...document.querySelectorAll('#fW input:checked')].map(x=>+x.value);if(!dd.length){$('#fW').style.outline='2px solid var(--or)';return}$('#fW').style.outline='';S.fixed.push({id:uid(),hist:[{at:nowISO(),added:1}],personal:!$('#fWk').checked,name:$('#fN').value.trim(),hours:+$('#fH').value,days:dd});e.target.reset();save()});
+$('#ovF').addEventListener('submit',e=>{e.preventDefault();const d=$('#oD').value;let t=$('#oT').value||d;if(t<d)t=d;S.overrides=S.overrides.filter(x=>oTo(x)<d||oFrom(x)>t);S.overrides.push({id:uid(),hist:[{at:nowISO(),added:1}],from:d,to:t,hours:+$('#oH').value||0,note:$('#oN').value.trim()});e.target.reset();$('#oH').value=0;save()});
+$('#bkC').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('#bkMsg').textContent='Backup copied.'}catch(e){$('#bk').select();$('#bkMsg').textContent='Select the text above and copy it.'}});
+$('#bkI').addEventListener('click',()=>{try{const o=JSON.parse($('#bk').value);if(load(o)){save();$('#bkMsg').textContent='Backup imported.'}else $('#bkMsg').textContent='That does not look like a backup from this page.'}catch(e){$('#bkMsg').textContent='Could not read that text.'}});
+false&&$('#exR').addEventListener('click',()=>{S.tasks=S.tasks.filter(x=>!x.ex);S.fixed=S.fixed.filter(x=>!x.ex);S.routines=S.routines.filter(x=>!x.ex);S.weekly=(S.weekly||[]).filter(x=>!x.ex);S.sleep=S.sleep.filter(x=>!x.ex);$('#bkMsg').textContent='Example data removed.';save()});
+
+setRO(true);render();
+{let lastMin=-1,lastDay=today();const tick=()=>{const n=new Date();let h=n.getHours(),ap=h<12?'AM':'PM';h=h%12||12;$('#clk').textContent=`${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())} ${ap}`;
+ $('#clkD').textContent=`${['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][n.getDay()]}, ${['January','February','March','April','May','June','July','August','September','October','November','December'][n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;
+ const m=n.getMinutes();if(m!==lastMin){const first=lastMin<0;lastMin=m;const busy=ED||adjId||(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));if(!first&&!busy&&(m%5===0||today()!==lastDay)){lastDay=today();render()}}};tick();setInterval(tick,1000)}
+(async()=>{try{TOKEN=localStorage.getItem('kp_tok')||sessionStorage.getItem('kp_tok')||''}catch(e){}
+ if(TOKEN&&API){try{const r=await api({action:'check',token:TOKEN});if(r.ok)setRO(false);else lock()}catch(e){}}
+ await fetchState()})();
+setInterval(()=>{const busy=ED||!$('#pwP').classList.contains('hide')||(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));if(RO&&!busy&&API&&!document.hidden)fetchState()},120000);
+}
+</script></body></html>

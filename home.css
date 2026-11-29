@@ -554,3 +554,20 @@ body { font-size: 15.5px; line-height: 1.6; }
   .hero-grid .roles, .hero-grid .cta-row, .hero-grid .meta-row { order: 3; }
   .hero .kicker { align-self: flex-start; }
 }
+
+/* ---------- Today on the schedule (one-line widget) --------------------- */
+.kp-now-wrap { padding-top: 0; padding-bottom: 0; border: 0; }
+.kp-now {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px;
+  padding: 12px 18px; border: 1px solid var(--border); border-radius: var(--r);
+  background: var(--card); box-shadow: var(--shadow-sm); color: var(--dim); font-size: 15px;
+}
+.kp-now:hover { text-decoration: none; border-color: var(--border-hi); color: var(--dim); box-shadow: var(--shadow-md); }
+.kp-live { width: 8px; height: 8px; border-radius: 50%; background: var(--live); align-self: center; box-shadow: 0 0 0 3px rgba(21,128,61,.15); }
+.kp-clock { font-family: "Source Serif 4", Georgia, serif; font-size: 20px; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kp-date { white-space: nowrap; }
+.kp-dot { color: var(--border-hi); }
+.kp-short { color: #b45309; font-weight: 600; }
+.kp-go { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
+@media (max-width: 640px) { .kp-dot { display: none; } .kp-now { font-size: 14px; } .kp-go { margin-left: 0; } }
+@media (prefers-reduced-motion: no-preference) { .kp-live { animation: kpPulse 2s ease-in-out infinite; } @keyframes kpPulse { 50% { opacity: .35; } } }
