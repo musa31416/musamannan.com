@@ -58,8 +58,8 @@ button.ghost{background:transparent;color:var(--co)}button.sm{min-height:36px;pa
 .track i{display:block;height:100%}.fx{background:var(--co)}.wk{background:var(--mid)}.ogb{background:repeating-linear-gradient(135deg,var(--og) 0 5px,var(--plate) 5px 8px)}
 .hide{display:none!important}#sleepList li.sday{border-bottom:0;padding-bottom:0;margin-top:6px}#sleepList li.sent{padding-left:14px}
 nav.site{border-bottom:1px solid var(--rule);background:var(--bg)}.sitebar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}.brand{font-weight:700;color:var(--ink);text-decoration:none}.brand:hover{color:var(--co)}.crumb{color:var(--mut);font-size:14px}.crumb::before{content:"/";margin-right:12px;color:var(--rule)}.sitebar .sp{flex:1}.mode{font-size:13px;color:var(--mut)}body:not(.ro) .mode{color:var(--co);font-weight:600}
-body.ro .form,body.ro #taskF,body.ro .acts,body.ro #setup,body.ro button[data-a]:not(.chip),body.ro #eDel,body.ro #sleepF,body.ro #doneList .acts{display:none!important}
-body.ro .chip,body.ro .lnk,body.ro .wtg{pointer-events:none}body.ro .lnk{text-decoration:none}body.ro .wtg input{opacity:.7}
+body.ro .form,body.ro #taskF,body.ro .acts,body.ro #setup,body.ro button[data-a]:not(.chip):not(.lnk),body.ro #eDel,body.ro #sleepF,body.ro #doneList .acts{display:none!important}
+body.ro .wtg{pointer-events:none}body.ro #eSave,body.ro #eDel,body.ro #ePrev{display:none!important}body.ro #eBody input,body.ro #eBody select{background:var(--pale);color:var(--ink);opacity:1;border-color:transparent}body.ro .wtg input{opacity:.7}
 body.ro a[href="#setup"]{display:none}.ppb{background:repeating-linear-gradient(135deg,var(--mut) 0 5px,var(--plate) 5px 8px)}.wtg{display:inline-flex;flex-direction:row;align-items:center;gap:5px;font-size:13px;color:var(--mut);margin-left:6px;cursor:pointer;white-space:nowrap;vertical-align:middle}.wtg input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--co)}.pchip{border-color:var(--mut)}.pnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}.pnav button{min-width:44px;font-size:20px}.pnav button:disabled{opacity:.35;cursor:default}
 .wbar{height:8px;border-radius:4px;background:var(--pale);overflow:hidden;margin-top:4px;min-width:90px}.wbar i{display:block;height:100%;background:var(--co)}.rtb{background:radial-gradient(circle,var(--plate) 1.3px,transparent 1.6px) 0 0/5px 5px,color-mix(in srgb,var(--co) 60%,var(--plate))}.slb{background:var(--mut)}.rob{background:radial-gradient(circle,var(--ink) 1.2px,transparent 1.5px) 0 0/5px 5px,color-mix(in srgb,var(--mut) 30%,var(--plate))}
 .d24{margin-top:16px;border:1px solid var(--rule);border-radius:14px;padding:16px}.d24 h3{margin:0 0 4px;font-size:18px}.d24 .track{height:30px;margin:10px 0 6px}.d24 .lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.d24 .lgd span{white-space:nowrap}.d24 p{margin:8px 0 0;font-size:14px}.ovb{background:var(--or)}
@@ -141,7 +141,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <form id="ovF" class="row" style="margin-top:10px"><label>From<input id="oD" type="date" required></label><label>To (optional)<input id="oT" type="date"></label><label>Workable hours<input id="oH" type="number" min="0" step="0.5" value="0" required></label><label>Note<input id="oN"></label><button>Add day</button></form></div>
  <div class="form"><b>Backup</b><p class="note">Copy this text somewhere safe, or paste a backup and import it.</p><textarea id="bk"></textarea><div class="row" style="margin-top:8px"><button type="button" class="ghost" id="bkC">Copy backup</button><button type="button" class="ghost" id="bkI">Import pasted backup</button></div><p class="note" id="bkMsg"></p></div>
 </div></section>
-<div id="edP" class="hide"><form id="edF"><h3 style="margin:0 0 6px;font-family:'Source Serif 4',Georgia,serif;font-size:24px" id="eTi"></h3><div id="eHist"></div><div class="row" id="eBody" style="margin-top:12px"></div><p class="note" id="ePrev"></p><div class="row" style="margin-top:10px"><button>Save</button><button type="button" class="ghost" id="eX">Cancel</button><button type="button" class="ghost" id="eDel" style="margin-left:auto;border-color:var(--or);color:var(--or)">Delete</button></div></form></div>
+<div id="edP" class="hide"><form id="edF"><h3 style="margin:0 0 6px;font-family:'Source Serif 4',Georgia,serif;font-size:24px" id="eTi"></h3><div id="eHist"></div><div class="row" id="eBody" style="margin-top:12px"></div><p class="note" id="ePrev"></p><div class="row" style="margin-top:10px"><button id="eSave">Save</button><button type="button" class="ghost" id="eX">Cancel</button><button type="button" class="ghost" id="eDel" style="margin-left:auto;border-color:var(--or);color:var(--or)">Delete</button></div></form></div>
 <div id="adjP" class="hide"><form id="adjF"><h3 style="margin:0 0 4px" id="aTi"></h3><p class="note" id="aNo" style="margin:0 0 12px"></p><div class="row"><label>Hours left from today<input id="aL" type="number" min="0" step="0.5" required></label><label>Target finish<input id="aT" type="date" required></label></div><p class="note" id="aPrev"></p><div class="row"><button>Recalibrate</button><button type="button" class="ghost" id="aX">Cancel</button></div></form></div>
 <script>
 {
@@ -270,7 +270,7 @@ function drawPlate(items,limit,wlim=0){const nights=Math.max(1,Math.round(limit/
 let PLATE={tot:0,over:0,limit:40};
 function tipText(i){const P=PLATE;if(i==='over')return[`Overflow: ${h1(P.over)}`,`More hours than exist in this span (${h1(P.limit)}), even with zero sleep. Something has to move.`];if(i==='sleep'){const sl=P.limit-P.tot;return[`Possible sleep: ${h1(sl/P.nights)} a night`,sl<P.stg-0.05?`${h1((P.stg-sl)/P.nights)} a night short of the ${h1(P.stg/P.nights)} target, before meals or commute are counted`:`Everything left once all of this is done. ${h1((sl-P.stg)/P.nights)} a night above target.`]}
  if(i==='rim-life')return[`Life outside work: ${h1(P.lifeH)}`,'Routines, must-dos and blocked time that are not work'];if(i==='rim-in')return[`Work within the limit: ${h1(Math.min(P.workH,P.wlim))}`,`The limit for this span is ${h1(P.wlim)}`];
- if(i==='rim-over')return[`Work past the limit: ${h1(P.workH-P.wlim)}`,`${h1(P.workH)} of work against a ${h1(P.wlim)} limit`];if(i==='rim-room')return[`Work room left: ${h1(P.wlim-P.workH)}`,'Hours still open for work before the limit is hit'];const it=PITEMS[+i];return it?[`${it.name}: ${h1(it.h)}`,`${KIND[it.k]}${it.note?', '+it.note:''}${it.src?'. Click to edit.':''}`]:null}
+ if(i==='rim-over')return[`Work past the limit: ${h1(P.workH-P.wlim)}`,`${h1(P.workH)} of work against a ${h1(P.wlim)} limit`];if(i==='rim-room')return[`Work room left: ${h1(P.wlim-P.workH)}`,'Hours still open for work before the limit is hit'];const it=PITEMS[+i];return it?[`${it.name}: ${h1(it.h)}`,`${KIND[it.k]}${it.note?', '+it.note:''}${it.src?(RO?'. Click for its history.':'. Click to edit.'):''}`]:null}
 function showTip(i,e){const t=tipText(i),tip=$('#tip');if(!t){tip.hidden=true;return}tip.children[0].textContent=t[0];tip.children[1].textContent=t[1];tip.hidden=false;
  const r=$('.platefig').getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+tip.offsetWidth>r.width)x=Math.max(0,x-tip.offsetWidth-28);tip.style.left=x+'px';tip.style.top=y+'px';
  document.querySelectorAll('.pp.hl,#plist li.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${i}"],#plist li[data-i="${i}"]`).forEach(n=>n.classList.add('hl'))}
@@ -386,7 +386,7 @@ $('#pwF').addEventListener('submit',async e=>{e.preventDefault();$('#pwM').textC
  catch(err){$('#pwM').textContent='Could not reach the server.'}});
 function load(o){if(!o||o.v!==1)return false;const b=blank();S=Object.assign(b,o);S.settings=Object.assign(b.settings,o.settings||{});for(const t of S.tasks)if(isOg(t)&&!t.target&&+t.pace>0){t.target=add(today(),Math.ceil(left(t)/t.pace*7));delete t.pace}return true}
 
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||RO)return;e.preventDefault();const id=b.dataset.id,a=b.dataset.a,t=S.tasks.find(x=>x.id===id);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||(RO&&!['ed','edit','adj'].includes(b.dataset.a)))return;e.preventDefault();const id=b.dataset.id,a=b.dataset.a,t=S.tasks.find(x=>x.id===id);
  if(a==='log'&&t){const v=+$('#lg_'+id).value;if(v>0){t.spent=(+t.spent||0)+v;stamp(t,{log:v,left:left(t)});if(left(t)<=0)t.doneFlag=true;save()}}
  if(a==='done'&&t){t.doneFlag=true;save()}if(a==='undo'&&t){t.doneFlag=false;if(left(t)<=0)t.est=(+t.spent||0)+1;save()}
  if(a==='del'){S.tasks=S.tasks.filter(x=>x.id!==id);save()}
@@ -405,7 +405,7 @@ $('#tK').addEventListener('change',kindUI);
 const COL={task:()=>S.tasks,rt:()=>S.routines,wk:()=>S.weekly,fx:()=>S.fixed,blk:()=>S.blocks,ov:()=>S.overrides};
 const nowISO=()=>{const n=new Date();return ds(n)+'T'+pad(n.getHours())+':'+pad(n.getMinutes())};
 const stamp=(o,e={})=>{o.hist=(o.hist||[]).concat([{at:nowISO(),...e}])};
-function histLine(o,kind){const H=o.hist||[];if(!H.length)return'<p class="note">No changes recorded yet. Saving now starts the record.</p>';
+function histLine(o,kind){const H=o.hist||[];if(!H.length)return'<p class="note">No changes recorded yet.</p>';
  const ln=h=>kind==='task'?(h.log!=null?`On ${fmtDT(h.at)}, ${h1(h.log)} was logged, leaving ${h1(h.left)}.`:`On ${fmtDT(h.at)}, it was marked as needing ${h1(h.left).slice(0,-1)} more hours${h.due?` by ${fmtD(h.due)}`:''}.`):`${h.added?'Added':'Changed'} on ${fmtDT(h.at)}.`;
  const L=H.slice().reverse();return`<p class="ehl"><b>${esc(ln(L[0]))}</b></p>${L.length>1?`<details><summary class="note">Earlier (${L.length-1})</summary><ul class="list">${L.slice(1).map(h=>`<li class="note">${esc(ln(h))}</li>`).join('')}</ul></details>`:''}`}
 let ED=null;
@@ -413,14 +413,14 @@ function fieldHTML(f){const id='e_'+f.k;if(f.t==='days')return`<div class="wd" s
  if(f.t==='check')return`<label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="${id}"${f.v?' checked':''}>${esc(f.l)}</label>`;
  if(f.t==='select')return`<label>${esc(f.l)}<select id="${id}">${f.o.map(x=>`<option${x===f.v?' selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
  return`<label${f.wide?' style="flex:1 1 220px"':''}>${esc(f.l)}<input id="${id}" type="${f.t}" ${f.t==='number'?'min="0" step="0.25"':''} value="${esc(f.v??'')}"${f.req?' required':''}></label>`}
-function openEdit(kind,id){if(RO)return;const o=(COL[kind]?.()||[]).find(x=>x.id===id);if(!o)return;let F,title;
+function openEdit(kind,id){const o=(COL[kind]?.()||[]).find(x=>x.id===id);if(!o)return;let F,title;
  if(kind==='task'){const og=isOg(o);title=o.title;F=[{k:'title',l:'Name',t:'text',v:o.title,req:1,wide:1},{k:'cat',l:'Category',t:'select',o:CATS,v:o.cat},{k:'left',l:'Hours it still needs',t:'number',v:Math.round(left(o)*10)/10,req:1},og?{k:'target',l:'Target finish',t:'date',v:o.target,req:1}:{k:'due',l:'Due',t:'date',v:o.due,req:1},{k:'work',l:'Counts as work',t:'check',v:!o.personal}]}
  else if(kind==='rt'){title=o.name;F=[{k:'name',l:'Name',t:'text',v:o.name,req:1,wide:1},{k:'hours',l:'Hours a day',t:'number',v:o.hours,req:1},{k:'days',t:'days',v:o.days},{k:'inWork',l:"Comes out of KP's work hours",t:'check',v:o.inWork}]}
  else if(kind==='wk'){title=o.name;F=[{k:'name',l:'Name',t:'text',v:o.name,req:1,wide:1},{k:'hours',l:'Hours a week',t:'number',v:o.hours,req:1},{k:'doneW',l:'Done so far this week',t:'number',v:+(o.log||{})[wkStart(today())]||0},{k:'inWork',l:"Comes out of KP's work hours",t:'check',v:o.inWork}]}
  else if(kind==='fx'){title=o.name;F=[{k:'name',l:'Name',t:'text',v:o.name,req:1,wide:1},{k:'hours',l:'Hours',t:'number',v:o.hours,req:1},{k:'days',t:'days',v:o.days},{k:'work',l:'Counts as work',t:'check',v:!o.personal}]}
  else if(kind==='blk'){title=o.name;F=[{k:'name',l:'What',t:'text',v:o.name,req:1,wide:1},{k:'start',l:'From',t:'datetime-local',v:o.start,req:1},{k:'end',l:'To',t:'datetime-local',v:o.end,req:1},{k:'isWork',l:'Counts as work',t:'check',v:o.isWork}]}
  else{title='Special day';F=[{k:'from',l:'From',t:'date',v:oFrom(o),req:1},{k:'to',l:'To',t:'date',v:oTo(o)},{k:'hours',l:'Workable hours',t:'number',v:o.hours,req:1},{k:'note',l:'Note',t:'text',v:o.note||'',wide:1}]}
- ED={kind,id,F};$('#eTi').textContent=title;$('#eHist').innerHTML=histLine(o,kind);$('#eBody').innerHTML=F.map(fieldHTML).join('');$('#eDel').textContent='Delete';$('#eDel').dataset.armed='';edPrev();$('#edP').classList.remove('hide');setTimeout(()=>{const f=$('#eBody input');if(f)f.focus()},30)}
+ ED={kind,id,F};$('#eTi').textContent=title;$('#eHist').innerHTML=histLine(o,kind);$('#eBody').innerHTML=F.map(fieldHTML).join('');$('#eDel').textContent='Delete';$('#eDel').dataset.armed='';edPrev();$('#edP').classList.remove('hide');$('#eX').textContent=RO?'Close':'Cancel';if(RO){document.querySelectorAll('#eBody input,#eBody select').forEach(x=>x.disabled=true);setTimeout(()=>$('#eX').focus(),30)}else setTimeout(()=>{const f=$('#eBody input');if(f)f.focus()},30)}
 function edPrev(){if(!ED||ED.kind!=='task'){$('#ePrev').textContent='';return}const o=S.tasks.find(x=>x.id===ED.id),L=+$('#e_left').value,tg=(isOg(o)?$('#e_target'):$('#e_due')).value;if(!tg){$('#ePrev').textContent='';return}
  const n=Math.max(0,diff(today(),tg));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;$('#ePrev').textContent=`${h1(L)} over ${n+1} day${n?'s':''} until ${fmtD(tg)}: about ${h1(L/Math.max(w,1))} on each workable day.`}
 const closeEd=()=>{$('#edP').classList.add('hide');ED=null};
@@ -429,7 +429,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ED)closeEd()});
 $('#eBody').addEventListener('input',edPrev);
 $('#eDel').addEventListener('click',()=>{if(!ED)return;const b=$('#eDel');if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Click again to delete';return}
  const C=ED.kind==='task'?'tasks':{rt:'routines',wk:'weekly',fx:'fixed',blk:'blocks',ov:'overrides'}[ED.kind];S[C]=S[C].filter(x=>x.id!==ED.id);closeEd();save()});
-$('#edF').addEventListener('submit',e=>{e.preventDefault();if(!ED)return;const o=(COL[ED.kind]()||[]).find(x=>x.id===ED.id);if(!o)return closeEd();const g=k=>$('#e_'+k),val={};
+$('#edF').addEventListener('submit',e=>{e.preventDefault();if(!ED||RO)return;const o=(COL[ED.kind]()||[]).find(x=>x.id===ED.id);if(!o)return closeEd();const g=k=>$('#e_'+k),val={};
  for(const f of ED.F){if(f.t==='days')val[f.k]=[...document.querySelectorAll(`input[name="e_${f.k}"]:checked`)].map(x=>+x.value);else if(f.t==='check')val[f.k]=g(f.k).checked;else if(f.t==='number')val[f.k]=Math.max(0,+g(f.k).value||0);else val[f.k]=g(f.k).value.trim()}
  if(val.days&&!val.days.length)return;
  if(ED.kind==='blk'&&val.end<=val.start){g('end').setCustomValidity('End has to be after the start');g('end').reportValidity();return}
@@ -449,8 +449,8 @@ $('#pprev').addEventListener('click',()=>{if(PO>0){PO--;render()}});$('#pnext').
 let LASTPT='mouse',SEL=null;
 const isTouch=()=>LASTPT!=='mouse';
 document.addEventListener('pointerdown',e=>{LASTPT=e.pointerType||'mouse'},true);
-function pinTip(i){SEL=i;const t=tipText(i),tip=$('#tip');if(!t){unpin();return}const it=PITEMS[+i],tail=!RO&&it&&it.src?'Tap it again to edit.':'';
- tip.children[0].textContent=t[0];tip.children[1].textContent=t[1].replace(/\.?\s*Click to edit\.$/,'.')+(tail?' '+tail:'');tip.classList.add('pin');tip.hidden=false;
+function pinTip(i){SEL=i;const t=tipText(i),tip=$('#tip');if(!t){unpin();return}const it=PITEMS[+i],tail=it&&it.src?(RO?'Tap it again for its history.':'Tap it again to edit.'):'';
+ tip.children[0].textContent=t[0];tip.children[1].textContent=t[1].replace(/\.?\s*Click (to edit|for its history)\.$/,'.')+(tail?' '+tail:'');tip.classList.add('pin');tip.hidden=false;
  document.querySelectorAll('.pp.hl,#plist li.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${i}"],#plist li[data-i="${i}"]`).forEach(n=>n.classList.add('hl'))}
 function unpin(){SEL=null;$('#tip').classList.remove('pin');hideTip()}
 $('#plate').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('.pp');$('#tip').classList.remove('pin');SEL=null;g?showTip(g.dataset.i,e):hideTip()});
@@ -459,10 +459,10 @@ document.addEventListener('click',e=>{if(SEL!=null&&!e.target.closest('#plate,#p
 document.addEventListener('change',e=>{const c=e.target.closest('[data-tg]');if(!c)return;if(RO){c.checked=!c.checked;return}const k=c.dataset.tg,o=(COL[k]?.()||[]).find(x=>x.id===c.dataset.id);if(!o)return;const on=c.checked;
  if(k==='task'){o.personal=!on;o.rate0=null;stamp(o,{left:left(o),due:isOg(o)?o.target:o.due})}else if(k==='fx'){o.personal=!on;stamp(o)}else if(k==='blk'){o.isWork=on;stamp(o)}else{o.inWork=on;stamp(o)}save()});
 $('#plate').addEventListener('click',e=>{const g=e.target.closest('.pp'),i=g&&g.dataset.i,it=g&&PITEMS[+i];
- if(isTouch()){if(!g){unpin();return}if(SEL===i&&!RO&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
- if(it&&it.src&&!RO){hideTip();openEdit(it.src,it.id)}});
+ if(isTouch()){if(!g){unpin();return}if(SEL===i&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
+ if(it&&it.src){hideTip();openEdit(it.src,it.id)}});
 $('#plist').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=li.dataset.i,it=PITEMS[+i];
- if(RO||isTouch()){if(SEL===i&&!RO&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
+ if(isTouch()){if(SEL===i&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
  if(it&&it.src)openEdit(it.src,it.id)});
 $('#plist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||SEL!=null)return;const li=e.target.closest('li');if(!li)return;document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${li.dataset.i}"],#plist li[data-i="${li.dataset.i}"]`).forEach(n=>n.classList.add('hl'))});
 $('#plist').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&SEL==null)hideTip()});
