@@ -56,7 +56,7 @@ button.ghost{background:transparent;color:var(--co)}button.sm{min-height:36px;pa
 .day .lb{font-size:14px;font-weight:500;white-space:nowrap}.day .lb.t{color:var(--co)}
 .track{height:22px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);display:flex;overflow:hidden}
 .track i{display:block;height:100%}.fx{background:var(--co)}.wk{background:var(--mid)}.ogb{background:repeating-linear-gradient(135deg,var(--og) 0 5px,var(--plate) 5px 8px)}
-.hide{display:none!important}
+.hide{display:none!important}#sleepList li.sday{border-bottom:0;padding-bottom:0;margin-top:6px}#sleepList li.sent{padding-left:14px}
 nav.site{border-bottom:1px solid var(--rule);background:var(--bg)}.sitebar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}.brand{font-weight:700;color:var(--ink);text-decoration:none}.brand:hover{color:var(--co)}.crumb{color:var(--mut);font-size:14px}.crumb::before{content:"/";margin-right:12px;color:var(--rule)}.sitebar .sp{flex:1}.mode{font-size:13px;color:var(--mut)}body:not(.ro) .mode{color:var(--co);font-weight:600}
 body.ro .form,body.ro #taskF,body.ro .acts,body.ro #setup,body.ro button[data-a]:not(.chip),body.ro #eDel,body.ro #sleepF,body.ro #doneList .acts{display:none!important}
 body.ro .chip,body.ro .lnk,body.ro .wtg{pointer-events:none}body.ro .lnk{text-decoration:none}body.ro .wtg input{opacity:.7}
@@ -127,7 +127,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 </div></section>
 <section class="band alt" id="sleep"><div class="wrap"><h2 id="sleepH">Sleep</h2><p class="sub" id="sleepSub"></p>
  <div class="sleep"><div><div class="bars" id="bars"></div><div class="dl" id="dl"></div><p class="note">Last 14 nights. Orange bars fall short of the target. Nights not logged are left out of the debt.</p></div>
- <div><form class="form" id="sleepF" style="margin-top:0"><div class="row"><label>Woke up on<input id="sD" type="date" required></label><label>Went to bed<input id="sB" type="time" value="01:00"></label><label>Woke at<input id="sW" type="time" value="08:00"></label><label>Or hours<input id="sHr" type="number" min="0" max="16" step="0.25" placeholder="auto"></label><button>Log night</button></div></form>
+ <div><form class="form" id="sleepF" style="margin-top:0"><div class="row"><label>Woke up on<input id="sD" type="date" required></label><label>Went to bed<input id="sB" type="time" value="01:00"></label><label>Woke at<input id="sW" type="time" value="08:00"></label><label>Or hours<input id="sHr" type="number" min="0" max="16" step="0.25" placeholder="auto"></label><button>Log sleep</button></div><p class="note" style="margin:8px 0 0">Every entry is kept. Several sleeps logged on the same day add up to that day's total.</p></form>
  <ul class="list" id="sleepList"></ul></div></div></div></section>
 <section class="band" id="setup"><div class="wrap"><h2>Setup</h2><p class="sub">How many hours KP can really work on each weekday, and what is already fixed.</p>
  <div class="form"><b>Hours KP can work, by weekday</b><div class="grid7" id="avail" style="margin-top:8px"></div>
@@ -328,16 +328,21 @@ function renderInner(){
  renderSleep(debt);renderSetup();
  if(!$('#cD').value)$('#cD').value=add(t0,7);if(!$('#tD').value)$('#tD').value=add(t0,7);if(!$('#sD').value)$('#sD').value=t0;
 }
-function sleepStats(){const t0=today(),tg=+S.settings.sleep,r=S.sleep.filter(s=>{const d=diff(s.date,t0);return d>=0&&d<14}),r7=r.filter(s=>diff(s.date,t0)<7),p7=r.filter(s=>diff(s.date,t0)>=7);
+/* a day's sleep is the sum of every entry logged for it, so naps add up */
+const sleepByDay=()=>{const m={};for(const x of S.sleep||[])m[x.date]=(m[x.date]||0)+(+x.hours||0);return m};
+const fmtT=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);const ap=h<12?'AM':'PM';h=h%12||12;return`${h}${m?':'+pad(m):''} ${ap}`};
+function sleepStats(){const t0=today(),tg=+S.settings.sleep,r=Object.entries(sleepByDay()).map(([date,hours])=>({date,hours})).filter(s=>{const d=diff(s.date,t0);return d>=0&&d<14}),r7=r.filter(s=>diff(s.date,t0)<7),p7=r.filter(s=>diff(s.date,t0)>=7);
  return{n:r.length,n7:r7.length,debt:sum(r.map(s=>tg-s.hours)),add7:sum(r7.map(s=>tg-s.hours)),addP:sum(p7.map(s=>tg-s.hours)),avg7:r7.length?sum(r7.map(s=>s.hours))/r7.length:0}}
 function renderSleep(st){const t0=today(),tg=+S.settings.sleep,top=Math.max(10,tg+1);
  $('#sleepH').textContent=!st.n?'Sleep':st.debt>0?`Sleep: KP owes ${h1(st.debt)}`:`Sleep: ${h1(-st.debt)} ahead`;
  $('#sleepSub').textContent=!st.n?`Logging the last few nights shows the debt against a ${h1(tg)} target.`:`Against a ${h1(tg)} target. This week ${st.add7>=0?'added '+h1(st.add7):'paid back '+h1(-st.add7)}${p7(st)}.`;
  function p7(s){return s.n>s.n7?`, the week before ${s.addP>=0?'added '+h1(s.addP):'paid back '+h1(-s.addP)}`:''}
  const ds14=Array.from({length:14},(_,i)=>add(t0,i-13));
- $('#bars').innerHTML=ds14.map(d=>{const s=S.sleep.find(x=>x.date===d);return`<div class="c">${s?`<em>${h1(s.hours)}</em><i class="${s.hours<tg-0.01?'low':''}" style="height:${s.hours/top*100}%"></i>`:`<em>·</em>`}</div>`}).join('')+`<div class="tgt" style="bottom:${tg/top*100}%"><span>target ${esc(h1(tg))}</span></div>`;
+ const BD=sleepByDay();$('#bars').innerHTML=ds14.map(d=>{const v=BD[d],n=S.sleep.filter(x=>x.date===d).length;return`<div class="c" title="${esc(fmtD(d))}: ${v!=null?esc(h1(v))+(n>1?' over '+n+' sleeps':''):'not logged'}">${v!=null?`<em>${h1(v)}</em><i class="${v<tg-0.01?'low':''}" style="height:${Math.min(v,top)/top*100}%"></i>`:`<em>·</em>`}</div>`}).join('')+`<div class="tgt" style="bottom:${tg/top*100}%"><span>target ${esc(h1(tg))}</span></div>`;
  $('#dl').innerHTML=ds14.map((d,i)=>`<span>${i%2&&i!==13?'':pd(d).getMonth()+1+'/'+pd(d).getDate()}</span>`).join('');
- $('#sleepList').innerHTML=S.sleep.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,10).map(s=>`<li><span>${esc(fmtD(s.date))}: <b>${h1(s.hours)}</b>${s.bed?` <span class="note">${esc(s.bed)} to ${esc(s.wake)}</span>`:''}</span><button class="sm ghost" data-a="sdel" data-id="${esc(s.id)}">Delete</button></li>`).join('')}
+ const dates=[...new Set(S.sleep.map(x=>x.date))].sort().reverse().slice(0,10);
+ $('#sleepList').innerHTML=dates.map(d=>{const E=S.sleep.filter(x=>x.date===d).sort((a,b)=>(a.bed||'')<(b.bed||'')?-1:1),tot=BD[d];
+  return`<li class="sday"><span><b>${esc(fmtD(d))}: ${h1(tot)}</b>${E.length>1?` <span class="note">from ${E.length} sleeps</span>`:''}${tot<tg-0.01?` <span class="note" style="color:var(--or)">${h1(tg-tot)} short</span>`:''}</span></li>`+E.map(x=>`<li class="sent"><span class="note">${x.bed?`${esc(fmtT(x.bed))} to ${esc(fmtT(x.wake))}`:'Entered as hours'}: ${h1(x.hours)}</span><button class="sm ghost" data-a="sdel" data-id="${esc(x.id)}">Delete</button></li>`).join('')}).join('')}
 function renderSetup(){const st=S.settings;
  if(!$('#avail').dataset.on){$('#avail').innerHTML=DOW.map((d,i)=>`<label>${d}<input type="number" min="0" max="24" step="0.5" data-av="${i}"></label>`).join('');$('#fW').innerHTML=DOW.map((d,i)=>`<label><input type="checkbox" value="${i}">${d}</label>`).join('');$('#rW').innerHTML=DOW.map((d,i)=>`<label><input type="checkbox" value="${i}" checked>${d}</label>`).join('');$('#tC').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('#avail').dataset.on=1}
  document.querySelectorAll('[data-av]').forEach(el=>{if(document.activeElement!==el)el.value=st.avail[el.dataset.av]});
@@ -477,7 +482,9 @@ $('#checkF').addEventListener('submit',e=>{e.preventDefault();const h=+$('#cH').
  :`<span class="no">No, not by ${esc(fmtD(d))}.</span> Taking it means ${h1(r.extra)} of work won't get done in time${r.hit.length?`, and these slip: ${r.hit.map(t=>esc(t.title)).join(', ')}`:''}. ${earliest?`The earliest date that could honestly be promised is <b>${esc(fmtD(earliest))}</b>.`:'There is no room for it in the next year at the current hours.'}${earliest?` <button type="button" class="sm ghost" data-a="take" data-v="${esc(JSON.stringify({t:ti,h,d:earliest}))}">Add it due ${esc(fmtD(earliest))}</button>`:''}`});
 $('#sleepF').addEventListener('submit',e=>{e.preventDefault();const d=$('#sD').value;let h=+$('#sHr').value,bed=$('#sB').value,wk=$('#sW').value;
  if(!(h>0)){const m=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};h=((m(wk)-m(bed)+1440)%1440)/60}else{bed='';wk=''}
- if(!d||!(h>0))return;S.sleep=S.sleep.filter(x=>x.date!==d);S.sleep.push({id:uid(),date:d,hours:Math.round(h*100)/100,bed,wake:wk});$('#sHr').value='';$('#sD').value=add(d,1)>today()?today():add(d,1);save()});
+ if(!d||!(h>0))return;h=Math.round(h*100)/100;
+ if(S.sleep.some(x=>x.date===d&&x.hours===h&&(x.bed||'')===bed&&(x.wake||'')===wk))return;
+ S.sleep.push({id:uid(),date:d,hours:h,bed,wake:wk});$('#sHr').value='';save()});
 $('#avail').addEventListener('change',e=>{const i=e.target.dataset.av;if(i!=null){S.settings.avail[i]=Math.max(0,+e.target.value||0);save()}});
 for(const[k,id]of[['ogDays','#stO'],['limit','#stL'],['sleep','#stS'],['dayStart','#stA'],['dayEnd','#stB']])$(id).addEventListener('change',e=>{S.settings[k]=+e.target.value||0;save()});
 $('#blkF').addEventListener('submit',e=>{e.preventDefault();const st=$('#bS').value,en=$('#bE').value;if(!st||!en||en<=st){$('#bE').setCustomValidity('End has to be after the start');$('#bE').reportValidity();return}$('#bE').setCustomValidity('');S.blocks=S.blocks||[];S.blocks.push({id:uid(),hist:[{at:nowISO(),added:1}],name:$('#bN').value.trim(),start:st,end:en,isWork:$('#bW').checked});e.target.reset();$('#bW').checked=true;save()});
