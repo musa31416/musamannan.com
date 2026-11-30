@@ -30,6 +30,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .platefig{position:relative;width:100%;max-width:520px;margin:0 auto;aspect-ratio:520/460}.platefig svg{width:100%;height:100%;display:block;overflow:visible}
 .pp{cursor:pointer}.pp.hl{filter:drop-shadow(0 0 4px var(--ink))}
+#tip.pin{left:50%!important;top:auto!important;bottom:0;transform:translateX(-50%);width:min(92%,340px);max-width:none;font-size:14px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}#tip.pin b{font-size:16px}
 #tip{position:absolute;z-index:3;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:13px;max-width:240px;line-height:1.35}#tip b{display:block;font-size:15px}
 #plist{list-style:none;margin:10px auto 0;padding:0;max-width:520px}#plist li{cursor:pointer;display:flex;justify-content:space-between;gap:10px;padding:6px 8px;border-bottom:1px solid var(--rule);font-size:14px;border-radius:6px}#plist li.hl{background:var(--pale)}#plist b{white-space:nowrap}
 .wtog{display:flex;gap:6px;justify-content:center;margin-bottom:8px}.wtog button[aria-pressed=false]{background:transparent;color:var(--co)}
@@ -58,7 +59,7 @@ button.ghost{background:transparent;color:var(--co)}button.sm{min-height:36px;pa
 .hide{display:none!important}
 nav.site{border-bottom:1px solid var(--rule);background:var(--bg)}.sitebar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);flex-wrap:wrap}.brand{font-weight:700;color:var(--ink);text-decoration:none}.brand:hover{color:var(--co)}.crumb{color:var(--mut);font-size:14px}.crumb::before{content:"/";margin-right:12px;color:var(--rule)}.sitebar .sp{flex:1}.mode{font-size:13px;color:var(--mut)}body:not(.ro) .mode{color:var(--co);font-weight:600}
 body.ro .form,body.ro #taskF,body.ro .acts,body.ro #setup,body.ro button[data-a]:not(.chip),body.ro #eDel,body.ro #sleepF,body.ro #doneList .acts{display:none!important}
-body.ro .chip,body.ro .lnk,body.ro .wtg,body.ro #plist li{pointer-events:none}body.ro .lnk{text-decoration:none}body.ro .wtg input{opacity:.7}
+body.ro .chip,body.ro .lnk,body.ro .wtg{pointer-events:none}body.ro .lnk{text-decoration:none}body.ro .wtg input{opacity:.7}
 body.ro a[href="#setup"]{display:none}.ppb{background:repeating-linear-gradient(135deg,var(--mut) 0 5px,var(--plate) 5px 8px)}.wtg{display:inline-flex;flex-direction:row;align-items:center;gap:5px;font-size:13px;color:var(--mut);margin-left:6px;cursor:pointer;white-space:nowrap;vertical-align:middle}.wtg input{width:18px;height:18px;min-height:0;margin:0;accent-color:var(--co)}.pchip{border-color:var(--mut)}.pnav{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}.pnav button{min-width:44px;font-size:20px}.pnav button:disabled{opacity:.35;cursor:default}
 .wbar{height:8px;border-radius:4px;background:var(--pale);overflow:hidden;margin-top:4px;min-width:90px}.wbar i{display:block;height:100%;background:var(--co)}.rtb{background:radial-gradient(circle,var(--plate) 1.3px,transparent 1.6px) 0 0/5px 5px,color-mix(in srgb,var(--co) 60%,var(--plate))}.slb{background:var(--mut)}.rob{background:radial-gradient(circle,var(--ink) 1.2px,transparent 1.5px) 0 0/5px 5px,color-mix(in srgb,var(--mut) 30%,var(--plate))}
 .d24{margin-top:16px;border:1px solid var(--rule);border-radius:14px;padding:16px}.d24 h3{margin:0 0 4px;font-size:18px}.d24 .track{height:30px;margin:10px 0 6px}.d24 .lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px}.d24 .lgd span{white-space:nowrap}.d24 p{margin:8px 0 0;font-size:14px}.ovb{background:var(--or)}
@@ -254,7 +255,7 @@ function drawPlate(items,limit,wlim=0){const nights=Math.max(1,Math.round(limit/
   s+=`<g class="pp" data-i="${i}"><path d="${d}" fill="${it.fill}" stroke="var(--plate)" stroke-width="2"/>${it.k==='og'||it.k==='pp'?`<path d="${d}" fill="url(#h2)"/>`:it.k==='rt'?`<path d="${d}" fill="url(#dt)"/>`:it.k==='life'?`<path d="${d}" fill="url(#dk)"/>`:''}</g>`;a=b});
  {const lifeH=sum(items.filter(x=>['sleep','life','blkl','pp'].includes(x.k)).map(x=>x.h)),workH=tot-lifeH,ang=h=>Math.min(Math.PI*2-1e-4,Math.PI*2*h/full),aL=ang(lifeH),aIn=ang(lifeH+Math.min(workH,wlim)),aW=ang(tot),aR=ang(lifeH+wlim),band=(a0,a1,f,i,x='')=>a1-a0>0.004?`<path class="pp" data-i="${i}" d="${arcBand(128,147,a0,a1)}" fill="${f}" ${x}/>`:'';
   s+=band(0,aL,'var(--mut)','rim-life','opacity=".55"')+band(aL,aIn,'var(--co)','rim-in')+(workH>wlim?band(aIn,aW,'var(--or)','rim-over'):band(aW,aR,'transparent','rim-room','stroke="var(--co)" stroke-width="1.5" stroke-dasharray="4 3"'));
-  if(wlim>0){const al=ang(lifeH+wlim),[x1,y1]=pt(124,al),[x2,y2]=pt(PR+6,al),[tx,ty]=pt(PR+22,al);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.5"/><text x="${tx}" y="${ty+4}" text-anchor="${tx>PC.x+8?'start':tx<PC.x-8?'end':'middle'}" font-size="12.5" font-weight="600" fill="var(--ink)">${esc(h1(wlim))} work limit</text>`}
+  if(wlim>0){const al=ang(lifeH+wlim),[x1,y1]=pt(124,al),[x2,y2]=pt(PR+6,al),[tx,ty]=pt(PR+22,al);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="2.5"/><text x="${tx}" y="${ty-3}" text-anchor="${tx>PC.x+8?'start':tx<PC.x-8?'end':'middle'}" font-size="13" font-weight="700" fill="var(--ink)">${esc(h1(wlim))}<tspan x="${tx}" dy="14" font-size="11.5" font-weight="500">work limit</tspan></text>`}
   Object.assign(PLATE,{lifeH,workH,wlim})}
  if(tot<limit){const d=portion(a,Math.PI*2-1e-4,9.3),sh=limit-tot<stg-0.05;s+=`<g class="pp" data-i="sleep"><path d="${d}" fill="var(--slp)" stroke="var(--plate)" stroke-width="2"/>${sh?`<path d="${d}" fill="url(#shh)"/>`:''}</g>`}
  if(over>0){const k=Math.min(1,over/limit*2),ac=2.3,lob=(r,a2,rad,sd)=>{const[cx,cy]=pt(r,a2);return blob(cx,cy,rad,rad*0.82,sd)};
@@ -273,11 +274,12 @@ function tipText(i){const P=PLATE;if(i==='over')return[`Overflow: ${h1(P.over)}`
 function showTip(i,e){const t=tipText(i),tip=$('#tip');if(!t){tip.hidden=true;return}tip.children[0].textContent=t[0];tip.children[1].textContent=t[1];tip.hidden=false;
  const r=$('.platefig').getBoundingClientRect();let x=e.clientX-r.left+14,y=e.clientY-r.top+14;if(x+tip.offsetWidth>r.width)x=Math.max(0,x-tip.offsetWidth-28);tip.style.left=x+'px';tip.style.top=y+'px';
  document.querySelectorAll('.pp.hl,#plist li.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${i}"],#plist li[data-i="${i}"]`).forEach(n=>n.classList.add('hl'))}
+function reSel(){if(SEL!=null&&document.querySelector(`.pp[data-i="${SEL}"],#plist li[data-i="${SEL}"]`))pinTip(SEL);else if(SEL!=null)unpin()}
 function hideTip(){$('#tip').hidden=true;document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'))}
 
 let TODAY=null;const EMBED=/[?&]embed/.test(location.search);
 function render(){
- try{renderInner()}finally{if(MIG){MIG=false;if(!RO){clearTimeout(tmr);tmr=setTimeout(persist,600)}}if(EMBED&&TODAY&&LOADED)try{parent.postMessage({type:'kp-plate',...TODAY},location.origin)}catch(e){}}}
+ try{renderInner()}finally{if(MIG){MIG=false;if(!RO){clearTimeout(tmr);tmr=setTimeout(persist,600)}}try{reSel()}catch(e){}if(EMBED&&TODAY&&LOADED)try{parent.postMessage({type:'kp-plate',...TODAY},location.origin)}catch(e){}}}
 function renderInner(){
  prepOg();const t0=today(),D=days(S.tasks),A=alap(S.tasks,D),E=edf(S.tasks,D),T={};S.tasks.forEach(t=>T[t.id]=t);
  let tot=0,fx=0,og=0,must=0,fr=0,ogOver=0;for(let i=0;i<7;i++){tot+=D[i].base;fx+=D[i].fixed;og+=D[i].res;ogOver+=D[i].resOver;fr+=A.free[i];must+=D[i].cap-A.free[i]}
@@ -438,15 +440,27 @@ const lastSaid=t=>{const h=(t.hist||[]).slice(-1)[0];return h?`<div class="note"
 let adjId=null,PT='week',PO=0;
 document.querySelectorAll('[data-pt]').forEach(b=>b.addEventListener('click',()=>{PT=b.dataset.pt;PO=0;document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
 $('#pprev').addEventListener('click',()=>{if(PO>0){PO--;render()}});$('#pnext').addEventListener('click',()=>{PO++;render()});
-$('#plate').addEventListener('pointermove',e=>{const g=e.target.closest('.pp');g?showTip(g.dataset.i,e):hideTip()});
-$('#plate').addEventListener('pointerdown',e=>{const g=e.target.closest('.pp');if(g)showTip(g.dataset.i,e)});
-$('#plate').addEventListener('pointerleave',hideTip);
+/* mouse: hover shows details, click edits. touch: first tap pins details, a second tap on the same part edits */
+let LASTPT='mouse',SEL=null;
+const isTouch=()=>LASTPT!=='mouse';
+document.addEventListener('pointerdown',e=>{LASTPT=e.pointerType||'mouse'},true);
+function pinTip(i){SEL=i;const t=tipText(i),tip=$('#tip');if(!t){unpin();return}const it=PITEMS[+i],tail=!RO&&it&&it.src?'Tap it again to edit.':'';
+ tip.children[0].textContent=t[0];tip.children[1].textContent=t[1].replace(/\.?\s*Click to edit\.$/,'.')+(tail?' '+tail:'');tip.classList.add('pin');tip.hidden=false;
+ document.querySelectorAll('.pp.hl,#plist li.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${i}"],#plist li[data-i="${i}"]`).forEach(n=>n.classList.add('hl'))}
+function unpin(){SEL=null;$('#tip').classList.remove('pin');hideTip()}
+$('#plate').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const g=e.target.closest('.pp');$('#tip').classList.remove('pin');SEL=null;g?showTip(g.dataset.i,e):hideTip()});
+$('#plate').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&SEL==null)hideTip()});
+document.addEventListener('click',e=>{if(SEL!=null&&!e.target.closest('#plate,#plist'))unpin()});
 document.addEventListener('change',e=>{const c=e.target.closest('[data-tg]');if(!c)return;if(RO){c.checked=!c.checked;return}const k=c.dataset.tg,o=(COL[k]?.()||[]).find(x=>x.id===c.dataset.id);if(!o)return;const on=c.checked;
  if(k==='task'){o.personal=!on;o.rate0=null;stamp(o,{left:left(o),due:isOg(o)?o.target:o.due})}else if(k==='fx'){o.personal=!on;stamp(o)}else if(k==='blk'){o.isWork=on;stamp(o)}else{o.inWork=on;stamp(o)}save()});
-$('#plate').addEventListener('click',e=>{const g=e.target.closest('.pp'),it=g&&PITEMS[+g.dataset.i];if(it&&it.src){hideTip();openEdit(it.src,it.id)}});
-$('#plist').addEventListener('click',e=>{const li=e.target.closest('li'),it=li&&PITEMS[+li.dataset.i];if(it&&it.src)openEdit(it.src,it.id)});
-$('#plist').addEventListener('pointermove',e=>{const li=e.target.closest('li');if(!li)return;document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${li.dataset.i}"],#plist li[data-i="${li.dataset.i}"]`).forEach(n=>n.classList.add('hl'))});
-$('#plist').addEventListener('pointerleave',hideTip);
+$('#plate').addEventListener('click',e=>{const g=e.target.closest('.pp'),i=g&&g.dataset.i,it=g&&PITEMS[+i];
+ if(isTouch()){if(!g){unpin();return}if(SEL===i&&!RO&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
+ if(it&&it.src&&!RO){hideTip();openEdit(it.src,it.id)}});
+$('#plist').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=li.dataset.i,it=PITEMS[+i];
+ if(RO||isTouch()){if(SEL===i&&!RO&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
+ if(it&&it.src)openEdit(it.src,it.id)});
+$('#plist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||SEL!=null)return;const li=e.target.closest('li');if(!li)return;document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${li.dataset.i}"],#plist li[data-i="${li.dataset.i}"]`).forEach(n=>n.classList.add('hl'))});
+$('#plist').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&SEL==null)hideTip()});
 function prev(){const L=+$('#aL').value,tg=$('#aT').value;if(!tg||!(L>=0)){$('#aPrev').textContent='Pick a target date.';return}const n=Math.max(0,diff(today(),tg));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;$('#aPrev').textContent=`That is about ${h1(L/Math.max(w,1))} on each workable day until ${fmtD(tg)}.`}
 $('#aL').addEventListener('input',prev);$('#aT').addEventListener('input',prev);
 const closeAdj=()=>{$('#adjP').classList.add('hide');adjId=null};$('#aX').addEventListener('click',closeAdj);$('#adjP').addEventListener('click',e=>{if(e.target.id==='adjP')closeAdj()});
