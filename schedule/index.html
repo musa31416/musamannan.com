@@ -404,7 +404,7 @@ $('#tK').addEventListener('change',kindUI);
 /* one editor for everything; every save leaves a dated note of what was said last time */
 const COL={task:()=>S.tasks,rt:()=>S.routines,wk:()=>S.weekly,fx:()=>S.fixed,blk:()=>S.blocks,ov:()=>S.overrides};
 const nowISO=()=>{const n=new Date();return ds(n)+'T'+pad(n.getHours())+':'+pad(n.getMinutes())};
-const stamp=(o,e={})=>{o.hist=(o.hist||[]).concat([{at:nowISO(),...e}]).slice(-8)};
+const stamp=(o,e={})=>{o.hist=(o.hist||[]).concat([{at:nowISO(),...e}])};
 function histLine(o,kind){const H=o.hist||[];if(!H.length)return'<p class="note">No changes recorded yet. Saving now starts the record.</p>';
  const ln=h=>kind==='task'?(h.log!=null?`On ${fmtDT(h.at)}, ${h1(h.log)} was logged, leaving ${h1(h.left)}.`:`On ${fmtDT(h.at)}, it was marked as needing ${h1(h.left).slice(0,-1)} more hours${h.due?` by ${fmtD(h.due)}`:''}.`):`${h.added?'Added':'Changed'} on ${fmtDT(h.at)}.`;
  const L=H.slice().reverse();return`<p class="ehl"><b>${esc(ln(L[0]))}</b></p>${L.length>1?`<details><summary class="note">Earlier (${L.length-1})</summary><ul class="list">${L.slice(1).map(h=>`<li class="note">${esc(ln(h))}</li>`).join('')}</ul></details>`:''}`}
