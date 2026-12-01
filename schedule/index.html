@@ -308,7 +308,7 @@ const LOGSRC=['task','rt','wk','fx','one','blk'];
 const lkey=it=>it.src+':'+it.id;
 const canLog=it=>!RO&&PT==='day'&&PO===0&&it&&LOGSRC.includes(it.src);
 function logLine(it){const isDone=it&&(it.k==='dn'||it.k==='dnp'||it.k==='skip');if(!canLog(it)||OPENLOG!==lkey(it))return'';if(isDone&&PITEMS.some(x=>lkey(x)===lkey(it)&&!['dn','dnp','skip'].includes(x.k)))return'';const k=lkey(it),d=today(),g=dlog(d,k),done=it.src==='task'?logOn(S.tasks.find(t=>t.id===it.id)||{},d):(+(g||{}).h||0);
- return`<li class="logrow" data-lk="${esc(k)}"><label><input type="number" min="0" step="0.25" value="" placeholder="0" data-lh> hours done on</label><input type="date" data-ld value="${today()}" max="${today()}"><button type="button" class="sm" data-dlog>Log</button><label class="dfd"><input type="checkbox" data-dclose${(g||{}).closed?' checked':''}>Done for the day</label><button type="button" class="sm ghost" data-dedit>Edit item</button>${done>0?`<span class="note">${esc(h1(done))} logged so far today</span>`:''}</li>`}
+ return`<li class="logrow" data-lk="${esc(k)}"><label><input type="number" min="0" step="0.25" value="" placeholder="0" data-lh> hours done on</label><input type="date" data-ld value="${today()}" max="${today()}"><button type="button" class="sm" data-dlog>Log</button><label class="dfd"><input type="checkbox" data-dclose${(g||{}).closed?' checked':''}>Done for the day</label><button type="button" class="sm ghost" data-dclear title="Remove the hours logged on this date and put the item back as planned">Undo log</button><button type="button" class="sm ghost" data-dedit>Edit item</button>${done>0?`<span class="note">${esc(h1(done))} logged so far today</span>`:''}</li>`}
 function table(){const W=640,H=460,PL=[['#b07a46',0],['#a6713f',118],['#b4804c',232],['#a8733f',348]];let t='<g aria-hidden="true">';
  PL.forEach(([c,y],k)=>{const h=(PL[k+1]?PL[k+1][1]:H)-y;t+=`<rect x="0" y="${y}" width="${W}" height="${h}" fill="${c}"/>`;
   for(let g=0;g<7;g++){const yy=y+10+g*(h-14)/6,amp=2+((k*7+g*3)%5),ph=(k*1.3+g*0.7);let d=`M0 ${yy.toFixed(1)}`;for(let x=0;x<=W;x+=40)d+=` L${x} ${(yy+amp*Math.sin(x/90+ph)).toFixed(1)}`;t+=`<path d="${d}" fill="none" stroke="#5a3412" stroke-opacity="${(0.08+((g+k)%3)*0.04).toFixed(2)}" stroke-width="${g%3?1:1.6}"/>`}
@@ -495,7 +495,7 @@ const COL={one:()=>S.oneoffs=S.oneoffs||[],task:()=>S.tasks,rt:()=>S.routines,wk
 const nowISO=()=>{const n=new Date();return ds(n)+'T'+pad(n.getHours())+':'+pad(n.getMinutes())};
 const stamp=(o,e={})=>{o.hist=(o.hist||[]).concat([{at:nowISO(),...e}])};
 function histLine(o,kind){const H=o.hist||[];if(!H.length)return'<p class="note">No changes recorded yet.</p>';
- const ln=h=>kind==='task'?(h.log!=null?`On ${fmtDT(h.at)}, ${h1(h.log)} was logged, leaving ${h1(h.left)}.`:`On ${fmtDT(h.at)}, it was marked as needing ${h1(h.left).slice(0,-1)} more hours${h.due?` by ${fmtD(h.due)}`:''}.`):`${h.added?'Added':'Changed'} on ${fmtDT(h.at)}.`;
+ const ln=h=>kind==='task'?(h.log!=null?(h.log<0?`On ${fmtDT(h.at)}, ${h1(-h.log)} logged by mistake was undone, leaving ${h1(h.left)}.`:`On ${fmtDT(h.at)}, ${h1(h.log)} was logged, leaving ${h1(h.left)}.`):`On ${fmtDT(h.at)}, it was marked as needing ${h1(h.left).slice(0,-1)} more hours${h.due?` by ${fmtD(h.due)}`:''}.`):`${h.added?'Added':'Changed'} on ${fmtDT(h.at)}.`;
  const L=H.slice().reverse();return`<p class="ehl"><b>${esc(ln(L[0]))}</b></p>${L.length>1?`<details><summary class="note">Earlier (${L.length-1})</summary><ul class="list">${L.slice(1).map(h=>`<li class="note">${esc(ln(h))}</li>`).join('')}</ul></details>`:''}`}
 let ED=null;
 function fieldHTML(f){const id='e_'+f.k;if(f.t==='days')return`<div class="wd" style="flex-basis:100%">${DOW.map((d,i)=>`<label><input type="checkbox" name="${id}" value="${i}"${f.v.includes(i)?' checked':''}>${d}</label>`).join('')}</div>`;
@@ -537,6 +537,10 @@ let adjId=null,PT='day',PO=0;
 function setDay(k,f,d){d=d||today();S.daylog=S.daylog||{};const day=S.daylog[d]=S.daylog[d]||{};day[k]=Object.assign(day[k]||{h:0,closed:false},f(day[k]||{h:0,closed:false}))}
 document.addEventListener('click',e=>{const row=e.target.closest('.logrow');if(!row||RO)return;const k=row.dataset.lk,[src,id]=k.split(/:(.+)/);
  if(e.target.closest('[data-dedit]')){openEdit(src,id);return}
+ if(e.target.closest('[data-dclear]')){const ld=(row.querySelector('[data-ld]')||{}).value||today(),dd=ld>today()?today():ld,day=(S.daylog||{})[dd]||{};
+  if(src==='task'){const t=S.tasks.find(x=>x.id===id);if(t){const L=logOn(t,dd);if(L>0){t.spent=Math.max(0,(+t.spent||0)-L);if(left(t)>0)t.doneFlag=false;stamp(t,{log:-L,left:left(t),undo:1});t.hist[t.hist.length-1].at=dd+'T'+nowISO().slice(11)}}}
+  else if(src==='wk'){const q=(S.weekly||[]).find(x=>x.id===id),g=day[k];if(q&&g&&+g.h>0){q.log=q.log||{};const cw=wkStart(dd);q.log[cw]=Math.max(0,(+q.log[cw]||0)-(+g.h))}}
+  delete day[k];OPENLOG=null;save();return}
  if(!e.target.closest('[data-dlog]'))return;const v=Math.max(0,+row.querySelector('[data-lh]').value||0),cl=row.querySelector('[data-dclose]').checked,ld=(row.querySelector('[data-ld]')||{}).value||today(),dd=ld>today()?today():ld;
  if(src==='task'){const t=S.tasks.find(x=>x.id===id);if(!t)return;if(v>0){t.spent=(+t.spent||0)+v;if(left(t)<=0)t.doneFlag=true;stamp(t,{log:v,left:left(t)});if(dd!==today())t.hist[t.hist.length-1].at=dd+'T'+nowISO().slice(11)}setDay(k,()=>({closed:cl}),dd)}
  else{if(src==='wk'&&v>0){const q=(S.weekly||[]).find(x=>x.id===id);if(q){q.log=q.log||{};const cw=wkStart(dd);q.log[cw]=(+q.log[cw]||0)+v}}setDay(k,g=>({h:(+g.h||0)+v,closed:cl}),dd)}
