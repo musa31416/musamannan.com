@@ -573,3 +573,6 @@ body { font-size: 15.5px; line-height: 1.6; }
 @media (prefers-reduced-motion: no-preference) { .kp-live { animation: kpPulse 2s ease-in-out infinite; } @keyframes kpPulse { 50% { opacity: .35; } } }
 
 .kp-now-wrap.kp-top { padding-top: 18px; padding-bottom: 0; }
+
+/* the schedule widget sits between the menu and the hero: same 18px gap above and below it */
+.kp-now-wrap.kp-top + .hero { padding-top: 18px; }
