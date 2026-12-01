@@ -126,6 +126,21 @@
   </div>
 </nav>
 
+<section class="wrap kp-now-wrap kp-top" aria-label="Today on the schedule">
+  <a class="kp-now" href="/schedule/">
+    <span class="kp-live" aria-hidden="true"></span>
+    <b class="kp-clock" id="kpClock">--:--:--</b>
+    <span class="kp-date" id="kpDate"></span>
+    <span class="kp-dot" aria-hidden="true">·</span>
+    <span id="kpTaken">Reading today's schedule</span>
+    <span class="kp-dot" aria-hidden="true">·</span>
+    <span id="kpSleep"></span>
+    <span class="kp-go">My Schedule &rarr;</span>
+  </a>
+  <iframe id="kpFrame" src="/schedule/?embed=1" title="Schedule data" aria-hidden="true" tabindex="-1" loading="eager" style="display:none"></iframe>
+</section>
+
+
 <header class="wrap hero">
   <div class="hero-grid">
     <div>
@@ -202,20 +217,6 @@
     <div class="stat"><b>120+</b><span>Field design faults found and resolved</span></div>
     <div class="stat"><b>~30,000</b><span>Man-hours saved on refinery projects</span></div>
   </div>
-</section>
-
-<section class="wrap kp-now-wrap" aria-label="Today on the schedule">
-  <a class="kp-now" href="/schedule/">
-    <span class="kp-live" aria-hidden="true"></span>
-    <b class="kp-clock" id="kpClock">--:--:--</b>
-    <span class="kp-date" id="kpDate"></span>
-    <span class="kp-dot" aria-hidden="true">·</span>
-    <span id="kpTaken">Reading today's schedule</span>
-    <span class="kp-dot" aria-hidden="true">·</span>
-    <span id="kpSleep"></span>
-    <span class="kp-go">My Schedule &rarr;</span>
-  </a>
-  <iframe id="kpFrame" src="/schedule/?embed=1" title="Schedule data" aria-hidden="true" tabindex="-1" loading="eager" style="display:none"></iframe>
 </section>
 
 <section id="focus" class="wrap">
