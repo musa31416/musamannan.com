@@ -213,7 +213,12 @@ const open=l=>l.filter(t=>!t.doneFlag&&left(t)>0&&!isOg(t)&&!t.personal);
 const dlAll=()=>S.tasks.filter(t=>!t.doneFlag&&left(t)>0&&!isOg(t));
 const ogAll=()=>S.tasks.filter(t=>isOg(t)&&!t.doneFlag&&left(t)>0);
 /* personal items live outside work hours: hours left spread evenly over every day until their date */
-const pDate=t=>isOg(t)?t.target:t.due,pDays=t=>Math.max(0,diff(today(),pDate(t)))+1,pRate=t=>left(t)/pDays(t);
+const pDate=t=>isOg(t)?t.target:t.due,pDays=t=>Math.max(0,diff(today(),pDate(t)))+1;
+/* hours logged against an item on a given date (from its history) */
+const logOn=(t,d)=>sum((t.hist||[]).filter(h=>h.log!=null&&String(h.at).slice(0,10)===d).map(h=>+h.log||0));
+/* personal items: today's share counts what was already logged today; the rest spreads over the days after */
+function pSplit(t){const L=logOn(t,today()),n=pDays(t),r0=(left(t)+L)/n,td=Math.max(0,Math.min(left(t),r0-L));return{today:td,future:n>1?Math.max(0,left(t)-td)/(n-1):0,r0}}
+const pRate=t=>pSplit(t).r0;
 const ongoing=()=>ogAll().filter(t=>!t.personal),_og0=()=>S.tasks.filter(t=>isOg(t)&&!t.doneFlag&&left(t)>0);
 /* raw free hours of day i (after fixed blocks), and how much of it counts as a day */
 let FULL=false;
@@ -221,15 +226,18 @@ const wkStart=d=>add(d,-((pd(d).getDay()+6)%7));
 function wkShare(it,d){const t0=today(),cw=wkStart(t0);if(d<t0)return 0;if(wkStart(d)===cw){const rem=Math.max(0,(+it.hours||0)-(+(it.log||{})[cw]||0));return rem/(diff(t0,add(cw,6))+1)}return(+it.hours||0)/7}
 const wkOn=inW=>(S.weekly||[]).filter(x=>!!x.inWork===inW);
 /* the whole-day picture: every hour of every day in the next n days, today counted as a full day */
-function model(n){FULL=true;let D,A;try{prepOg();D=days(S.tasks,n);A=alap(S.tasks,D)}finally{FULL=false;prepOg()}
- const C=D.slice(0,n).map((x,i)=>{const w=pd(x.d).getDay(),fb=fullBlock(x.d),on=x.base>0&&!fb,c=[];
-  for(const o of oneOn(x.d))c.push({src:'one',id:o.id,k:o.isWork?'one':'onel',name:o.name,h:+o.hours||0,note:`one-off on ${fmtD(o.date)}`});
-  for(const p of blockParts(x.d))c.push({src:'blk',id:p.b.id,k:p.b.isWork?'blk':'blkl',name:p.b.name,h:p.h,note:`blocked ${fmtDT(p.b.start)} to ${fmtDT(p.b.end)}`});
+function baseComps(d){const w=pd(d).getDay(),fb=fullBlock(d),on=baseH(d)>0&&!fb,c=[];
+  for(const o of oneOn(d))c.push({src:'one',id:o.id,k:o.isWork?'one':'onel',name:o.name,h:+o.hours||0,note:`one-off on ${fmtD(o.date)}`});
+  for(const p of blockParts(d))c.push({src:'blk',id:p.b.id,k:p.b.isWork?'blk':'blkl',name:p.b.name,h:p.h,note:`blocked ${fmtDT(p.b.start)} to ${fmtDT(p.b.end)}`});
   if(!fb)for(const r of S.routines)if(r.days.includes(w)&&(!r.inWork||on))c.push({src:'rt',id:r.id,k:r.inWork?'rt':'life',name:r.name,h:+r.hours||0,note:`${h1(+r.hours)} a day`});
-  if(!fb)for(const q of S.weekly||[])if(!q.inWork||on){const h=wkShare(q,x.d);if(h>0)c.push({src:'wk',id:q.id,k:q.inWork?'rt':'life',name:q.name,h,note:`${h1(+q.hours)} a week`})}
+  if(!fb)for(const q of S.weekly||[])if(!q.inWork||on){const h=wkShare(q,d);if(h>0)c.push({src:'wk',id:q.id,k:q.inWork?'rt':'life',name:q.name,h,note:`${h1(+q.hours)} a week`})}
   for(const f of S.fixed)if(f.days.includes(w)&&(f.personal?!fb:on))c.push({src:'fx',id:f.id,k:f.personal?'life':'fixed',name:f.name,h:+f.hours||0,note:`${h1(+f.hours)} on ${f.days.map(z=>DOW[z]).join(', ')}`});
+  for(const t of S.tasks){const L=logOn(t,d);if(L>0)c.push({src:'task',id:t.id,k:t.personal?'dnp':'dn',name:t.title,h:L,note:`logged on ${fmtD(d)}`})}
+  return c}
+function model(n){FULL=true;let D,A;try{prepOg();D=days(S.tasks,n);A=alap(S.tasks,D)}finally{FULL=false;prepOg()}
+ const C=D.slice(0,n).map((x,i)=>{const c=baseComps(x.d);
   const T={};S.tasks.forEach(t=>T[t.id]=t);
-  for(const t of S.tasks)if(t.personal&&!t.doneFlag&&left(t)>0&&pDate(t)&&i<=Math.max(0,diff(today(),pDate(t))))c.push({src:'task',id:t.id,k:'pp',name:t.title,h:pRate(t),note:`personal, ${h1(pRate(t))} a day until ${fmtD(pDate(t))}`});
+  for(const t of S.tasks)if(t.personal&&!t.doneFlag&&left(t)>0&&pDate(t)&&i<=Math.max(0,diff(today(),pDate(t)))){const sp=pSplit(t),h=i===0?sp.today:sp.future;if(h>0.01)c.push({src:'task',id:t.id,k:'pp',name:t.title,h,note:`personal, about ${h1(sp.r0)} a day until ${fmtD(pDate(t))}`})}
   for(const id in x.by)c.push({src:'task',id,k:'og',name:T[id]?.title||'',h:x.by[id],note:`${h1(x.by[id])} a day until ${T[id]?.target?fmtD(T[id].target):''}`});
   for(const id in A.alloc[i])c.push({src:'task',id,k:'dl',name:T[id]?.title||'',h:A.alloc[i][id],note:`due ${T[id]?fmtD(T[id].due):''}, the least that must be done in this span`});
   for(const t of open(S.tasks))if(idx(t,D.length)===i&&A.short[t.id]>0)c.push({src:'task',id:t.id,k:'dl',name:t.title,h:A.short[t.id],note:`due ${fmtD(t.due)}, the part that did not fit earlier`});
@@ -245,9 +253,9 @@ function raw(i){const d=add(today(),i),fb=fullBlock(d);let b=baseH(d),f=(fb?0:fi
 /* ongoing projects with a target: hours left divided evenly over the workable days left, recomputed every day */
 let OGP={};
 let MIG=false;
-function prepOg(){OGP={};for(const t of ogAll()){if(!t.target){t.target=add(today(),+S.settings.ogDays||28);t.autoT=1;MIG=true}if(t.personal)continue;const n=Math.max(0,diff(today(),t.target));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;if(w<=0)w=1;OGP[t.id]={last:n,per:left(t)/w};if(!(+t.rate0>0))t.rate0=OGP[t.id].per}}
-const rateNow=t=>OGP[t.id]?OGP[t.id].per:0;
-function dayInfo(i){const r=raw(i),by={};let need=0;for(const id in OGP){const p=OGP[id];if(i<=p.last||(p.last<0&&i===0)){const v=p.per*(r.wt||(i===0&&p.last<=0?1:0));if(v>0){by[id]=v;need+=v}}}
+function prepOg(){OGP={};for(const t of ogAll()){if(!t.target){t.target=add(today(),+S.settings.ogDays||28);t.autoT=1;MIG=true}if(t.personal)continue;const n=Math.max(0,diff(today(),t.target));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;if(w<=0)w=1;const L=logOn(t,today()),w0=raw(0).wt,per0=(left(t)+L)/w,td=Math.max(0,Math.min(left(t),per0*w0-L)),rest=w-w0;OGP[t.id]={last:n,per:rest>0?Math.max(0,left(t)-td)/rest:0,today:td,per0};if(!(+t.rate0>0))t.rate0=OGP[t.id].per0}}
+const rateNow=t=>OGP[t.id]?OGP[t.id].per0:0;
+function dayInfo(i){const r=raw(i),by={};let need=0;for(const id in OGP){const p=OGP[id];if(i<=p.last||(p.last<0&&i===0)){const v=i===0?p.today:p.per*r.wt;if(v>0){by[id]=v;need+=v}}}
  const res=Math.min(r.c0,need);return{d:r.d,base:r.b,fixed:r.f,res,resOver:need-res,by,cap:Math.max(0,r.c0-res)}}
 function eta(D,E){const og=ongoing().filter(t=>!t.target),rem={},out={};og.forEach(t=>rem[t.id]=left(t));
  for(let i=0;i<1500&&Object.keys(out).length<og.length;i++){const x=i<D.length?D[i]:dayInfo(i);let spare=i<D.length?E.free[i]:x.cap;
@@ -279,8 +287,8 @@ function portion(a0,a1,seed){const r0=50,st=Math.max(2,Math.ceil((a1-a0)/0.06));
  for(let j=0;j<=st;j++){const a=a0+(a1-a0)*j/st,ed=Math.min(1,j/2,(st-j)/2),r=108+ed*(6+4*Math.sin(a*7+seed)+2.5*Math.sin(a*17+seed*3));d+=' L'+P(pt(r,a))}
  d+=' L'+P(pt(r0,a1));const lg=a1-a0>Math.PI?1:0;d+=` A${r0} ${r0} 0 ${lg} 0 ${P(pt(r0,a0))}Z`;return d}
 function arcBand(r0,r1,a0,a1){const lg=a1-a0>Math.PI?1:0;return`M${P(pt(r1,a0))} A${r1} ${r1} 0 ${lg} 1 ${P(pt(r1,a1))} L${P(pt(r0,a1))} A${r0} ${r0} 0 ${lg} 0 ${P(pt(r0,a0))}Z`}
-const KIND={one:'One-off, counts as work',onel:'One-off, not work',pp:'Personal project',blk:'Blocked time, counts as work',blkl:'Blocked time, not work',sleep:'nightly target',life:'Outside work',rt:'Daily routine, eats work hours',fixed:'Fixed block',og:'Ongoing project',dl:'Deadline work'};
-function shade(k,j){const m=Math.max(45,100-j*14);return k==='one'?`color-mix(in srgb,var(--co) ${m*0.55}%,var(--ink))`:k==='onel'?`color-mix(in srgb,var(--mut) ${m*0.55}%,var(--ink))`:k==='pp'?`color-mix(in srgb,var(--mut) ${m*0.7}%,var(--plate))`:k==='blk'?`color-mix(in srgb,var(--ink) ${m*0.75}%,var(--plate))`:k==='blkl'?`color-mix(in srgb,var(--ink) ${m*0.4}%,var(--plate))`:k==='sleep'?`color-mix(in srgb,var(--mut) 80%,var(--plate))`:k==='life'?`color-mix(in srgb,var(--mut) ${m*0.45}%,var(--plate))`:k==='rt'?`color-mix(in srgb,var(--co) ${m*0.6}%,var(--plate))`:k==='fixed'?`color-mix(in srgb,var(--co) ${m}%,var(--plate))`:k==='og'?`color-mix(in srgb,var(--og) ${m}%,var(--plate))`:`color-mix(in srgb,var(--mid) ${m}%,var(--co))`}
+const KIND={dn:'Done, logged work',dnp:'Done, logged personal',one:'One-off, counts as work',onel:'One-off, not work',pp:'Personal project',blk:'Blocked time, counts as work',blkl:'Blocked time, not work',sleep:'nightly target',life:'Outside work',rt:'Daily routine, eats work hours',fixed:'Fixed block',og:'Ongoing project',dl:'Deadline work'};
+function shade(k,j){const m=Math.max(45,100-j*14);return k==='dn'?`color-mix(in srgb,var(--co) 72%,#000)`:k==='dnp'?`color-mix(in srgb,var(--mut) 70%,#000)`:k==='one'?`color-mix(in srgb,var(--co) ${m*0.55}%,var(--ink))`:k==='onel'?`color-mix(in srgb,var(--mut) ${m*0.55}%,var(--ink))`:k==='pp'?`color-mix(in srgb,var(--mut) ${m*0.7}%,var(--plate))`:k==='blk'?`color-mix(in srgb,var(--ink) ${m*0.75}%,var(--plate))`:k==='blkl'?`color-mix(in srgb,var(--ink) ${m*0.4}%,var(--plate))`:k==='sleep'?`color-mix(in srgb,var(--mut) 80%,var(--plate))`:k==='life'?`color-mix(in srgb,var(--mut) ${m*0.45}%,var(--plate))`:k==='rt'?`color-mix(in srgb,var(--co) ${m*0.6}%,var(--plate))`:k==='fixed'?`color-mix(in srgb,var(--co) ${m}%,var(--plate))`:k==='og'?`color-mix(in srgb,var(--og) ${m}%,var(--plate))`:`color-mix(in srgb,var(--mid) ${m}%,var(--co))`}
 let PITEMS=[];
 function table(){const W=640,H=460,PL=[['#b07a46',0],['#a6713f',118],['#b4804c',232],['#a8733f',348]];let t='<g aria-hidden="true">';
  PL.forEach(([c,y],k)=>{const h=(PL[k+1]?PL[k+1][1]:H)-y;t+=`<rect x="0" y="${y}" width="${W}" height="${h}" fill="${c}"/>`;
@@ -305,7 +313,7 @@ function drawPlate(items,limit,wlim=0){const nights=Math.max(1,Math.round(limit/
  <image href="table-photo.jpg" x="0" y="0" width="${SCENE.w}" height="${SCENE.h}" preserveAspectRatio="none"/>`;
  let a=0;items.forEach((it,i)=>{const b=a+Math.PI*2*it.h/full,j=cnt[it.k]=(cnt[it.k]??-1)+1,d=portion(a,Math.min(b,Math.PI*2-1e-4),i*1.7+1);it.fill=shade(it.k,j);
   s+=`<g class="pp" data-i="${i}"><path d="${d}" fill="${it.fill}" stroke="var(--plate)" stroke-width="2"/>${it.k==='og'||it.k==='pp'?`<path d="${d}" fill="url(#h2)"/>`:it.k==='rt'?`<path d="${d}" fill="url(#dt)"/>`:it.k==='life'?`<path d="${d}" fill="url(#dk)"/>`:''}</g>`;a=b});
- {const lifeH=sum(items.filter(x=>['sleep','life','blkl','pp','onel'].includes(x.k)).map(x=>x.h)),workH=tot-lifeH,ang=h=>Math.min(Math.PI*2-1e-4,Math.PI*2*h/full),aL=ang(lifeH),aIn=ang(lifeH+Math.min(workH,wlim)),aW=ang(tot),aR=ang(lifeH+wlim),band=(a0,a1,f,i,x='')=>a1-a0>0.004?`<path class="pp" data-i="${i}" d="${arcBand(128,147,a0,a1)}" fill="${f}" ${x}/>`:'';
+ {const lifeH=sum(items.filter(x=>['sleep','life','blkl','pp','onel','dnp'].includes(x.k)).map(x=>x.h)),workH=tot-lifeH,ang=h=>Math.min(Math.PI*2-1e-4,Math.PI*2*h/full),aL=ang(lifeH),aIn=ang(lifeH+Math.min(workH,wlim)),aW=ang(tot),aR=ang(lifeH+wlim),band=(a0,a1,f,i,x='')=>a1-a0>0.004?`<path class="pp" data-i="${i}" d="${arcBand(128,147,a0,a1)}" fill="${f}" ${x}/>`:'';
   s+=band(0,aL,'var(--mut)','rim-life','opacity=".55"')+band(aL,aIn,'var(--co)','rim-in')+(workH>wlim?band(aIn,aW,'var(--or)','rim-over'):band(aW,aR,'transparent','rim-room','stroke="var(--co)" stroke-width="1.5" stroke-dasharray="4 3"'));
   if(wlim>0){const al=ang(lifeH+wlim),[x1,y1]=pt(124,al),[x2,y2]=pt(PR+6,al),[tx,ty]=pt(PR+22,al);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1d2433" stroke-width="2.5"/><text x="${tx}" y="${ty-3}" text-anchor="${tx>PC.x+8?'start':tx<PC.x-8?'end':'middle'}" font-size="13" font-weight="700" fill="#fff" stroke="#2a1606" stroke-width="3" stroke-opacity=".7" paint-order="stroke">${esc(h1(wlim))}<tspan x="${tx}" dy="14" font-size="11.5" font-weight="500">work limit</tspan></text>`}
   Object.assign(PLATE,{lifeH,workH,wlim})}
@@ -336,14 +344,20 @@ function renderInner(){
  prepOg();const t0=today(),D=days(S.tasks),A=alap(S.tasks,D),E=edf(S.tasks,D),T={};S.tasks.forEach(t=>T[t.id]=t);
  let tot=0,fx=0,og=0,must=0,fr=0,ogOver=0;for(let i=0;i<7;i++){tot+=D[i].base;fx+=D[i].fixed;og+=D[i].res;ogOver+=D[i].resOver;fr+=A.free[i];must+=D[i].cap-A.free[i]}
  const over=sum(Object.values(A.short))+ogOver,risk=open(S.tasks).filter(t=>A.short[t.id]>0||t.due<t0);
- const M=model(30),PER={day:()=>({r:[PO],lab:PO===0?'Today':fmtD(M.D[PO].d)}),week:()=>({r:[...Array(7)].map((_,j)=>PO*7+j),lab:PO===0?'Next 7 days':`${fmtD(M.D[PO*7].d)} to ${fmtD(M.D[PO*7+6].d)}`}),month:()=>({r:[...Array(30)].map((_,j)=>j),lab:'Next 30 days'})}[PT]();
- {const acc={};for(const i of PER.r)for(const c of M.C[i]){const key=c.k+'|'+c.name;(acc[key]=acc[key]||{src:c.src,id:c.id,k:c.k,name:c.name,h:0,note:c.note}).h+=c.h}
-  const its=Object.values(acc).filter(x=>x.h>0.05),ko={sleep:0,life:1,onel:2,blkl:3,pp:4,rt:5,one:6,blk:7,fixed:8,og:9,dl:10};its.sort((a,b)=>ko[a.k]-ko[b.k]||b.h-a.h);
-  const hrs=24*PER.r.length,work=sum(its.filter(x=>!['sleep','life','blkl','pp','onel'].includes(x.k)).map(x=>x.h)),lim=PT==='day'?(+S.settings.limit||40)/5:(+S.settings.limit||40)*PER.r.length/7;
+ const monday=wkStart(t0),M=model(100);
+ const compsAt=d=>{const i=diff(t0,d);return i>=0?(M.C[i]||baseComps(d)):baseComps(d)};
+ const LD=d=>{const x=pd(d);return`${DOW[x.getDay()]}, ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getMonth()]} ${x.getDate()}`};
+ const PER={day:()=>{const d=add(t0,PO);return{r:[d],lab:(PO===0?'Today, ':PO===1?'Tomorrow, ':PO===-1?'Yesterday, ':'')+LD(d)}},
+  week:()=>{const m=add(monday,7*PO);return{r:[...Array(7)].map((_,j)=>add(m,j)),lab:`${LD(m)} to ${LD(add(m,6))}${PO===0?' (this week)':''}`}},
+  month:()=>{const f=pd(t0);f.setDate(1);f.setMonth(f.getMonth()+PO);const n=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),fs=ds(f);return{r:[...Array(n)].map((_,j)=>add(fs,j)),lab:`${['January','February','March','April','May','June','July','August','September','October','November','December'][f.getMonth()]} ${f.getFullYear()}${PO===0?' (this month)':''}`}}}[PT]();
+ {const acc={};for(const d of PER.r)for(const c of compsAt(d)){const key=c.k+'|'+c.name;(acc[key]=acc[key]||{src:c.src,id:c.id,k:c.k,name:c.name,h:0,note:c.note}).h+=c.h}
+  const its=Object.values(acc).filter(x=>x.h>0.05),ko={sleep:0,life:1,onel:2,blkl:3,dnp:4,pp:5,dn:6,rt:7,one:8,blk:9,fixed:10,og:11,dl:12};its.sort((a,b)=>ko[a.k]-ko[b.k]||b.h-a.h);
+  const hrs=24*PER.r.length,work=sum(its.filter(x=>!['sleep','life','blkl','pp','onel','dnp'].includes(x.k)).map(x=>x.h)),lim=PT==='day'?(+S.settings.limit||40)/5:(+S.settings.limit||40)*PER.r.length/7;
   drawPlate(its,hrs,lim);PLATE.work=work;PLATE.wlim=lim;PLATE.lab=PER.lab;
   const un=hrs-sum(its.map(x=>x.h));$('#pwork').innerHTML=`Work <b>${esc(h1(work))}</b> of a ${esc(h1(lim))} limit${work>lim+0.05?` <b style="color:var(--or)">(${esc(h1(work-lim))} over)</b>`:` (${esc(h1(lim-work))} of work room left)`}. Left for sleep <b style="${un<PLATE.stg?'color:var(--or)':''}">${esc(h1(Math.max(0,un)/PLATE.nights))} a night</b> (target ${esc(h1(PLATE.stg/PLATE.nights))}).${work<lim&&un>0?` Using the remaining ${esc(h1(lim-work))} of work room would cut that to ${esc(h1(Math.max(0,un-(lim-work))/PLATE.nights))}.`:''}`;
-  $('#plab').textContent=PER.lab;$('#pprev').disabled=PT==='month'||PO===0;$('#pnext').disabled=PT==='month'||(PT==='day'?PO>=29:PO>=3)}
- const STG=+S.settings.sleep||0,n24=i=>{const c=M.C[i]||[],g=k=>sum(c.filter(x=>k.includes(x.k)).map(x=>x.h)),rout=g(['life','blkl','pp','onel']),work=g(['blk','one','rt','fixed','og','dl']),tot=rout+work;return{d:M.D[i].d,rout,work,tot,sl:24-tot}};
+  $('#plab').textContent=PER.lab;$('#pprev').disabled=PO<=(PT==='day'?-diff(monday,t0):0);$('#pnext').disabled=PT==='day'?PO>=60:PT==='week'?PO>=8:PO>=2;
+  {const mb=document.querySelector('[data-pt=month]');if(mb){const f=pd(t0);f.setDate(1);f.setMonth(f.getMonth()+(PT==='month'?PO:0));mb.textContent=`Month · ${24*new Date(f.getFullYear(),f.getMonth()+1,0).getDate()}h`}}}
+ const STG=+S.settings.sleep||0,n24=i=>{const c=compsAt(add(t0,i)),g=k=>sum(c.filter(x=>k.includes(x.k)).map(x=>x.h)),rout=g(['life','blkl','pp','onel','dnp']),work=g(['dn','blk','one','rt','fixed','og','dl']),tot=rout+work;return{d:add(t0,i),rout,work,tot,sl:24-tot}};
  {const t=n24(0);TODAY={taken:t.tot,work:t.work,sleep:t.sl,target:STG,date:t.d}}
  {const rows=[...Array(7)].map((_,j)=>n24(j)),av=k=>sum(rows.map(r=>r[k]))/7,a={rout:av('rout'),work:av('work')};a.tot=a.rout+a.work;a.sl=24-a.tot;
   const worst=rows.reduce((m,r)=>r.tot>m.tot?r:m,rows[0]),sc=Math.max(24,a.tot),seg=(v,c,st='')=>`<i class="${c}" style="width:${v/sc*100}%;${st}"></i>`;
@@ -521,7 +535,7 @@ $('#drwX').addEventListener('click',closeDrw);$('#drwBg').addEventListener('clic
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ED&&drw.classList.contains('open'))closeDrw()});
 $('#oneF').addEventListener('submit',e=>{e.preventDefault();if(RO)return;const d=$('#nD').value;S.oneoffs=S.oneoffs||[];S.oneoffs.push({id:uid(),hist:[{at:nowISO(),added:1}],name:$('#nN').value.trim(),date:d,hours:+$('#nH').value,isWork:$('#nW').checked});$('#nN').value='';$('#nH').value='';$('#nW').checked=true;$('#nD').value=d;save()});
 document.querySelectorAll('[data-pt]').forEach(b=>b.addEventListener('click',()=>{PT=b.dataset.pt;PO=0;document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
-$('#pprev').addEventListener('click',()=>{if(PO>0){PO--;render()}});$('#pnext').addEventListener('click',()=>{PO++;render()});
+$('#pprev').addEventListener('click',()=>{if(!$('#pprev').disabled){PO--;render()}});$('#pnext').addEventListener('click',()=>{if(!$('#pnext').disabled){PO++;render()}});
 /* mouse: hover shows details, click edits. touch: first tap pins details, a second tap on the same part edits */
 let LASTPT='mouse',SEL=null;
 const isTouch=()=>LASTPT!=='mouse';
