@@ -70,7 +70,7 @@ button.ghost{background:transparent;color:var(--co)}button.sm{min-height:36px;pa
 .day .lb{font-size:14px;font-weight:500;white-space:nowrap}.day .lb.t{color:var(--co)}
 .track{height:22px;border-radius:6px;background:var(--bg);border:1px solid var(--rule);display:flex;overflow:hidden}
 .track i{display:block;height:100%}.fx{background:var(--co)}.wk{background:var(--mid)}.ogb{background:repeating-linear-gradient(135deg,var(--og) 0 5px,var(--plate) 5px 8px)}
-.hide{display:none!important}.thbtn{width:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}.thbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.thbtn .i-sun{display:none}:root.is-dark .thbtn .i-sun{display:block}:root.is-dark .thbtn .i-moon{display:none}
+.hide{display:none!important}.qlog{display:inline-flex;gap:6px;align-items:center;margin-left:auto}.qlog input{width:74px;min-height:32px;padding:4px 8px;font-size:14px}.qlog button{min-height:32px}#plist li .qlog+b{min-width:46px;text-align:right}.thbtn{width:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}.thbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.thbtn .i-sun{display:none}:root.is-dark .thbtn .i-sun{display:block}:root.is-dark .thbtn .i-moon{display:none}
 #drw{position:fixed;top:0;right:0;bottom:0;width:min(760px,100vw);background:var(--bg);border-left:1px solid var(--rule);box-shadow:-12px 0 40px rgba(0,0,0,.18);z-index:15;display:flex;flex-direction:column;transform:translateX(104%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
 #drw.open{transform:none;visibility:visible;transition:transform .25s ease}
 #drwBg{position:fixed;inset:0;background:rgba(10,14,30,.35);z-index:14}
@@ -217,7 +217,7 @@ const pDate=t=>isOg(t)?t.target:t.due,pDays=t=>Math.max(0,diff(today(),pDate(t))
 /* hours logged against an item on a given date (from its history) */
 const logOn=(t,d)=>sum((t.hist||[]).filter(h=>h.log!=null&&String(h.at).slice(0,10)===d).map(h=>+h.log||0));
 /* personal items: today's share counts what was already logged today; the rest spreads over the days after */
-function pSplit(t){const L=logOn(t,today()),n=pDays(t),r0=(left(t)+L)/n,td=Math.max(0,Math.min(left(t),r0-L));return{today:td,future:n>1?Math.max(0,left(t)-td)/(n-1):0,r0}}
+function pSplit(t){const L=logOn(t,today()),n=pDays(t),r0=(left(t)+L)/n,td=L>0?0:Math.max(0,Math.min(left(t),r0));return{today:td,future:n>1?Math.max(0,left(t)-td)/(n-1):0,r0}}
 const pRate=t=>pSplit(t).r0;
 const ongoing=()=>ogAll().filter(t=>!t.personal),_og0=()=>S.tasks.filter(t=>isOg(t)&&!t.doneFlag&&left(t)>0);
 /* raw free hours of day i (after fixed blocks), and how much of it counts as a day */
@@ -253,7 +253,7 @@ function raw(i){const d=add(today(),i),fb=fullBlock(d);let b=baseH(d),f=(fb?0:fi
 /* ongoing projects with a target: hours left divided evenly over the workable days left, recomputed every day */
 let OGP={};
 let MIG=false;
-function prepOg(){OGP={};for(const t of ogAll()){if(!t.target){t.target=add(today(),+S.settings.ogDays||28);t.autoT=1;MIG=true}if(t.personal)continue;const n=Math.max(0,diff(today(),t.target));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;if(w<=0)w=1;const L=logOn(t,today()),w0=raw(0).wt,per0=(left(t)+L)/w,td=Math.max(0,Math.min(left(t),per0*w0-L)),rest=w-w0;OGP[t.id]={last:n,per:rest>0?Math.max(0,left(t)-td)/rest:0,today:td,per0};if(!(+t.rate0>0))t.rate0=OGP[t.id].per0}}
+function prepOg(){OGP={};for(const t of ogAll()){if(!t.target){t.target=add(today(),+S.settings.ogDays||28);t.autoT=1;MIG=true}if(t.personal)continue;const n=Math.max(0,diff(today(),t.target));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;if(w<=0)w=1;const L=logOn(t,today()),w0=raw(0).wt,per0=(left(t)+L)/w,td=L>0?0:Math.max(0,Math.min(left(t),per0*w0)),rest=w-w0;OGP[t.id]={last:n,per:rest>0?Math.max(0,left(t)-td)/rest:0,today:td,per0};if(!(+t.rate0>0))t.rate0=OGP[t.id].per0}}
 const rateNow=t=>OGP[t.id]?OGP[t.id].per0:0;
 function dayInfo(i){const r=raw(i),by={};let need=0;for(const id in OGP){const p=OGP[id];if(i<=p.last||(p.last<0&&i===0)){const v=i===0?p.today:p.per*r.wt;if(v>0){by[id]=v;need+=v}}}
  const res=Math.min(r.c0,need);return{d:r.d,base:r.b,fixed:r.f,res,resOver:need-res,by,cap:Math.max(0,r.c0-res)}}
@@ -268,11 +268,11 @@ function days(l,extra=0){let m=13;for(const t of open(l))m=Math.max(m,diff(today
 const idx=(t,H)=>Math.max(0,Math.min(H-1,diff(today(),t.due)));
 /* latest-possible schedule: shows the least you must do each day, so leftover = true free room */
 function alap(l,D){const H=D.length,free=D.map(x=>x.cap),alloc=D.map(()=>({})),short={};
- for(const t of open(l).sort((a,b)=>a.due<b.due?1:a.due>b.due?-1:0)){let r=left(t);for(let i=idx(t,H);i>=0&&r>1e-6;i--){const k=Math.min(free[i],r);if(k>0){free[i]-=k;r-=k;alloc[i][t.id]=(alloc[i][t.id]||0)+k}}short[t.id]=r>1e-6?r:0}
+ for(const t of open(l).sort((a,b)=>a.due<b.due?1:a.due>b.due?-1:0)){let r=left(t);const lo=logOn(t,today())>0?1:0;for(let i=idx(t,H);i>=lo&&r>1e-6;i--){const k=Math.min(free[i],r);if(k>0){free[i]-=k;r-=k;alloc[i][t.id]=(alloc[i][t.id]||0)+k}}short[t.id]=r>1e-6?r:0}
  return{free,alloc,short}}
 /* earliest-deadline-first plan: what to actually work on each day */
 function edf(l,D){const free=D.map(x=>x.cap),alloc=D.map(()=>({})),fin={},ts=open(l).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0),rem={};ts.forEach(t=>rem[t.id]=left(t));
- D.forEach((x,i)=>{for(const t of ts){if(free[i]<=1e-6)break;if(rem[t.id]<=1e-6)continue;const k=Math.min(free[i],rem[t.id]);free[i]-=k;rem[t.id]-=k;alloc[i][t.id]=k;if(rem[t.id]<=1e-6)fin[t.id]=i}});
+ D.forEach((x,i)=>{for(const t of ts){if(free[i]<=1e-6)break;if(i===0&&logOn(t,today())>0)continue;if(rem[t.id]<=1e-6)continue;const k=Math.min(free[i],rem[t.id]);free[i]-=k;rem[t.id]-=k;alloc[i][t.id]=k;if(rem[t.id]<=1e-6)fin[t.id]=i}});
  return{free,alloc,fin}}
 function test(h,due){prepOg();const nt={id:'_new',title:'New request',est:h,spent:0,due},l=[...S.tasks,nt],D=days(l),b=alap(S.tasks,D),w=alap(l,D);
  const extra=sum(Object.values(w.short))-sum(Object.values(b.short));const hit=S.tasks.filter(t=>(w.short[t.id]||0)>(b.short[t.id]||0)+0.05);
@@ -325,7 +325,7 @@ function drawPlate(items,limit,wlim=0){const nights=Math.max(1,Math.round(limit/
  s+=`<circle cx="${PC.x}" cy="${PC.y}" r="47" fill="var(--plate)"/><text x="${PC.x}" y="${PC.y+4}" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="30" font-weight="600" fill="${limit-tot<stg-0.05?'var(--or)':'var(--ink)'}">${esc(h1(Math.max(0,limit-tot)/nights))}</text><text x="${PC.x}" y="${PC.y+24}" text-anchor="middle" font-size="12.5" fill="var(--mut)">sleep a night</text>`;
  s=s.replace('<g class="pp" data-i="over"','<g class="pp" data-i="over"');
  $('#plate').innerHTML=s;{const sv=$('#plate');sv.setAttribute('viewBox',matchMedia('(max-width:600px)').matches?sv.dataset.vbNarrow:sv.dataset.vbWide)}
- $('#plist').innerHTML=items.map((it,i)=>`<li data-i="${i}"><span><i class="sw${it.k==='og'?' ogb':it.k==='pp'?' ppb':it.k==='rt'?' rtb':it.k==='life'?' rob':''}" style="${['og','pp','rt','life'].includes(it.k)?'':'background:'+it.fill}"></i>${esc(it.name)} <span class="note">${esc(KIND[it.k])}</span></span><b>${esc(h1(it.h))}</b></li>`).join('')+(over>0?`<li data-i="over"><span><i class="sw" style="background:var(--or)"></i>More than the ${esc(h1(limit))} that exist</span><b style="color:var(--or)">${esc(h1(over))}</b></li>`:tot<limit?`<li data-i="sleep"><span><i class="sw" style="background:var(--slp)"></i>Possible sleep <span class="note">${esc(h1((limit-tot)/nights))} a night, target ${esc(h1(stg/nights))}</span></span><b style="${limit-tot<stg-0.05?'color:var(--or)':''}">${esc(h1(limit-tot))}</b></li>`:'');
+ $('#plist').innerHTML=items.map((it,i)=>`<li data-i="${i}"><span><i class="sw${it.k==='og'?' ogb':it.k==='pp'?' ppb':it.k==='rt'?' rtb':it.k==='life'?' rob':''}" style="${['og','pp','rt','life'].includes(it.k)?'':'background:'+it.fill}"></i>${esc(it.name)} <span class="note">${esc(KIND[it.k])}</span></span>${!RO&&PT==='day'&&PO===0&&it.src==='task'&&['og','pp','dl'].includes(it.k)?`<span class="qlog"><input type="number" min="0.25" step="0.25" value="${Math.round(it.h*4)/4}" aria-label="Hours done today on ${esc(it.name)}" data-qv="${esc(it.id)}"><button type="button" class="sm" data-qlog="${esc(it.id)}">Log</button></span>`:''}<b>${esc(h1(it.h))}</b></li>`).join('')+(over>0?`<li data-i="over"><span><i class="sw" style="background:var(--or)"></i>More than the ${esc(h1(limit))} that exist</span><b style="color:var(--or)">${esc(h1(over))}</b></li>`:tot<limit?`<li data-i="sleep"><span><i class="sw" style="background:var(--slp)"></i>Possible sleep <span class="note">${esc(h1((limit-tot)/nights))} a night, target ${esc(h1(stg/nights))}</span></span><b style="${limit-tot<stg-0.05?'color:var(--or)':''}">${esc(h1(limit-tot))}</b></li>`:'');
  Object.assign(PLATE,{tot,over,limit,nights,stg});$('#plSum').textContent=`What's on this plate (${items.length} items)`}
 let PLATE={tot:0,over:0,limit:40};
 function tipText(i){const P=PLATE;if(i==='over')return[`Overflow: ${h1(P.over)}`,`More hours than exist in this span (${h1(P.limit)}), even with zero sleep. Something has to move.`];if(i==='sleep'){const sl=P.limit-P.tot;return[`Possible sleep: ${h1(sl/P.nights)} a night`,sl<P.stg-0.05?`${h1((P.stg-sl)/P.nights)} a night short of the ${h1(P.stg/P.nights)} target, before meals or commute are counted`:`Everything left once all of this is done. ${h1((sl-P.stg)/P.nights)} a night above target.`]}
@@ -514,6 +514,8 @@ const wTog=(k,id,on)=>`<label class="wtg" title="Untick for personal, outside wo
 const edLink=(k,id,txt)=>`<button type="button" class="lnk" data-a="ed" data-k="${k}" data-id="${esc(id)}" title="Edit">${txt}</button>`;
 const lastSaid=t=>{const h=(t.hist||[]).slice(-1)[0];return h?`<div class="note">${h.log!=null?`Logged ${h1(h.log)} on ${esc(fmtD(h.at.slice(0,10)))}`:`Marked ${h1(h.left)} left on ${esc(fmtD(h.at.slice(0,10)))}`}</div>`:''};
 let adjId=null,PT='week',PO=0;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-qlog]');if(!b||RO)return;e.stopPropagation();const id=b.dataset.qlog,t=S.tasks.find(x=>x.id===id),inp=document.querySelector(`[data-qv="${CSS.escape(id)}"]`),v=+(inp&&inp.value)||0;if(!t||!(v>0))return;
+ t.spent=(+t.spent||0)+v;if(left(t)<=0)t.doneFlag=true;stamp(t,{log:v,left:left(t)});save()},true);
 /* light/dark: follows the device until switched, then remembers the choice on this device */
 const darkNow=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
 const syncTheme=()=>{const d=darkNow();document.documentElement.classList.toggle('is-dark',d);$('#themeBtn').setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');$('#themeBtn').title=d?'Light mode':'Dark mode'};
@@ -552,7 +554,7 @@ document.addEventListener('change',e=>{const c=e.target.closest('[data-tg]');if(
 $('#plate').addEventListener('click',e=>{const g=e.target.closest('.pp'),i=g&&g.dataset.i,it=g&&PITEMS[+i];
  if(isTouch()){if(!g){unpin();return}if(SEL===i&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
  if(it&&it.src){hideTip();openEdit(it.src,it.id)}});
-$('#plist').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;const i=li.dataset.i,it=PITEMS[+i];
+$('#plist').addEventListener('click',e=>{if(e.target.closest('.qlog'))return;const li=e.target.closest('li');if(!li)return;const i=li.dataset.i,it=PITEMS[+i];
  if(isTouch()){if(SEL===i&&it&&it.src){unpin();openEdit(it.src,it.id)}else pinTip(i);return}
  if(it&&it.src)openEdit(it.src,it.id)});
 $('#plist').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||SEL!=null)return;const li=e.target.closest('li');if(!li)return;document.querySelectorAll('.hl').forEach(n=>n.classList.remove('hl'));document.querySelectorAll(`.pp[data-i="${li.dataset.i}"],#plist li[data-i="${li.dataset.i}"]`).forEach(n=>n.classList.add('hl'))});
