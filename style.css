@@ -473,6 +473,12 @@ section + section { border-top: 1px solid var(--border); }
   .card, .contact-card, .stats { box-shadow: none; border-color: #bbb; }
   a { color: #000; text-decoration: none; }
   .reveal { opacity: 1 !important; transform: none !important; }
+  /* keep every heading with the content under it, and keep entries and references whole */
+  .doc-section > h2, .entry-top, .entry-top h3 { break-after: avoid; page-break-after: avoid; }
+  .doc-section > h2 + * { break-before: avoid; page-break-before: avoid; }
+  .entry, .pubs li, .skillset p { break-inside: avoid; page-break-inside: avoid; }
+  .doc-section { break-before: auto; }
+  p, li { orphans: 3; widows: 3; }
 }
 
 /* ---------- Authorship marquee ------------------------------------------ */
