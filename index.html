@@ -130,7 +130,7 @@
   <a class="kp-now" href="/schedule/">
     <span class="kp-live" aria-hidden="true"></span>
     <b class="kp-clock" id="kpClock">--:--:--</b>
-    <span class="kp-date" id="kpDate"></span>
+    <span class="kp-date" id="kpDate"></span><small class="kp-tz" id="kpTz" title="KP's time zone"></small>
     <span class="kp-dot" aria-hidden="true">·</span>
     <span id="kpTaken">Reading today's schedule</span>
     <span class="kp-dot" aria-hidden="true">·</span>
@@ -574,14 +574,19 @@
   const $ = id => document.getElementById(id), pad = n => String(n).padStart(2, '0');
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const hrs = x => (Math.round(x * 10) / 10).toString().replace(/\.0$/, '') + 'h';
+  let TZ = 'America/Chicago';
+  const zname = () => { try { return new Intl.DateTimeFormat('en-US', { timeZone: TZ, timeZoneName: 'short' }).formatToParts(new Date()).find(p => p.type === 'timeZoneName').value } catch (e) { return '' } };
   const tick = () => {
-    const n = new Date(); let h = n.getHours(); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12;
+    let n; try { n = new Date(new Date().toLocaleString('en-US', { timeZone: TZ })) } catch (e) { n = new Date() }
+    let h = n.getHours(); const ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12;
     $('kpClock').textContent = h + ':' + pad(n.getMinutes()) + ':' + pad(n.getSeconds()) + ' ' + ap;
     $('kpDate').textContent = DAYS[n.getDay()] + ', ' + MON[n.getMonth()] + ' ' + n.getDate();
+    $('kpTz').textContent = zname();
   };
   tick(); setInterval(tick, 1000);
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !e.data || e.data.type !== 'kp-plate') return;
+    if (e.data.tz && e.data.tz !== TZ) { TZ = e.data.tz; tick(); }
     const d = e.data, sleep = Math.max(0, d.sleep), short = d.sleep < d.target - 0.05;
     $('kpTaken').textContent = hrs(d.taken) + ' of KP\'s 24 hours taken today';
     $('kpSleep').textContent = d.sleep < 0 ? 'no sleep possible tonight' : hrs(sleep) + ' left for sleep';
