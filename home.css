@@ -571,3 +571,5 @@ body { font-size: 15.5px; line-height: 1.6; }
 .kp-go { margin-left: auto; color: var(--accent); font-weight: 600; white-space: nowrap; }
 @media (max-width: 640px) { .kp-dot { display: none; } .kp-now { font-size: 14px; } .kp-go { margin-left: 0; } }
 @media (prefers-reduced-motion: no-preference) { .kp-live { animation: kpPulse 2s ease-in-out infinite; } @keyframes kpPulse { 50% { opacity: .35; } } }
+
+.kp-now-wrap.kp-top { padding-top: 18px; padding-bottom: 0; }
