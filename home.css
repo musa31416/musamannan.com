@@ -576,3 +576,5 @@ body { font-size: 15.5px; line-height: 1.6; }
 
 /* the schedule widget sits between the menu and the hero: same 18px gap above and below it */
 .kp-now-wrap.kp-top + .hero { padding-top: 18px; }
+
+.kp-tz { font-size: 10.5px; opacity: .7; margin-left: 4px; letter-spacing: .03em; }
