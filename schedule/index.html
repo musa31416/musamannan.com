@@ -258,7 +258,7 @@ function model(n){FULL=true;let D,A;try{prepOg();D=days(S.tasks,n);A=alap(S.task
   for(const t of S.tasks)if(t.personal&&!t.doneFlag&&left(t)>0&&pDate(t)&&i<=Math.max(0,diff(today(),pDate(t)))){const sp=pSplit(t),h=i===0?sp.today:sp.future;if(h>0.01)c.push({src:'task',id:t.id,k:'pp',name:t.title,h,note:`personal, about ${h1(sp.r0)} a day until ${fmtD(pDate(t))}`})}
   for(const id in x.by)c.push({src:'task',id,k:'og',name:T[id]?.title||'',h:x.by[id],note:`${h1(x.by[id])} a day until ${T[id]?.target?fmtD(T[id].target):''}`});
   for(const id in A.alloc[i])c.push({src:'task',id,k:'dl',name:T[id]?.title||'',h:A.alloc[i][id],note:`due ${T[id]?fmtD(T[id].due):''}, the least that must be done in this span`});
-  for(const t of open(S.tasks))if(idx(t,D.length)===i&&A.short[t.id]>0)c.push({src:'task',id:t.id,k:'dl',name:t.title,h:A.short[t.id],note:`due ${fmtD(t.due)}, the part that did not fit earlier`});
+  for(const t of open(S.tasks))if(Math.min(D.length-1,Math.max(idx(t,D.length),closedOn(t,today())?1:0))===i&&A.short[t.id]>0)c.push({src:'task',id:t.id,k:'dl',name:t.title,h:A.short[t.id],note:`due ${fmtD(t.due)}, the part that did not fit earlier`});
   return c});
  return{D,C}}
 /* blocked time: hours of each block that fall on a date, capped so sleep still fits */
