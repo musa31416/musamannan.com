@@ -56,6 +56,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;
 #plist li.st-done.st-pers{background:light-dark(#ddd0f6,#3a2c5e);color:light-dark(#2e1760,#ece3ff)}
 .wwid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:0 auto 12px;padding:8px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--pale);font-size:13px;color:var(--mut);max-width:100%;width:max-content}.wwid.hide{display:none}.wwid b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}.wwid i{font-style:normal;opacity:.8}.wsep{width:1px;height:16px;background:var(--rule)}.wspark{display:inline-flex;align-items:flex-end;gap:2px;height:18px;width:56px}.wspark i{flex:1;background:var(--co);border-radius:2px 2px 0 0;opacity:.85}.wwid .sm{min-height:28px;padding:2px 10px;font-size:12.5px}.wwid a{font-size:12.5px;color:var(--co)}.wupd{font-size:11px;opacity:.7}.wtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.wtab th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:4px 6px;border-bottom:1px solid var(--rule)}.wtab td{padding:4px 6px;border-bottom:1px solid var(--rule)}.wtab td:last-child{width:40%}.wtab i{display:block;height:8px;border-radius:4px;background:var(--co);min-width:2px}
 #sleepList .sdt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px;width:100%;background:none;border:0;padding:6px 2px;min-height:0;color:var(--ink);text-align:left;font:inherit;cursor:pointer}#sleepList .sdt:hover{background:var(--pale)}#sleepList .car{display:inline-block;width:12px;color:var(--mut)}#sleepList li.sent{padding-left:28px!important}#sleepList .sbtn{display:flex;gap:6px}#sleepList li.sedit{flex-wrap:wrap;gap:8px;align-items:flex-end}#sleepList li.sedit label{font-size:12px}#sleepList li.sedit input{min-height:32px;padding:3px 8px}#sleepList li.sall{justify-content:center;border:0}
+.hm{display:inline-flex;align-items:center;gap:4px}.hm input{width:62px!important;min-width:0}.hmu{font-size:12.5px;color:var(--mut);margin-right:4px}
 #plist li.st-skip{background:light-dark(#eceef2,#2a2d35);color:light-dark(#6b7280,#9aa1ad);font-style:italic}
 #plist li.st-skip>span:first-child{text-decoration:line-through;text-decoration-color:light-dark(#9aa1ad,#6b7280)}
 #plist li.st-skip>span:first-child::before{content:'⨯ ';display:inline-block}
@@ -506,6 +507,25 @@ function watchUI(){clearInterval(WT);if(RO){$('#wWid').classList.add('hide');ret
 $('#wwRef').addEventListener('click',async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='↻ Checking…';await loadWatch();b.disabled=false;b.textContent='↻ Refresh'});
 $('#wwDet').addEventListener('click',e=>{e.preventDefault();location.hash='#setup';setTimeout(()=>{const t=document.querySelector('.wtab');if(t)t.scrollIntoView({block:'center'})},300)});
 setTimeout(track,4000);
+/* hours inputs become an hours box plus a minutes box; the original input stays (hidden) and holds exact decimal hours */
+const NV=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
+function hmSync(o){const w=o._hm;if(!w||[w.h,w.m].includes(document.activeElement))return;const v=parseFloat(NV.get.call(o));if(isNaN(v)){w.h.value='';w.m.value='';return}let h=Math.floor(v+1e-9),m=Math.round((v-h)*60);if(m===60){h++;m=0}w.h.value=h;w.m.value=m}
+function hmEnh(o){if(o._hm||o.type!=='number')return;const st=o.getAttribute('step');if(st!=='0.25'&&st!=='0.5')return;
+ const w=document.createElement('span'),h=document.createElement('input'),m=document.createElement('input'),lab=o.getAttribute('aria-label')||'Hours';w.className='hm';
+ h.type='number';h.min='0';h.step='1';h.inputMode='numeric';h.placeholder=o.placeholder==='auto'?'auto':'0';h.setAttribute('aria-label',lab==='Hours'?'Hours':lab+', hours');if(o.max)h.max=Math.floor(+o.max);
+ m.type='number';m.min='0';m.max='59';m.step='1';m.inputMode='numeric';m.placeholder='0';m.setAttribute('aria-label',lab==='Hours'?'Minutes':lab+', minutes');
+ if(o.required){h.required=true;o.required=false}['min','max'].forEach(a=>o.removeAttribute(a));o.step='any';
+ const u1=document.createElement('span'),u2=document.createElement('span');u1.textContent='h';u2.textContent='min';u1.className=u2.className='hmu';
+ w.append(h,u1,m,u2);o.after(w);o.hidden=true;o._hm={h,m};
+ Object.defineProperty(o,'value',{configurable:true,get(){return NV.get.call(this)},set(v){NV.set.call(this,v);hmSync(this)}});
+ const up=()=>{const a=h.value,b=m.value;NV.set.call(o,a===''&&b===''?'':String(Math.round(((+a||0)+(+b||0)/60)*10000)/10000))};
+ h.addEventListener('input',e=>{e.stopPropagation();up();o.dispatchEvent(new Event('input',{bubbles:true}))});m.addEventListener('input',e=>{e.stopPropagation();up();o.dispatchEvent(new Event('input',{bubbles:true}))});
+ [h,m].forEach(x=>x.addEventListener('change',e=>{e.stopPropagation();o.dispatchEvent(new Event('change',{bubbles:true}))}));
+ m.addEventListener('blur',()=>{if(+m.value>59){const t=+m.value;h.value=(+h.value||0)+Math.floor(t/60);m.value=t%60;up();o.dispatchEvent(new Event('change',{bubbles:true}))}});
+ const f=o.form;if(f&&!f._hmR){f._hmR=1;f.addEventListener('reset',()=>setTimeout(()=>f.querySelectorAll('input').forEach(i=>i._hm&&hmSync(i))))}
+ hmSync(o)}
+const hmAll=r=>{(r.matches&&r.matches('input[type=number]')?[r]:[]).concat([...(r.querySelectorAll?r.querySelectorAll('input[type=number]'):[])]).forEach(hmEnh)};
+hmAll(document.body);new MutationObserver(ms=>ms.forEach(x=>x.addedNodes.forEach(n=>n.nodeType===1&&hmAll(n)))).observe(document.body,{childList:true,subtree:true});
 function save(){if(RO){render();return}S.at=Date.now();render();clearTimeout(tmr);tmr=setTimeout(persist,700)}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),redirect:'follow'});return r.json()}
 async function persist(){if(RO||!API)return;if(saving){clearTimeout(tmr);tmr=setTimeout(persist,800);return}saving=true;status('Saving…');
