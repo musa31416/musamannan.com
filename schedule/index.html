@@ -524,7 +524,7 @@ const NV=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value');
 function hmSync(o){const w=o._hm;if(!w||[w.h,w.m].includes(document.activeElement))return;const v=parseFloat(NV.get.call(o));if(isNaN(v)){w.h.value='';w.m.value='';return}let h=Math.floor(v+1e-9),m=Math.round((v-h)*60);if(m===60){h++;m=0}w.h.value=h;w.m.value=m}
 function hmEnh(o){if(o._hm||o.type!=='number')return;const st=o.getAttribute('step');if(st!=='0.25'&&st!=='0.5')return;
  const w=document.createElement('span'),h=document.createElement('input'),m=document.createElement('input'),lab=o.getAttribute('aria-label')||'Hours';w.className='hm';
- h.type='number';h.min='0';h.step='1';h.inputMode='numeric';h.placeholder=o.placeholder==='auto'?'auto':'0';h.setAttribute('aria-label',lab==='Hours'?'Hours':lab+', hours');if(o.max)h.max=Math.floor(+o.max);
+ h.type='number';h.min='0';h.step='1';h.inputMode='numeric';h.placeholder='0';if(o.placeholder==='auto')w.title='Leave empty to use the bed and wake times';h.setAttribute('aria-label',lab==='Hours'?'Hours':lab+', hours');if(o.max)h.max=Math.floor(+o.max);
  m.type='number';m.min='0';m.max='59';m.step='1';m.inputMode='numeric';m.placeholder='0';m.setAttribute('aria-label',lab==='Hours'?'Minutes':lab+', minutes');
  if(o.required){h.required=true;o.required=false}['min','max'].forEach(a=>o.removeAttribute(a));o.step='any';
  const u1=document.createElement('span'),u2=document.createElement('span');u1.textContent='h';u2.textContent='min';u1.className=u2.className='hmu';
