@@ -1,0 +1,1749 @@
+{
+ "backedUpAt": "2026-12-07T20:35:21-06:00",
+ "timeZone": "America/Chicago",
+ "savedAt": 1796697316571,
+ "data": {
+  "v": 1,
+  "at": 1796694829992,
+  "settings": {
+   "sleep": 7.5,
+   "dayStart": 12,
+   "dayEnd": 23,
+   "avail": [
+    4,
+    8,
+    8,
+    8,
+    8,
+    8,
+    4
+   ]
+  },
+  "fixed": [
+   {
+    "id": "b8axddc",
+    "hist": [
+     {
+      "at": "2026-11-29T00:09",
+      "added": 1
+     },
+     {
+      "at": "2026-11-30T20:20"
+     }
+    ],
+    "personal": false,
+    "name": "Teaching a class",
+    "hours": 3,
+    "days": [
+     3
+    ]
+   },
+   {
+    "id": "jg7jo6b",
+    "hist": [
+     {
+      "at": "2026-11-29T00:09",
+      "added": 1
+     },
+     {
+      "at": "2026-11-30T20:20"
+     }
+    ],
+    "personal": false,
+    "name": "Instructor Meeting",
+    "hours": 4,
+    "days": [
+     5
+    ]
+   },
+   {
+    "id": "9euq9hm",
+    "hist": [
+     {
+      "at": "2026-11-29T00:09",
+      "added": 1
+     },
+     {
+      "at": "2026-11-30T20:20"
+     },
+     {
+      "at": "2026-11-30T20:23"
+     }
+    ],
+    "personal": false,
+    "name": "Research at Lab",
+    "hours": 6,
+    "days": [
+     3,
+     4,
+     5
+    ]
+   }
+  ],
+  "routines": [
+   {
+    "id": "wws161w",
+    "name": "Cooking",
+    "hours": 0.75,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "inWork": false
+   },
+   {
+    "id": "ij9gxit",
+    "name": "YT",
+    "hours": 3,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "inWork": false,
+    "hist": [
+     {
+      "at": "2026-11-29T00:08"
+     },
+     {
+      "at": "2026-12-01T06:11"
+     },
+     {
+      "at": "2026-12-01T06:11"
+     },
+     {
+      "at": "2026-12-01T06:20"
+     },
+     {
+      "at": "2026-12-01T06:20"
+     }
+    ]
+   },
+   {
+    "id": "y91fr4r",
+    "name": "Selfcare",
+    "hours": 1.5,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "inWork": false,
+    "hist": [
+     {
+      "at": "2026-11-29T04:14"
+     },
+     {
+      "at": "2026-11-30T20:19"
+     }
+    ]
+   },
+   {
+    "id": "57w8h44",
+    "hist": [
+     {
+      "at": "2026-11-29T00:07",
+      "added": 1
+     }
+    ],
+    "name": "Friends",
+    "hours": 1.25,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "inWork": false
+   },
+   {
+    "id": "bp67syb",
+    "hist": [
+     {
+      "at": "2026-11-29T00:08",
+      "added": 1
+     }
+    ],
+    "name": "Watching TV, Reading News",
+    "hours": 2,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "inWork": false
+   },
+   {
+    "id": "00ly564",
+    "hist": [
+     {
+      "at": "2026-11-30T04:49",
+      "added": 1
+     },
+     {
+      "at": "2026-11-30T20:19"
+     }
+    ],
+    "name": "TA, in-person",
+    "hours": 3,
+    "days": [
+     4
+    ],
+    "inWork": true
+   },
+   {
+    "id": "gp74q54",
+    "hist": [
+     {
+      "at": "2026-12-01T13:19",
+      "added": 1
+     },
+     {
+      "at": "2026-12-01T13:20"
+     }
+    ],
+    "name": "Paper pushing",
+    "hours": 1,
+    "days": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "inWork": true
+   }
+  ],
+  "weekly": [
+   {
+    "id": "29zfoa4",
+    "hist": [
+     {
+      "at": "2026-11-29T00:06",
+      "added": 1
+     },
+     {
+      "at": "2026-11-30T05:18"
+     }
+    ],
+    "name": "Saving lives",
+    "hours": 4,
+    "inWork": false,
+    "log": {
+     "2026-11-23": 4,
+     "2026-11-30": 0,
+     "2026-12-07": 1.75
+    }
+   },
+   {
+    "id": "mzfmswz",
+    "hist": [
+     {
+      "at": "2026-11-30T20:23",
+      "added": 1
+     }
+    ],
+    "name": "Research outside Lab",
+    "hours": 6,
+    "inWork": true,
+    "log": {
+     "2026-11-30": 5.6,
+     "2026-12-07": 0.5
+    }
+   }
+  ],
+  "blocks": [
+   {
+    "id": "ryvi9uj",
+    "name": "Job interview (Final round, On-campus)",
+    "start": "2026-12-16T05:00",
+    "end": "2026-12-18T18:00",
+    "isWork": true,
+    "hist": [
+     {
+      "at": "2026-11-29T01:40"
+     },
+     {
+      "at": "2026-12-01T04:43"
+     }
+    ]
+   }
+  ],
+  "oneoffs": [
+   {
+    "id": "je4g3vf",
+    "hist": [
+     {
+      "at": "2026-12-01T03:46",
+      "added": 1
+     }
+    ],
+    "name": "Finance management",
+    "date": "2026-12-01",
+    "hours": 1.5,
+    "isWork": false
+   },
+   {
+    "id": "lhqhfyw",
+    "hist": [
+     {
+      "at": "2026-12-01T06:10",
+      "added": 1
+     },
+     {
+      "at": "2026-12-01T06:10"
+     }
+    ],
+    "name": "Played FC 27",
+    "date": "2026-12-01",
+    "hours": 3,
+    "isWork": false
+   },
+   {
+    "id": "2yrvsub",
+    "hist": [
+     {
+      "at": "2026-12-02T22:48",
+      "added": 1
+     }
+    ],
+    "name": "Managed logistics on the last class of my section, Jia's section and Miao's section.",
+    "date": "2026-12-02",
+    "hours": 2,
+    "isWork": true
+   },
+   {
+    "id": "uvug7e7",
+    "hist": [
+     {
+      "at": "2026-12-03T23:31",
+      "added": 1
+     }
+    ],
+    "name": "TASC Meeting",
+    "date": "2026-12-03",
+    "hours": 1.5,
+    "isWork": true
+   },
+   {
+    "id": "t5qfjsx",
+    "hist": [
+     {
+      "at": "2026-12-03T23:31",
+      "added": 1
+     }
+    ],
+    "name": "Student advising",
+    "date": "2026-12-03",
+    "hours": 1,
+    "isWork": true
+   },
+   {
+    "id": "x0uh4nb",
+    "hist": [
+     {
+      "at": "2026-12-04T19:06",
+      "added": 1
+     }
+    ],
+    "name": "Joined MEGA (not MAGA) program, played BINGO, won a hoodie.",
+    "date": "2026-12-04",
+    "hours": 1,
+    "isWork": true
+   },
+   {
+    "id": "072h1c9",
+    "hist": [
+     {
+      "at": "2026-12-06T01:54",
+      "added": 1
+     }
+    ],
+    "name": "Polishing the Schedule Webpage",
+    "date": "2026-12-06",
+    "hours": 0.5,
+    "isWork": true
+   },
+   {
+    "id": "k67w3zy",
+    "hist": [
+     {
+      "at": "2026-12-06T21:44",
+      "added": 1
+     }
+    ],
+    "name": "UTD Professional Responsibilities",
+    "date": "2026-12-06",
+    "hours": 1,
+    "isWork": true
+   },
+   {
+    "id": "yo8msoo",
+    "hist": [
+     {
+      "at": "2026-12-07T02:58",
+      "added": 1
+     }
+    ],
+    "name": "Social Experiment on LinkedIn",
+    "date": "2026-12-07",
+    "hours": 1.25,
+    "isWork": true
+   }
+  ],
+  "daylog": {
+   "2026-12-01": {
+    "rt:ij9gxit": {
+     "h": 2.25,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-01T22:50",
+       "t": "Doing the 2nd vid. Tired but need a distraction before grading.",
+       "h": 1
+      }
+     ]
+    },
+    "task:mxiv91a": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-01T20:52",
+       "t": "Chapter 44 is done.",
+       "h": 0
+      }
+     ]
+    },
+    "one:je4g3vf": {
+     "h": 1.5,
+     "closed": true
+    },
+    "one:lhqhfyw": {
+     "h": 3,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-01T20:52",
+       "t": "I see it, I like it, I want it, I got it.",
+       "h": 0
+      }
+     ]
+    },
+    "wk:29zfoa4": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:bp67syb": {
+     "h": 1,
+     "closed": true
+    },
+    "rt:gp74q54": {
+     "h": 1,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-01T20:49",
+       "t": "Emails sent. Teams checked. New people added to the grader form.",
+       "h": 0
+      }
+     ]
+    },
+    "wk:mzfmswz": {
+     "h": 1,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-01T20:50",
+       "t": "Meeting with Varin, Maria, Victoria. Quick chat about all the updates. Lucky meeting, unplanned.",
+       "h": 0
+      }
+     ]
+    },
+    "rt:y91fr4r": {
+     "h": 0.5,
+     "closed": true
+    },
+    "task:dks6p0u": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-01T20:48",
+       "t": "Triangles are gone. Rectangles are back. Will close the distance tomorrow.",
+       "h": 1
+      },
+      {
+       "at": "2026-12-01T21:26",
+       "t": "Raman images taken. Tagged and bagged. Wont be of much use though.",
+       "h": 0
+      }
+     ]
+    },
+    "task:rw56nqn": {
+     "h": 0,
+     "closed": true
+    },
+    "task:d4icf19": {
+     "h": 0,
+     "closed": true
+    },
+    "task:evmppa7": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-01T20:55",
+       "t": "Residues are graded. Going through the email receivers. Hopefully this will be the last bit of the residuals.",
+       "h": 1
+      }
+     ]
+    },
+    "rt:wws161w": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:57w8h44": {
+     "h": 0,
+     "closed": true
+    }
+   },
+   "2026-11-30": {
+    "task:d4icf19": {
+     "h": 0,
+     "closed": true
+    },
+    "task:evmppa7": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:57w8h44": {
+     "h": 5.5,
+     "closed": false
+    },
+    "rt:wws161w": {
+     "h": 1.5,
+     "closed": false
+    }
+   },
+   "2026-12-02": {
+    "rt:57w8h44": {
+     "h": 3.5,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-02T01:19",
+       "t": "At midnight, Salman came to my apartment for coffee+FIFA, massacred me, and then left.",
+       "h": 1.5
+      }
+     ]
+    },
+    "task:rw56nqn": {
+     "h": 0,
+     "closed": true
+    },
+    "fx:9euq9hm": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:ij9gxit": {
+     "h": 1,
+     "closed": false
+    },
+    "fx:b8axddc": {
+     "h": 3.5,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-02T22:46",
+       "t": "Stayed after the class to talk to some of the students, a free and open conversation on a lot of topics. Not all of them are non-controversial. But like I thought UTD students want to talk about anything, but we still have the taboo of what to say what not to say. I will do something about it if I can.",
+       "h": 0
+      }
+     ]
+    },
+    "task:mxiv91a": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:bp67syb": {
+     "h": 0,
+     "closed": true
+    },
+    "task:evmppa7": {
+     "h": 0,
+     "closed": true
+    },
+    "task:dks6p0u": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:wws161w": {
+     "h": 0,
+     "closed": true
+    },
+    "wk:29zfoa4": {
+     "h": 0,
+     "closed": true
+    },
+    "one:2yrvsub": {
+     "h": 2,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-02T22:49",
+       "t": "The last minute donuts management. Was fun. Literally said \"No power in the 'verse can stop me.\" Then my Uber almost left without picking me and some power in the 'verse almost stopped me. But \"almost\" doesn't count.",
+       "h": 0
+      }
+     ]
+    },
+    "rt:gp74q54": {
+     "h": 1,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-02T22:50",
+       "t": "Emails. Updates. Co-ordination with ECS100 5L1, 5L3 teams.",
+       "h": 1
+      }
+     ]
+    },
+    "wk:mzfmswz": {
+     "h": 0.1,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-02T22:51",
+       "t": "Talked to Varin over text. On the same page on Lab schedule. Can't do research today though, as the last class of ECS1100.5L2 had the last class today.",
+       "h": 0.1
+      }
+     ]
+    }
+   },
+   "2026-12-03": {
+    "rt:00ly564": {
+     "h": 3,
+     "closed": true
+    },
+    "one:t5qfjsx": {
+     "h": 1,
+     "closed": true
+    },
+    "one:uvug7e7": {
+     "h": 1.5,
+     "closed": true
+    },
+    "task:rw56nqn": {
+     "h": 0,
+     "closed": true
+    },
+    "task:dks6p0u": {
+     "h": 0,
+     "closed": true
+    },
+    "fx:9euq9hm": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:gp74q54": {
+     "h": 1.5,
+     "closed": true
+    },
+    "rt:57w8h44": {
+     "h": 5,
+     "closed": true
+    },
+    "rt:y91fr4r": {
+     "h": 1,
+     "closed": true
+    },
+    "rt:wws161w": {
+     "h": 0,
+     "closed": true
+    },
+    "wk:29zfoa4": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:ij9gxit": {
+     "h": 0,
+     "closed": true
+    }
+   },
+   "2026-12-04": {
+    "fx:jg7jo6b": {
+     "h": 2,
+     "closed": true
+    },
+    "rt:57w8h44": {
+     "h": 3,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-04T19:05",
+       "t": "Me and Varin got some chance to talk about our golden childhood when we played cricket and when things were simple",
+       "h": 1
+      }
+     ]
+    },
+    "fx:9euq9hm": {
+     "h": 5,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-04T19:03",
+       "t": "Found triangles for Maria. I'm a genius!",
+       "h": 5
+      }
+     ]
+    },
+    "wk:mzfmswz": {
+     "h": 1,
+     "closed": true
+    },
+    "task:dks6p0u": {
+     "h": 0,
+     "closed": true
+    },
+    "one:x0uh4nb": {
+     "h": 1,
+     "closed": true
+    },
+    "task:rw56nqn": {
+     "h": 0,
+     "closed": true
+    }
+   },
+   "2026-12-05": {
+    "rt:57w8h44": {
+     "h": 4,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T17:27",
+       "t": "Played FC 27 with Salman.",
+       "h": 1.5
+      },
+      {
+       "at": "2026-12-06T04:17",
+       "t": "Nabs back. Gang moved out for a cuppa. (Note added later)",
+       "h": 0,
+       "edited": "2026-12-06T04:17"
+      }
+     ]
+    },
+    "task:mxiv91a": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T17:28",
+       "t": "Completed 2 more chapters, wrote 8,000 words. At chapter 46 at 05:28 PM",
+       "h": 4
+      }
+     ]
+    },
+    "rt:ij9gxit": {
+     "h": 1,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T17:28",
+       "t": "Had to engage in a rebuttal on the fake allegations of my previous predictions was brought towards me.",
+       "h": 1
+      }
+     ]
+    },
+    "task:rw56nqn": {
+     "h": 0,
+     "closed": true
+    },
+    "wk:mzfmswz": {
+     "h": 0,
+     "closed": true
+    },
+    "task:dks6p0u": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:bp67syb": {
+     "h": 2,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T17:31",
+       "t": "Watched some Daredevil Born Again S02.",
+       "h": 0
+      }
+     ]
+    },
+    "rt:wws161w": {
+     "h": 2.5,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T18:19",
+       "t": "Would die from a lack of food if I did not cook today. No choices.",
+       "h": 2.5
+      }
+     ]
+    },
+    "task:evmppa7": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T18:38",
+       "t": "Top priority thing, weekend works.",
+       "h": 2
+      }
+     ]
+    },
+    "rt:y91fr4r": {
+     "h": 0,
+     "closed": true
+    },
+    "wk:29zfoa4": {
+     "h": 0,
+     "closed": true
+    },
+    "task:d4icf19": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T19:27",
+       "t": "Made the problem structure. Need to do a clean solution for later. But now I need to grade more assignments for ECS1100, so forced to leave it here. Tomorrow.",
+       "h": 0
+      }
+     ]
+    },
+    "task:43j6cem": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-05T21:31",
+       "t": "Posted all grades from Hidden to Public.",
+       "h": 1
+      }
+     ]
+    },
+    "rt:gp74q54": {
+     "h": 0.5,
+     "closed": true
+    }
+   },
+   "2026-12-06": {
+    "task:evmppa7": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T01:07",
+       "t": "Graded everything that is left for section 5L2",
+       "h": 1
+      },
+      {
+       "at": "2026-12-06T01:29",
+       "t": "Just found out REDCap uploaded Connection 5, so I graded the rest of the connections for 5L2. Need to grade C5 for 004 in the morning. I've been grading for too long, I should take a break so my exhausted self doesn't grade differently.",
+       "h": 0.25
+      },
+      {
+       "at": "2026-12-06T21:48",
+       "t": "More went into the UTD category for today.",
+       "h": 0.25
+      }
+     ]
+    },
+    "wk:29zfoa4": {
+     "h": 0,
+     "closed": true
+    },
+    "task:rw56nqn": {
+     "h": 0,
+     "closed": true
+    },
+    "one:072h1c9": {
+     "h": 0.8667,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-06T02:14",
+       "t": "sleep-aware heading; GitHub/download backups; overdue work rolls to tomorrow; status colors; sleep red/blue; lighter notes; UTD teaching history fixed; MECH 2320 ~60; notes timestamped, editable; past days auto-close, editable; work/personal done colors; viewer counter and card; sleep log folded, editable; hour+minute inputs; sleep box fix.",
+       "h": 0,
+       "edited": "2026-12-06T02:15"
+      }
+     ]
+    },
+    "rt:bp67syb": {
+     "h": 1.6667,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T04:13",
+       "t": "Finished watching the last two episodes of Daredevil: Born Again, S02E07 and S02E08",
+       "h": 1.6667
+      }
+     ]
+    },
+    "rt:y91fr4r": {
+     "h": 0.5,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T04:13",
+       "t": "Exercise. Food.",
+       "h": 0.5
+      }
+     ]
+    },
+    "task:mxiv91a": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T05:27",
+       "t": "1,000 words. Chapter 46 continues.",
+       "h": 0.3833
+      }
+     ]
+    },
+    "rt:gp74q54": {
+     "h": 0.3667,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T05:43",
+       "t": "Networking, LinkedIn.",
+       "h": 0.1667
+      },
+      {
+       "at": "2026-12-06T21:45",
+       "t": "Phone call. Business.",
+       "h": 0.2
+      }
+     ]
+    },
+    "rt:ij9gxit": {
+     "h": 3.5,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T06:36",
+       "t": "Talked about my 2-cents on AI and Human Intelligence. Video title: এআই কি আমাদের সবাইকে মেরে ফেলবে? (রাইসু, খালেদ মুহিউদ্দিন এবং এআই), YT link: https://youtu.be/bsrz6kE-y6k",
+       "h": 1.5
+      },
+      {
+       "at": "2026-12-06T21:47",
+       "t": "Live with Fakhrul Bhai 10:00 PM.",
+       "h": 2
+      }
+     ]
+    },
+    "rt:57w8h44": {
+     "h": 2.25,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T21:43",
+       "t": "Dinner with friends.",
+       "h": 2.25
+      }
+     ]
+    },
+    "one:k67w3zy": {
+     "h": 1,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T21:44",
+       "t": "Handled. Crossed one more thing off the plate.",
+       "h": 1
+      }
+     ]
+    },
+    "rt:wws161w": {
+     "h": 0,
+     "closed": true
+    },
+    "task:dks6p0u": {
+     "h": 0,
+     "closed": true
+    },
+    "task:d4icf19": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-06T21:47",
+       "t": "Set-up logistics.",
+       "h": 0.5
+      }
+     ]
+    },
+    "task:43j6cem": {
+     "h": 0,
+     "closed": true
+    },
+    "wk:mzfmswz": {
+     "h": 0,
+     "closed": true
+    }
+   },
+   "2026-12-07": {
+    "task:dve7imd": {
+     "h": 0,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-07T01:56",
+       "t": "Collecting leftovers. Answering disputes.",
+       "h": 2
+      },
+      {
+       "at": "2026-12-07T02:19",
+       "t": "Finalized everything as it stands, will be sent tomorrow during office hours.",
+       "h": 0.5
+      },
+      {
+       "at": "2026-12-07T17:03",
+       "t": "Unlocked the grades and added more comments.",
+       "h": 1
+      },
+      {
+       "at": "2026-12-07T19:30",
+       "t": "Some more leftover",
+       "h": 0.25
+      },
+      {
+       "at": "2026-12-07T19:53",
+       "t": "Released for 5L2. Answered questions. Continues. Whenever they come. Ongoing.",
+       "h": 0.25
+      }
+     ]
+    },
+    "one:yo8msoo": {
+     "h": 2,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T02:59",
+       "t": "Checking the first 500 posts which are not sponsored or LinkedIn pushed reshares to check how many % of them actually shared a thought. I want to understand why the entire LinkedIn is full of people 'pleased to announce success' like they do not have any professional thoughts at all.",
+       "h": 1.25
+      },
+      {
+       "at": "2026-12-07T03:53",
+       "t": "Ended with almost a 1000 posts, posted the result here: https://www.linkedin.com/posts/musa314_fear-i-ran-a-little-social-experiment-share-7535641100577910784--W5C/",
+       "h": 0.75
+      }
+     ]
+    },
+    "task:mxiv91a": {
+     "h": 0,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-07T05:03",
+       "t": "Novel stands at 1,11,208 words now.",
+       "h": 0.5
+      }
+     ]
+    },
+    "task:f9f2wfw": {
+     "h": 0,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-07T05:15",
+       "t": "This actually also goes to the research outside lab work, because I am finalizing some of the finding's plot for visualization as well, which will very well help me to write the paper later.",
+       "h": 0
+      },
+      {
+       "at": "2026-12-07T17:04",
+       "t": "Found more data that maybe I can show. (or not? needs decision, but not rn)",
+       "h": 0.5
+      }
+     ]
+    },
+    "task:d4icf19": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T05:43",
+       "t": "Logistics. Ordered.",
+       "h": 0
+      }
+     ]
+    },
+    "wk:mzfmswz": {
+     "h": 0.5,
+     "closed": true
+    },
+    "wk:29zfoa4": {
+     "h": 1.75,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T14:48",
+       "t": "Logistics.",
+       "h": 0.4167
+      },
+      {
+       "at": "2026-12-07T17:02",
+       "t": "Classified information. Worked on helping people in confidential nature.",
+       "h": 1.3333
+      }
+     ]
+    },
+    "task:rw56nqn": {
+     "h": 0,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T17:02",
+       "t": "Gathered and created some plots to visualize our data.",
+       "h": 1
+      }
+     ]
+    },
+    "rt:wws161w": {
+     "h": 0.25,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T17:04",
+       "t": "basics to survive through the day.",
+       "h": 0.25
+      }
+     ]
+    },
+    "rt:bp67syb": {
+     "h": 0.1667,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T17:07",
+       "t": "Startalk: Dr. Tyson and Dr. Walker (UTD) talkes about sleep. Not giving it much time because it was done while cooking and having my lunch.",
+       "h": 0.1667
+      }
+     ]
+    },
+    "rt:y91fr4r": {
+     "h": 0.25,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T17:07",
+       "t": "Lunch.",
+       "h": 0.25
+      }
+     ]
+    },
+    "rt:ij9gxit": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:gp74q54": {
+     "h": 0.1667,
+     "closed": true,
+     "notes": [
+      {
+       "at": "2026-12-07T17:08",
+       "t": "Sending work related emails and Teams message.",
+       "h": 0.1667
+      }
+     ]
+    },
+    "task:evmppa7": {
+     "h": 0,
+     "closed": true
+    },
+    "task:43j6cem": {
+     "h": 0,
+     "closed": true
+    },
+    "rt:57w8h44": {
+     "h": 0,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-07T17:35",
+       "t": "Anik's pu*ki possibly on fire. Will need to meet.",
+       "h": 0
+      }
+     ]
+    },
+    "task:dks6p0u": {
+     "h": 0,
+     "closed": false,
+     "notes": [
+      {
+       "at": "2026-12-07T19:30",
+       "t": "Experiment started at 07:07 PM. Fingers crossed.",
+       "h": 1.5
+      }
+     ]
+    }
+   }
+  },
+  "overrides": [
+   {
+    "id": "cqhd3ci",
+    "hist": [
+     {
+      "at": "2026-11-30T04:31",
+      "added": 1
+     },
+     {
+      "at": "2026-11-30T04:32"
+     }
+    ],
+    "from": "2026-11-26",
+    "to": "2026-11-29",
+    "hours": 0,
+    "note": "Thanksgiving"
+   }
+  ],
+  "tasks": [
+   {
+    "id": "dks6p0u",
+    "kind": "ongoing",
+    "title": "Collaboration 4th Floor Researchers",
+    "cat": "Research",
+    "est": 36,
+    "spent": 20.5,
+    "due": "",
+    "pace": 0,
+    "doneFlag": false,
+    "target": "2026-12-10",
+    "autoT": 0,
+    "rate0": 2,
+    "personal": false,
+    "hist": [
+     {
+      "at": "2026-11-30T20:22",
+      "left": 24,
+      "due": "2026-12-10"
+     },
+     {
+      "at": "2026-12-01T20:11",
+      "log": 4,
+      "left": 20
+     },
+     {
+      "at": "2026-12-01T20:48",
+      "log": 1,
+      "left": 19,
+      "note": "Triangles are gone. Rectangles are back. Will close the distance tomorrow."
+     },
+     {
+      "at": "2026-12-04T19:05",
+      "log": 1.5,
+      "left": 17.5
+     },
+     {
+      "at": "2026-12-06T21:46",
+      "log": 0.5,
+      "left": 17
+     },
+     {
+      "at": "2026-12-07T19:30",
+      "log": 1.5,
+      "left": 15.5,
+      "note": "Experiment started at 07:07 PM. Fingers crossed."
+     }
+    ]
+   },
+   {
+    "id": "mxiv91a",
+    "kind": "ongoing",
+    "title": "Writing: Chondrogrostho",
+    "cat": "Writing",
+    "est": 800,
+    "spent": 756.8833,
+    "due": "",
+    "pace": 0,
+    "doneFlag": false,
+    "target": "2026-12-13",
+    "autoT": 0,
+    "rate0": 3.3333333333333335,
+    "personal": true,
+    "hist": [
+     {
+      "at": "2026-11-29T00:05",
+      "left": 50,
+      "due": "2026-12-13"
+     },
+     {
+      "at": "2026-11-30T20:24",
+      "left": 50,
+      "due": "2026-12-13"
+     },
+     {
+      "at": "2026-12-01T05:59",
+      "log": 2,
+      "left": 48
+     },
+     {
+      "at": "2026-12-05T17:28",
+      "log": 4,
+      "left": 44,
+      "note": "Completed 2 more chapters, wrote 8,000 words. At chapter 46 at 05:28 PM"
+     },
+     {
+      "at": "2026-12-06T05:27",
+      "log": 0.3833,
+      "left": 43.61670000000004,
+      "note": "1,000 words. Chapter 46 continues."
+     },
+     {
+      "at": "2026-12-07T05:03",
+      "log": 0.5,
+      "left": 43.11670000000004,
+      "note": "Novel stands at 1,11,208 words now."
+     }
+    ]
+   },
+   {
+    "id": "d4icf19",
+    "kind": "deadline",
+    "title": "On-campus interview",
+    "cat": "Teaching",
+    "est": 12,
+    "spent": 5,
+    "due": "2026-12-16",
+    "pace": 0,
+    "personal": false,
+    "doneFlag": false,
+    "hist": [
+     {
+      "at": "2026-12-01T06:00",
+      "log": 3,
+      "left": 9
+     },
+     {
+      "at": "2026-11-30T06:50",
+      "log": 3,
+      "left": 6
+     },
+     {
+      "at": "2026-12-01T07:04",
+      "log": -3,
+      "left": 9,
+      "undo": 1
+     },
+     {
+      "at": "2026-12-05T19:26",
+      "log": 0.5,
+      "left": 8.5
+     },
+     {
+      "at": "2026-12-06T21:47",
+      "log": 0.5,
+      "left": 8,
+      "note": "Set-up logistics."
+     },
+     {
+      "at": "2026-12-07T05:04",
+      "log": 1,
+      "left": 7
+     },
+     {
+      "at": "2026-12-07T05:05",
+      "log": -1,
+      "left": 8,
+      "undo": 1
+     },
+     {
+      "at": "2026-12-07T05:42",
+      "log": 1,
+      "left": 7
+     },
+     {
+      "at": "2026-12-07T05:42",
+      "log": 1,
+      "left": 6,
+      "note": "Logistics."
+     },
+     {
+      "at": "2026-12-07T05:42",
+      "log": -2,
+      "left": 8,
+      "undo": 1
+     },
+     {
+      "at": "2026-12-07T05:43",
+      "log": 1,
+      "left": 7
+     }
+    ]
+   },
+   {
+    "id": "evmppa7",
+    "kind": "deadline",
+    "title": "Grading all 330 students",
+    "cat": "Teaching",
+    "est": 16.6,
+    "spent": 8.85,
+    "due": "2026-12-14",
+    "pace": 0,
+    "personal": false,
+    "doneFlag": false,
+    "hist": [
+     {
+      "at": "2026-11-30T20:22",
+      "left": 12,
+      "due": "2026-12-06"
+     },
+     {
+      "at": "2026-12-01T03:16",
+      "log": 2,
+      "left": 10
+     },
+     {
+      "at": "2026-11-30T06:51",
+      "log": 2,
+      "left": 8
+     },
+     {
+      "at": "2026-12-01T07:04",
+      "log": -2,
+      "left": 10,
+      "undo": 1
+     },
+     {
+      "at": "2026-12-01T20:54",
+      "log": 2,
+      "left": 8,
+      "note": "Residues are graded. Going through the email receivers. Hopefully this will be the last bit of the residuals."
+     },
+     {
+      "at": "2026-12-01T20:54",
+      "log": -2,
+      "left": 10,
+      "undo": 1
+     },
+     {
+      "at": "2026-12-01T20:55",
+      "log": 1,
+      "left": 9,
+      "note": "Residues are graded. Going through the email receivers. Hopefully this will be the last bit of the residuals."
+     },
+     {
+      "at": "2026-12-01T20:56",
+      "log": 1,
+      "left": 8
+     },
+     {
+      "at": "2026-12-02T05:31",
+      "log": 2,
+      "left": 6
+     },
+     {
+      "at": "2026-12-02T22:45",
+      "log": 2,
+      "left": 4
+     },
+     {
+      "at": "2026-12-02T22:47",
+      "log": -4,
+      "left": 8,
+      "undo": 1
+     },
+     {
+      "at": "2026-12-02T22:47",
+      "log": 1,
+      "left": 7
+     },
+     {
+      "at": "2026-12-05T18:38",
+      "log": 2,
+      "left": 5,
+      "note": "Top priority thing, weekend works."
+     },
+     {
+      "at": "2026-12-06T01:07",
+      "log": 1,
+      "left": 4,
+      "note": "Graded everything that is left for section 5L2"
+     },
+     {
+      "at": "2026-12-06T01:13",
+      "log": 0.25,
+      "left": 3.75
+     },
+     {
+      "at": "2026-12-06T01:29",
+      "log": 0.25,
+      "left": 3.5,
+      "note": "Just found out REDCap uploaded Connection 5, so I graded the rest of the connections for 5L2. Need to grade C5 for 004 in the morning. I've been grading for too long, I should take a break so my exhausted self doesn't grade differently."
+     },
+     {
+      "at": "2026-12-06T01:39",
+      "log": 0.1,
+      "left": 3.4000000000000004
+     },
+     {
+      "at": "2026-12-06T01:55",
+      "left": 8,
+      "due": "2026-12-14"
+     },
+     {
+      "at": "2026-12-06T21:48",
+      "log": 0.25,
+      "left": 7.750000000000002,
+      "note": "More went into the UTD category for today."
+     }
+    ]
+   },
+   {
+    "id": "rw56nqn",
+    "kind": "ongoing",
+    "title": "2 ongoing PhD lab projects",
+    "cat": "Research",
+    "est": 2000,
+    "spent": 1851,
+    "due": "",
+    "target": "2026-12-31",
+    "autoT": 0,
+    "rate0": 4.545454545454546,
+    "personal": false,
+    "doneFlag": false,
+    "hist": [
+     {
+      "at": "2026-11-29T01:39",
+      "left": 150,
+      "due": "2026-12-31"
+     },
+     {
+      "at": "2026-11-30T20:22",
+      "left": 150,
+      "due": "2026-12-31"
+     },
+     {
+      "at": "2026-12-07T17:02",
+      "log": 1,
+      "left": 149,
+      "note": "Gathered and created some plots to visualize our data."
+     }
+    ]
+   },
+   {
+    "id": "43j6cem",
+    "personal": false,
+    "kind": "deadline",
+    "title": "Post the Grades for ECS1100",
+    "cat": "Teaching",
+    "est": 4,
+    "spent": 1,
+    "due": "2026-12-14",
+    "target": "",
+    "autoT": 0,
+    "rate0": null,
+    "hist": [
+     {
+      "at": "2026-12-04T12:43",
+      "left": 8,
+      "due": "2026-12-14"
+     },
+     {
+      "at": "2026-12-05T21:31",
+      "log": 1,
+      "left": 7,
+      "note": "Posted all grades from Hidden to Public."
+     },
+     {
+      "at": "2026-12-06T01:55",
+      "left": 3,
+      "due": "2026-12-14"
+     }
+    ],
+    "doneFlag": false
+   },
+   {
+    "id": "dve7imd",
+    "personal": false,
+    "kind": "ongoing",
+    "title": "Finalizing Grades",
+    "cat": "Research",
+    "est": 10,
+    "spent": 4,
+    "due": "",
+    "target": "2026-12-14",
+    "autoT": 0,
+    "rate0": 1.25,
+    "hist": [
+     {
+      "at": "2026-12-07T01:55",
+      "left": 10,
+      "due": "2026-12-14"
+     },
+     {
+      "at": "2026-12-07T01:56",
+      "log": 2,
+      "left": 8,
+      "note": "Collecting leftovers. Answering disputes."
+     },
+     {
+      "at": "2026-12-07T02:19",
+      "log": 0.5,
+      "left": 7.5,
+      "note": "Finalized everything as it stands, will be sent tomorrow during office hours."
+     },
+     {
+      "at": "2026-12-07T17:03",
+      "log": 1,
+      "left": 6.5,
+      "note": "Unlocked the grades and added more comments."
+     },
+     {
+      "at": "2026-12-07T19:30",
+      "log": 0.25,
+      "left": 6.25,
+      "note": "Some more leftover"
+     },
+     {
+      "at": "2026-12-07T19:53",
+      "log": 0.25,
+      "left": 6,
+      "note": "Released for 5L2. Answered questions. Continues. Whenever they come. Ongoing."
+     }
+    ]
+   },
+   {
+    "id": "f9f2wfw",
+    "personal": false,
+    "kind": "deadline",
+    "title": "Interview on the 9th",
+    "cat": "Other",
+    "est": 5,
+    "spent": 1.5,
+    "due": "2026-12-14",
+    "target": "",
+    "autoT": 0,
+    "rate0": null,
+    "hist": [
+     {
+      "at": "2026-12-07T05:04",
+      "left": 5,
+      "due": "2026-12-14"
+     },
+     {
+      "at": "2026-12-07T05:05",
+      "log": 1,
+      "left": 4
+     },
+     {
+      "at": "2026-12-07T17:04",
+      "log": 0.5,
+      "left": 3.5,
+      "note": "Found more data that maybe I can show. (or not? needs decision, but not rn)"
+     }
+    ],
+    "doneFlag": false
+   }
+  ],
+  "sleep": [
+   {
+    "id": "kthsudc",
+    "date": "2026-11-29",
+    "hours": 0.8,
+    "bed": "22:33",
+    "wake": "23:21"
+   },
+   {
+    "id": "guxxapt",
+    "date": "2026-11-29",
+    "hours": 3.88,
+    "bed": "06:30",
+    "wake": "10:23"
+   },
+   {
+    "id": "111l0bw",
+    "date": "2026-11-30",
+    "hours": 4.52,
+    "bed": "07:40",
+    "wake": "12:11"
+   },
+   {
+    "id": "1j2kdk6",
+    "date": "2026-12-01",
+    "hours": 3.97,
+    "bed": "08:38",
+    "wake": "12:36"
+   },
+   {
+    "id": "znee4is",
+    "date": "2026-12-02",
+    "hours": 6.02,
+    "bed": "07:30",
+    "wake": "13:31"
+   },
+   {
+    "id": "8afve0m",
+    "date": "2026-12-03",
+    "hours": 5.6,
+    "bed": "07:00",
+    "wake": "12:36"
+   },
+   {
+    "id": "rnkvrax",
+    "date": "2026-12-04",
+    "hours": 4.18,
+    "bed": "06:25",
+    "wake": "10:36"
+   },
+   {
+    "id": "5snya85",
+    "date": "2026-12-05",
+    "hours": 6.1,
+    "bed": "07:33",
+    "wake": "13:39"
+   },
+   {
+    "id": "s92yt96",
+    "date": "2026-12-06",
+    "hours": 3.72,
+    "bed": "08:00",
+    "wake": "11:43"
+   },
+   {
+    "id": "pfc1hsd",
+    "date": "2026-12-06",
+    "hours": 6.5,
+    "bed": "13:00",
+    "wake": "19:30"
+   },
+   {
+    "id": "bazo7li",
+    "date": "2026-12-07",
+    "hours": 4.33,
+    "bed": "08:05",
+    "wake": "12:25"
+   }
+  ]
+ }
+}
