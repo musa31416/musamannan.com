@@ -41,6 +41,7 @@
     --c-hi: #b4232c;   --g-hi: rgba(204, 0, 0, 0.24);
     --c-en: #8a6d00;   --g-en: rgba(196, 160, 0, 0.32);
     --c-co: #7a4f7a;   --g-co: rgba(117, 80, 123, 0.30);
+    --c-cy: #0f766e;   --g-cy: rgba(13, 148, 136, 0.30);
     --shadow: 0 18px 50px rgba(48, 10, 36, 0.10), 0 2px 6px rgba(48, 10, 36, 0.06);
     color-scheme: light;
   }
@@ -64,6 +65,7 @@
     --c-hi: #ff7b7b;   --g-hi: rgba(239, 41, 41, 0.38);
     --c-en: #fce94f;   --g-en: rgba(252, 233, 79, 0.32);
     --c-co: #d6a6d1;   --g-co: rgba(173, 127, 168, 0.45);
+    --c-cy: #5eead4;   --g-cy: rgba(45, 212, 191, 0.38);
     --shadow: 0 18px 60px rgba(0, 0, 0, 0.45), 0 2px 8px rgba(0, 0, 0, 0.3);
     color-scheme: dark;
   }
@@ -135,6 +137,7 @@
   .sector.hi { --c: var(--c-hi); --g: var(--g-hi); }
   .sector.en { --c: var(--c-en); --g: var(--g-en); }
   .sector.co { --c: var(--c-co); --g: var(--g-co); }
+  .sector.cy { --c: var(--c-cy); --g: var(--g-cy); }
   .cmd { font: 700 15px "Ubuntu Mono", monospace; color: var(--c); }
   .cmd .dollar { color: var(--faint); font-weight: 400; }
   .sector h2 { font: 700 20px/1.25 "Ubuntu", sans-serif; margin: 2px 0 0; transition: color 0.2s; }
@@ -201,7 +204,7 @@
       <p class="lede">Internships, co-ops and entry-level roles collected for UT Dallas ECS 1100 students. Every board is sorted by major, lists Dallas-Fort Worth openings first, then Texas, then the rest of the U.S., and keeps a saved PDF of each posting in case the original link disappears.</p>
 
       <p class="line"><span class="u">student@utd</span>:<span class="p">~/ecs1100</span>$ ls boards/</p>
-      <p class="line out" style="margin-bottom:14px">5 boards found. pick one:</p>
+      <p class="line out" style="margin-bottom:14px">6 boards found. pick one:</p>
 
       <nav class="grid" aria-label="Sector job boards">
         <a class="sector ai" href="/ecs1100/ai/">
@@ -234,13 +237,19 @@
           <p>Engineering design firms, technical consulting and IT services.</p>
           <span class="enter">[enter] open board <span class="arrow">&rarr;</span><span class="blk" aria-hidden="true"></span></span>
         </a>
+        <a class="sector cy" href="/ecs1100/cybersecurity/">
+          <span class="cmd"><span class="dollar">$</span> cd cybersecurity/</span>
+          <h2>Cybersecurity and Trusted Systems</h2>
+          <p>Security, product safety and reliability, failure analysis, fraud and privacy.</p>
+          <span class="enter">[enter] open board <span class="arrow">&rarr;</span><span class="blk" aria-hidden="true"></span></span>
+        </a>
       </nav>
 
       <p class="line tail"><span class="u">student@utd</span>:<span class="p">~/ecs1100</span>$ echo "postings close fast, check the employer page before you apply"<span class="cursor" aria-hidden="true"></span></p>
     </div>
 
     <div class="status" aria-hidden="true">
-      <span><b>5</b> boards &middot; 10 majors &middot; DFW first</span>
+      <span><b>6</b> boards &middot; 10 majors &middot; DFW first</span>
       <span>every posting saved as PDF</span>
     </div>
   </section>
