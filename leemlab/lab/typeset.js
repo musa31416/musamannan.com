@@ -11,6 +11,10 @@
   var S = Object.assign({}, D);
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) S = Object.assign(S, saved); } catch (e) {}
 
+  var THEMES = [["light", "Color glass", "Frosted glass over moving color", "sw-aurora"],
+                ["dark", "Color glass, dark", "Smoked glass over deep color", "sw-dark"],
+                ["amoled", "AMOLED black glass", "Black glass on true black", "sw-amoled"],
+                ["white", "White glass", "Clear glass on soft white", "sw-white"]];
   var LS = {
     single:   { label: "Single", unit: "", def: null },
     onehalf:  { label: "1.5 lines", unit: "", def: null },
@@ -39,7 +43,7 @@
     root.style.setProperty("--t-after", S.after + "pt");
     root.style.setProperty("--t-align", S.align);
     root.setAttribute("data-t-same", S.same ? "1" : "0");
-    if (S.glass === "dark") root.setAttribute("data-glass", "dark"); else root.removeAttribute("data-glass");
+    if (THEMES.some(function (t) { return t[0] === S.glass; }) && S.glass !== "light") root.setAttribute("data-glass", S.glass); else root.removeAttribute("data-glass");
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
   }
   apply();
@@ -102,7 +106,6 @@
       '<div class="lg-row"><span>Line spacing</span><select id="lg-ls">' + Object.keys(LS).map(function (k) { return '<option value="' + k + '">' + LS[k].label + '</option>'; }).join("") + '</select></div>' +
       '<div class="lg-row" id="lg-atrow"><span>At</span><span><input id="lg-lsv" type="number" min="0.5" max="72" step="0.5"> <span id="lg-unit"></span></span></div>' +
     '</fieldset>' +
-    '<fieldset><legend>Glass</legend><div class="lg-row"><span>Shade</span><span class="lg-seg" id="lg-glass"><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></span></div></fieldset>' +
     '<div class="lg-foot"><button type="button" id="lg-reset">Reset to defaults</button><button type="button" id="lg-close">Close</button></div>';
   document.body.appendChild(panel); document.body.appendChild(fab);
   var $ = function (id) { return panel.querySelector("#" + id); };
@@ -123,9 +126,9 @@
     $("lg-atrow").style.display = u ? "" : "none"; $("lg-lsv").value = S.lsv; $("lg-unit").textContent = u === "x" ? "times" : u;
     $("lg-lsv").step = u === "x" ? "0.05" : "0.5";
     panel.querySelectorAll("#lg-align button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === S.align)); });
-    panel.querySelectorAll("#lg-glass button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === S.glass)); });
   }
   function open() {
+    closeTheme();
     if (!$("lg-font").options.length) {
       var l = fontList();
       fillFonts(l, l.length + " fonts found on this computer." + moreLink());
@@ -155,7 +158,24 @@
   $("lg-same").addEventListener("change", function () { S.same = this.checked; apply(); });
   $("lg-ls").addEventListener("change", function () { S.ls = this.value; if (LS[S.ls].def !== null && (LS[S.ls].unit === "x") !== (S.lsv < 5)) S.lsv = LS[S.ls].def; apply(); sync(); });
   panel.querySelectorAll("#lg-align button").forEach(function (b) { b.addEventListener("click", function () { S.align = b.getAttribute("data-v"); apply(); sync(); }); });
-  panel.querySelectorAll("#lg-glass button").forEach(function (b) { b.addEventListener("click", function () { S.glass = b.getAttribute("data-v"); apply(); sync(); }); });
-  $("lg-reset").addEventListener("click", function () { S = Object.assign({}, D); apply(); sync(); $("lg-font").value = S.font; });
+  $("lg-reset").addEventListener("click", function () { var g = S.glass; S = Object.assign({}, D, { glass: g }); apply(); sync(); $("lg-font").value = S.font; });
   $("lg-close").addEventListener("click", close);
+  /* ---------- theme button ---------- */
+  var tfab = document.createElement("button");
+  tfab.type = "button"; tfab.className = "lg-fab lg-theme"; tfab.title = "Glass theme"; tfab.setAttribute("aria-label", "Glass theme"); tfab.setAttribute("aria-expanded", "false");
+  tfab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>';
+  var tpanel = document.createElement("div");
+  tpanel.className = "lg-panel"; tpanel.hidden = true; tpanel.setAttribute("role", "dialog"); tpanel.setAttribute("aria-label", "Glass theme");
+  tpanel.innerHTML = '<h3>Glass theme</h3><div class="lg-themes">' + THEMES.map(function (t) {
+    return '<button type="button" data-v="' + t[0] + '"><span class="sw ' + t[3] + '"></span><b>' + t[1] + '</b><small>' + t[2] + '</small></button>';
+  }).join("") + '</div><div class="lg-foot"><span class="lg-note">Kept for every lab page in this browser.</span><button type="button" id="lg-tclose">Close</button></div>';
+  document.body.appendChild(tpanel); document.body.appendChild(tfab);
+  function tsync() { tpanel.querySelectorAll(".lg-themes button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === S.glass)); }); }
+  function openTheme() { close(); tsync(); tpanel.hidden = false; tfab.setAttribute("aria-expanded", "true"); }
+  function closeTheme() { tpanel.hidden = true; tfab.setAttribute("aria-expanded", "false"); }
+  tfab.addEventListener("click", function (e) { e.stopPropagation(); tpanel.hidden ? openTheme() : closeTheme(); });
+  tpanel.querySelectorAll(".lg-themes button").forEach(function (b) { b.addEventListener("click", function () { S.glass = b.getAttribute("data-v"); apply(); tsync(); }); });
+  tpanel.querySelector("#lg-tclose").addEventListener("click", closeTheme);
+  document.addEventListener("click", function (e) { if (!tpanel.hidden && !tpanel.contains(e.target) && !tfab.contains(e.target)) closeTheme(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTheme(); });
 })();

@@ -3,6 +3,7 @@
    The derived key is kept in sessionStorage, or localStorage when
    "Remember this device" is ticked, so other pages open without asking. */
 (function () {
+  try { var th = (JSON.parse(localStorage.getItem('leemlab-type-v1') || '{}') || {}).glass; if (th && th !== 'light') document.documentElement.setAttribute('data-glass', th); } catch (e) {}
   var KEY = 'tubeshift-key-v1';
   var me = document.currentScript;
   var payload = me.getAttribute('data-payload');
