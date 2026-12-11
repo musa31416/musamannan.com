@@ -4,15 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>TubeShift</title>
+<title>TubeShift | Locked</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/tubeshift/_gate/gate.css">
 </head>
 <body>
-<main class="gate">
+<main class="gate" id="gate" hidden>
+  <img src="/img/avatar.jpg" alt="" width="56" height="56">
   <h1>TubeShift</h1>
-  <p>This tool is being set up and is not available yet.</p>
+  <p>This tool is private. Enter its password to continue.</p>
+  <form id="gate-form" autocomplete="on">
+    <input type="text" name="username" value="tubeshift" autocomplete="username" hidden>
+    <input id="gate-pw" type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
+    <label class="rem"><input id="gate-rem" type="checkbox"> Remember this device</label>
+    <button type="submit">Unlock</button>
+    <p class="err" id="gate-err" role="alert"></p>
+  </form>
   <a class="home" href="/leemlab/">&larr; Leem Lab</a>
 </main>
+<p class="gate-wait" id="gate-wait">Opening&hellip;</p>
+<noscript><p class="gate-wait">This tool needs JavaScript.</p></noscript>
+<script src="/tubeshift/_gate/gate.js" data-payload="index.html.enc"></script>
 </body>
 </html>
