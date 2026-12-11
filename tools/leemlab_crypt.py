@@ -26,7 +26,7 @@ GATE = os.path.join(SITE, '_gate')
 CFG = os.path.join(GATE, 'config.json')
 ITER = 600_000
 CHECK = b'leemlab-ok'
-PLAIN = {'proposals/proposals.css', 'proposals/reader.js'}   # shared, no licensed content
+PLAIN = {'proposals/proposals.css', 'proposals/reader.js', 'lab/glass.css', 'lab/typeset.js'}   # shared, no licensed content
 URL_ROOT = '/leemlab/'
 
 b64 = lambda b: base64.b64encode(b).decode()
@@ -110,6 +110,13 @@ def encrypt(src):
     files = set()
     for d, _, fs in os.walk(src):
         for f in fs: files.add(os.path.relpath(os.path.join(d, f), src).replace(os.sep, '/'))
+    # keep hand-edited lock screens (titles, icons) of pages that already exist
+    keep = {}
+    for d, _, fs in os.walk(SITE):
+        for f in fs:
+            if f.endswith('.html') and '_gate' not in d:
+                r = os.path.relpath(os.path.join(d, f), SITE).replace(os.sep, '/')
+                keep[r] = open(os.path.join(d, f), encoding='utf-8').read()
     # wipe old output except the gate code
     for name in os.listdir(SITE):
         if name == '_gate': continue
@@ -123,7 +130,7 @@ def encrypt(src):
         if rel.endswith('.html'):
             html = rewrite(data.decode('utf-8'), rel, files)
             open(out + '.enc', 'wb').write(enc(key, html.encode('utf-8')))
-            open(out, 'w').write(SHELL.format(payload=posixpath.basename(rel) + '.enc'))
+            open(out, 'w', encoding='utf-8').write(keep.get(rel) or SHELL.format(payload=posixpath.basename(rel) + '.enc'))
         else:
             open(out + '.enc', 'wb').write(enc(key, data))
         n += 1
