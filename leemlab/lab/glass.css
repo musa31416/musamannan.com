@@ -257,3 +257,33 @@ code, pre, kbd, samp { font-family: ui-monospace, Consolas, "Courier New", monos
 :root:is([data-glass="dark"],[data-glass="amoled"]) option { background: #0b0f1a; color: #eceff5; }
 :root[data-glass="white"] :is(input[type=number], input[type=text], select, textarea) { background: rgba(255, 255, 255, .85); }
 :root:is([data-glass="dark"],[data-glass="amoled"]) :is(.lg-foot button, .lg-themes button) { background: rgba(255, 255, 255, .07); color: var(--g-ink); }
+
+/* ---------- public pages: locked figures and the password dialog ---------- */
+figure .fig-btn:has(img.lg-locked) { position: relative; cursor: pointer; }
+img.lg-locked { filter: blur(18px) saturate(1.25); transform: scale(1.08); min-height: 180px; object-fit: cover; }
+figure .fig-btn:has(img.lg-locked)::after {
+  content: "\1F512  Password required"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 7px 14px; border-radius: 999px; font: 600 13px/1.2 "Segoe UI", system-ui, sans-serif; white-space: nowrap;
+  color: var(--g-ink); background: var(--g-glass-hi); border: 1px solid var(--g-edge);
+  backdrop-filter: var(--g-blur); -webkit-backdrop-filter: var(--g-blur); box-shadow: var(--g-shadow);
+}
+html:not(.lg-unlocked) a[data-ehref]::after { content: " \1F512"; font-size: .85em; }
+.lg-modal { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px; background: rgba(8, 12, 28, .35); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+.lg-modal[hidden] { display: none; }
+.lg-modal-card {
+  position: relative; width: min(380px, 100%); padding: 26px 24px 18px; border-radius: 20px; text-align: center;
+  font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; color: var(--g-ink);
+  background: var(--g-glass-hi); border: 1px solid var(--g-edge);
+  backdrop-filter: var(--g-blur); -webkit-backdrop-filter: var(--g-blur); box-shadow: var(--g-shadow);
+}
+.lg-m-x { position: absolute; top: 8px; right: 10px; border: 0; background: none; font-size: 22px; line-height: 1; color: var(--g-dim); cursor: pointer; }
+.lg-m-lock { width: 46px; height: 46px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center; color: var(--g-accent); background: rgba(255, 255, 255, .35); border: 1px solid var(--g-edge); }
+.lg-m-lock svg { width: 22px; height: 22px; }
+.lg-m-msg { margin: 0 0 14px; font-size: 15px; }
+.lg-m-pw { width: 100%; font: inherit; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--g-edge); background: rgba(255, 255, 255, .65); color: var(--g-ink); }
+:root:is([data-glass="dark"],[data-glass="amoled"]) .lg-m-pw { background: rgba(255, 255, 255, .07); }
+.lg-m-rem { display: flex; gap: 6px; align-items: center; justify-content: center; margin: 10px 0; color: var(--g-dim); font-size: 13px; }
+.lg-m-go { width: 100%; font: inherit; font-weight: 600; padding: 9px; border: 0; border-radius: 10px; cursor: pointer; color: #fff; background: var(--g-accent); }
+:root:is([data-glass="dark"],[data-glass="amoled"]) .lg-m-go { color: #0b1220; }
+.lg-m-err { min-height: 1.3em; margin: 8px 0 0; color: #b4232f; font-size: 13px; }
+:root:is([data-glass="dark"],[data-glass="amoled"]) .lg-m-err { color: #ff9aa8; }
