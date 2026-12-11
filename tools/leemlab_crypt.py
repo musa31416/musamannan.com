@@ -26,7 +26,10 @@ GATE = os.path.join(SITE, '_gate')
 CFG = os.path.join(GATE, 'config.json')
 ITER = 600_000
 CHECK = b'leemlab-ok'
-PLAIN = {'proposals/proposals.css', 'proposals/reader.js', 'lab/glass.css', 'lab/typeset.js'}   # shared, no licensed content
+PLAIN = {'proposals/proposals.css', 'proposals/reader.js', 'lab/glass.css', 'lab/typeset.js', 'lab/public.js'}   # shared, no licensed content
+# Pages whose text is public. Their figures and papers stay encrypted: visitors see a tiny blurred
+# thumbnail and a password prompt; lab members see the real files (lab/public.js).
+PUBLIC = {'learning-curve/index.html', 'learning-curve/l01/index.html'}
 URL_ROOT = '/leemlab/'
 
 b64 = lambda b: base64.b64encode(b).decode()
@@ -68,7 +71,6 @@ SHELL = '''<!DOCTYPE html>
 <main class="gate" id="gate" hidden>
   <img src="/img/avatar.jpg" alt="" width="56" height="56">
   <h1>Leem Lab</h1>
-  <p>This section is private. Enter the password to continue.</p>
   <form id="gate-form" autocomplete="on">
     <input type="text" name="username" value="leemlab" autocomplete="username" hidden>
     <input id="gate-pw" type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
@@ -104,6 +106,30 @@ def rewrite(html, rel, files):
     tag = '<script src="/leemlab/_gate/assets.js"></script>'
     return html.replace('</body>', tag + '\n</body>') if '</body>' in html else html + tag
 
+def thumb(path):
+    """A 20 px blurred stand-in for a figure, so no readable copy of it is published."""
+    try:
+        from PIL import Image, ImageFilter
+        import io
+        im = Image.open(path).convert('RGB'); im.thumbnail((20, 20)); im = im.filter(ImageFilter.GaussianBlur(1.2))
+        buf = io.BytesIO(); im.save(buf, 'PNG')
+        return 'data:image/png;base64,' + base64.b64encode(buf.getvalue()).decode()
+    except Exception:
+        return 'data:image/gif;base64,R0lGODlhAQABAIAAAMjW6AAAACwAAAAAAQABAAACAkQBADs='
+
+def public_page(html, rel, src):
+    """Encrypted-asset version of a page for public viewing (no lock screen)."""
+    base = posixpath.dirname(rel)
+    html = html.replace('<script src="/leemlab/_gate/assets.js"></script>', '<script src="/leemlab/lab/public.js" defer></script>')
+    html = re.sub(r'\s*<meta name="robots" content="noindex, nofollow">', '', html)
+    def img(m):
+        tag, url = m.group(0), m.group(1)
+        target = posixpath.normpath(posixpath.join(base, url)) if not url.startswith(URL_ROOT) else url[len(URL_ROOT):]
+        add = f' src="{thumb(os.path.join(src, target))}"'
+        tag = tag.replace('<img ', '<img' + add + ' ', 1)
+        return tag.replace('class="', 'class="lg-locked ', 1) if 'class="' in tag else tag.replace('<img ', '<img class="lg-locked" ', 1)
+    return re.sub(r'<img\b[^>]*?data-esrc="([^"]+)"[^>]*>', img, html)
+
 def encrypt(src):
     key, cfg = load_key('--new-password' in sys.argv)
     src = os.path.abspath(src)
@@ -130,12 +156,16 @@ def encrypt(src):
         if rel.endswith('.html'):
             html = rewrite(data.decode('utf-8'), rel, files)
             open(out + '.enc', 'wb').write(enc(key, html.encode('utf-8')))
-            open(out, 'w', encoding='utf-8').write(keep.get(rel) or SHELL.format(payload=posixpath.basename(rel) + '.enc'))
+            if rel in PUBLIC:
+                open(out, 'w', encoding='utf-8').write(public_page(html, rel, src))
+            else:
+                shell = keep.get(rel) if keep.get(rel) and 'gate.js' in keep.get(rel) else None
+                open(out, 'w', encoding='utf-8').write(shell or SHELL.format(payload=posixpath.basename(rel) + '.enc'))
         else:
             open(out + '.enc', 'wb').write(enc(key, data))
         n += 1
     json.dump(cfg, open(CFG, 'w'), indent=1)
-    print(f'encrypted {n} files, {len(PLAIN & files)} shared plain files')
+    print(f'encrypted {n} files, {len(PLAIN & files)} shared plain files, {len(PUBLIC & files)} public pages')
 
 def decrypt(out):
     key, _ = load_key()

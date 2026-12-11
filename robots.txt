@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Allow: /leemlab/learning-curve/
+Allow: /leemlab/lab/
+Allow: /leemlab/proposals/proposals.css
+Allow: /leemlab/proposals/reader.js
 Disallow: /leemlab/
 Disallow: /tubeshift/
 
