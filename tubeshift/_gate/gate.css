@@ -38,3 +38,17 @@ input[type=password]{background:rgba(255,255,255,.6)!important;color:#10192b!imp
 button{background:#1d4f91!important;color:#fff!important}
 .err{color:#a3122a!important}
 .gate-wait{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+/* ---- glass themes chosen on the lab pages ---- */
+:root[data-glass="dark"] body::before{filter:blur(30px) saturate(1.05) brightness(.55)}
+:root[data-glass="dark"] .gate{background:rgba(14,20,38,.55);border-color:rgba(255,255,255,.16);color:#eef2fb}
+:root[data-glass="amoled"]{background:#000!important}
+:root[data-glass="amoled"] body::before{background:radial-gradient(30vmax 30vmax at 15% 20%,rgba(41,182,201,.16) 0%,transparent 60%),radial-gradient(34vmax 34vmax at 85% 30%,rgba(122,92,240,.14) 0%,transparent 62%),#000;filter:blur(40px)}
+:root[data-glass="amoled"] .gate{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.11);box-shadow:0 18px 50px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.09);color:#eceff5}
+:root[data-glass="white"]{background:#eef1f6!important}
+:root[data-glass="white"] body::before{background:radial-gradient(34vmax 34vmax at 15% 18%,rgba(167,214,255,.55) 0%,transparent 62%),radial-gradient(36vmax 36vmax at 85% 22%,rgba(214,200,255,.45) 0%,transparent 62%),radial-gradient(34vmax 34vmax at 70% 85%,rgba(255,214,226,.45) 0%,transparent 60%),linear-gradient(135deg,#f7f9fc,#eceff5);filter:blur(30px)}
+:root[data-glass="white"] .gate{background:rgba(255,255,255,.7);border-color:#fff;box-shadow:0 12px 36px rgba(17,24,39,.08),inset 0 1px 0 #fff}
+:root:is([data-glass="dark"],[data-glass="amoled"]) .gate h1{color:#eef2fb}
+:root:is([data-glass="dark"],[data-glass="amoled"]) .gate p,:root:is([data-glass="dark"],[data-glass="amoled"]) .rem,:root:is([data-glass="dark"],[data-glass="amoled"]) .home{color:#b9c0cf!important}
+:root:is([data-glass="dark"],[data-glass="amoled"]) input[type=password]{background:rgba(255,255,255,.07)!important;color:#eef2fb!important;border-color:rgba(255,255,255,.18)!important}
+:root:is([data-glass="dark"],[data-glass="amoled"]) button{background:#8fb8ff!important;color:#0b1220!important}
+:root:is([data-glass="dark"],[data-glass="amoled"]) .err{color:#ff9aa8!important}
