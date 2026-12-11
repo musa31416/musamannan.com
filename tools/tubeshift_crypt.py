@@ -39,7 +39,6 @@ SHELL = """<!DOCTYPE html>
 <main class="gate" id="gate" hidden>
   <img src="/img/avatar.jpg" alt="" width="56" height="56">
   <h1>TubeShift</h1>
-  <p>This tool is private. Enter its password to continue.</p>
   <form id="gate-form" autocomplete="on">
     <input type="text" name="username" value="tubeshift" autocomplete="username" hidden>
     <input id="gate-pw" type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>

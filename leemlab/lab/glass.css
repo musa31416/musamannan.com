@@ -16,9 +16,9 @@
   --g-ink: #10192b;
   --g-dim: #34405a;
   --g-faint: #56627c;
-  --g-glass: rgba(255, 255, 255, .56);
-  --g-glass-hi: rgba(255, 255, 255, .72);
-  --g-glass-lo: rgba(255, 255, 255, .34);
+  --g-glass: rgba(232, 240, 251, .58);
+  --g-glass-hi: rgba(225, 235, 249, .76);
+  --g-glass-lo: rgba(236, 242, 251, .36);
   --g-edge: rgba(255, 255, 255, .65);
   --g-line: rgba(30, 45, 80, .14);
   --g-accent: #1d4f91;
@@ -98,9 +98,9 @@ body::after {
 .shell { border-radius: 22px; margin-top: 28px !important; margin-bottom: 40px !important; }
 .workspace { background: var(--g-glass-hi) !important; }
 .date-bar, .selection { background: transparent !important; }
-.btn, .chip, .tags li, .step, .seg { background: rgba(255, 255, 255, .42) !important; border-color: var(--g-edge) !important; color: var(--g-ink); }
+.btn, .chip, .tags li, .step, .seg { background: rgba(226, 236, 250, .55) !important; border-color: var(--g-edge) !important; color: var(--g-ink); }
 :root:is([data-glass="dark"],[data-glass="amoled"]) :is(.btn, .chip, .tags li) { background: rgba(255, 255, 255, .08) !important; }
-th { background: rgba(255, 255, 255, .45) !important; color: var(--g-accent) !important; }
+th { background: rgba(220, 232, 248, .6) !important; color: var(--g-accent) !important; }
 :root:is([data-glass="dark"],[data-glass="amoled"]) th { background: rgba(255, 255, 255, .07) !important; }
 .tbl-wrap, figure .fig-btn { border-color: var(--g-edge) !important; }
 .gapbox { background: rgba(255, 214, 120, .35) !important; }
@@ -179,6 +179,8 @@ code, pre, kbd, samp { font-family: ui-monospace, Consolas, "Courier New", monos
 }
 :root[data-glass="white"] body::after { opacity: .6; }
 :root[data-glass="white"] .topbar { box-shadow: 0 2px 16px rgba(17, 24, 39, .05); }
+:root[data-glass="white"] :is(.btn, .chip, .tags li, .step, .seg) { background: rgba(255, 255, 255, .7) !important; }
+:root[data-glass="white"] th { background: rgba(243, 245, 249, .9) !important; }
 :root[data-glass="white"] .foot { color: var(--g-faint) !important; text-shadow: none; }
 :root[data-glass="white"] .lg-fab { color: var(--g-ink); }
 

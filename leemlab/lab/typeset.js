@@ -118,7 +118,7 @@
     $("lg-fnote").innerHTML = note;
   }
   function moreLink() {
-    return "queryLocalFonts" in window ? ' <button type="button" class="lg-link" id="lg-all">Show every font on this computer</button>' : "";
+    return "queryLocalFonts" in window ? '<button type="button" class="lg-link" id="lg-all">Show all fonts</button>' : "";
   }
   function sync() {
     $("lg-size").value = S.size; $("lg-before").value = S.before; $("lg-after").value = S.after; $("lg-same").checked = !!S.same;
@@ -131,7 +131,7 @@
     closeTheme();
     if (!$("lg-font").options.length) {
       var l = fontList();
-      fillFonts(l, l.length + " fonts found on this computer." + moreLink());
+      fillFonts(l, moreLink());
       bindAll();
     }
     sync(); panel.hidden = false; fab.setAttribute("aria-expanded", "true");
@@ -143,8 +143,8 @@
       window.queryLocalFonts().then(function (list) {
         var fams = []; list.forEach(function (f) { if (fams.indexOf(f.family) < 0) fams.push(f.family); });
         fams.sort(function (a, c) { return a.localeCompare(c); });
-        fonts = fams; fillFonts(fams, fams.length + " font families on this computer.");
-      }).catch(function () { $("lg-fnote").textContent = "The browser did not allow the full font list; showing the fonts it could detect."; });
+        fonts = fams; fillFonts(fams, "");
+      }).catch(function () {});
     });
   }
   fab.addEventListener("click", function (e) { e.stopPropagation(); panel.hidden ? open() : close(); });
@@ -167,8 +167,8 @@
   var tpanel = document.createElement("div");
   tpanel.className = "lg-panel"; tpanel.hidden = true; tpanel.setAttribute("role", "dialog"); tpanel.setAttribute("aria-label", "Glass theme");
   tpanel.innerHTML = '<h3>Glass theme</h3><div class="lg-themes">' + THEMES.map(function (t) {
-    return '<button type="button" data-v="' + t[0] + '"><span class="sw ' + t[3] + '"></span><b>' + t[1] + '</b><small>' + t[2] + '</small></button>';
-  }).join("") + '</div><div class="lg-foot"><span class="lg-note">Kept for every lab page in this browser.</span><button type="button" id="lg-tclose">Close</button></div>';
+    return '<button type="button" data-v="' + t[0] + '"><span class="sw ' + t[3] + '"></span><b>' + t[1] + '</b></button>';
+  }).join("") + '</div><div class="lg-foot"><span></span><button type="button" id="lg-tclose">Close</button></div>';
   document.body.appendChild(tpanel); document.body.appendChild(tfab);
   function tsync() { tpanel.querySelectorAll(".lg-themes button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-v") === S.glass)); }); }
   function openTheme() { close(); tsync(); tpanel.hidden = false; tfab.setAttribute("aria-expanded", "true"); }
