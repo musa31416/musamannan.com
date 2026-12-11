@@ -21,18 +21,13 @@ body { font-size: 16.5px; font-feature-settings: "cv11", "ss01", "ss03"; }
 .nav-inner { min-height: 66px; }
 .mark { font-weight: 650; font-size: 1.02rem; }
 .mark-badge { width: 34px; height: 34px; border: 0; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px #1e3a5f; }
-.nav-links { gap: 2px; }
-.nav-links a { border-radius: 999px; padding: 7px 14px; }
-.nav-links a:hover { background: rgba(17, 20, 24, 0.055); }
-.nav-links a[href="/resume.pdf"] {
-  margin-left: 8px;
-  background: var(--ink);
-  color: #fff;
-  font-weight: 600;
-  padding: 8px 16px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+.nav-links { gap: 6px; }
+.nav-links > a {
+  border-radius: 6px; padding: 7px 14px; font-weight: 600;
+  color: #1d4f82; background: #e6f0fa; border: 1px solid #c9dcf0;
+  transition: background .15s, border-color .15s, transform .15s;
 }
-.nav-links a[href="/resume.pdf"]:hover { background: #2a313b; color: #fff; }
+.nav-links > a:hover { color: #163f69; background: #d6e6f7; border-color: #a9c8e8; transform: translateY(-1px); }
 
 /* ---------- Hero -------------------------------------------------------- */
 
@@ -295,7 +290,6 @@ section + section { border-top: 0; }
 @media (max-width: 620px) {
   section { padding-block: 42px; }
   #contact { padding-block: 42px; }
-  .nav-links a[href="/resume.pdf"] { margin-left: 0; }
   .hero .kicker { font-size: 0.64rem; letter-spacing: 0.08em; padding: 6px 12px; }
   .stats { grid-template-columns: 1fr 1fr; gap: 10px; }
   .stat { padding: 18px 16px; }
