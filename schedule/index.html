@@ -64,6 +64,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;
 #histList li.hx,#histList li.sent{padding-left:44px!important;font-size:13.5px;border-bottom:0}#histList li.hx>span:first-child{display:flex;flex-direction:column;gap:2px}#histList .hn{font-size:12px;color:var(--mut)}#histList .hn time{font-size:11px;opacity:.7;margin-right:6px}#histList .hxr{display:flex;gap:8px;align-items:center}#histList .sbtn{display:flex;gap:6px}#histList li.sedit{flex-wrap:wrap;gap:8px;align-items:flex-end}#histList li.sedit label{font-size:12px}
 body.ro #histList [data-ss=edit],body.ro #histList .sedit{display:none!important}
 
+.logrow .lplan{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 100%;order:9;padding-top:8px;border-top:1px dashed var(--rule)}.logrow .lplan label{font-size:14px}
 #plist li.plsec{display:flex;align-items:center;gap:8px;padding:10px 2px 2px;border:0;cursor:default;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);opacity:.75;background:none}#plist li.plsec::before,#plist li.plsec::after{content:'';flex:1;height:1px;background:var(--rule)}#plist li.plsec::before{flex:0 0 14px}
 #plist li.st-skip{background:light-dark(#eceef2,#2a2d35);color:light-dark(#6b7280,#9aa1ad);font-style:italic}
 #plist li.st-skip>span:first-child{text-decoration:line-through;text-decoration-color:light-dark(#9aa1ad,#6b7280)}
@@ -255,10 +256,12 @@ const ogAll=()=>S.tasks.filter(t=>isOg(t)&&!t.doneFlag&&left(t)>0);
 const pDate=t=>isOg(t)?t.target:t.due,pDays=t=>Math.max(0,diff(today(),pDate(t)))+1;
 /* hours logged against an item on a given date (from its history) */
 const dlog=(d,k)=>((S.daylog||{})[d]||{})[k]||null;
+const planOn=k=>{const g=dlog(today(),k);return g&&g.plan!=null&&g.plan!==''?Math.max(0,+g.plan):null};
+const capLeft=(t,L)=>{const p=planOn('task:'+t.id);return p==null?Infinity:Math.max(0,p-L)};
 const closedOn=(t,d)=>!!(dlog(d,'task:'+t.id)||{}).closed;
 const logOn=(t,d)=>sum((t.hist||[]).filter(h=>h.log!=null&&String(h.at).slice(0,10)===d).map(h=>+h.log||0));
 /* personal items: today's share counts what was already logged today; the rest spreads over the days after */
-function pSplit(t){const L=logOn(t,today()),n=pDays(t),r0=(left(t)+L)/n,td=closedOn(t,today())?0:Math.max(0,Math.min(left(t),r0-L));return{today:td,future:n>1?Math.max(0,left(t)-td)/(n-1):0,r0}}
+function pSplit(t){const L=logOn(t,today()),n=pDays(t),r0=(left(t)+L)/n,td=closedOn(t,today())?0:Math.max(0,Math.min(left(t),r0-L,capLeft(t,L)));return{today:td,future:n>1?Math.max(0,left(t)-td)/(n-1):0,r0}}
 const pRate=t=>pSplit(t).r0;
 const ongoing=()=>ogAll().filter(t=>!t.personal),_og0=()=>S.tasks.filter(t=>isOg(t)&&!t.doneFlag&&left(t)>0);
 /* raw free hours of day i (after fixed blocks), and how much of it counts as a day */
@@ -269,7 +272,7 @@ const wkOn=inW=>(S.weekly||[]).filter(x=>!!x.inWork===inW);
 /* the whole-day picture: every hour of every day in the next n days, today counted as a full day */
 const DONEK={rt:'dn',fixed:'dn',one:'dn',blk:'dn',og:'dn',dl:'dn',life:'dnp',onel:'dnp',blkl:'dnp',pp:'dnp'};
 /* one planned item on a date, split into what was logged (solid) and what is still planned (hashed) */
-function withLog(c,d,it,key,restAlready){const g=dlog(d,key);const past=d<today();if(!g){if(past)c.push({...it,k:'skip',nolog:1,h:0,note:`not logged on ${fmtD(d)}`});else c.push(it);return}
+function withLog(c,d,it,key,restAlready){const g=dlog(d,key);const past=d<today();if(d===today()&&g&&g.plan!=null&&g.plan!==''){const cap=Math.max(0,+g.plan-(+g.h||0));it={...it,h:restAlready?Math.min(it.h,cap):Math.min(it.h,cap+(+g.h||0))}}if(!g){if(past)c.push({...it,k:'skip',nolog:1,h:0,note:`not logged on ${fmtD(d)}`});else c.push(it);return}
  if(!(+g.h>0)&&(g.closed||past)){c.push({...it,k:'skip',nolog:g.closed?0:1,h:0,note:`${g.closed?'skipped':'not logged'} on ${fmtD(d)}`});return}
  if(+g.h>0)c.push({...it,k:DONEK[it.k]||'dn',h:+g.h,note:`done on ${fmtD(d)}`});
  if(!g.closed&&!past){const rest=restAlready?it.h:Math.max(0,it.h-(+g.h||0));if(rest>0.01)c.push({...it,h:rest})}}
@@ -300,7 +303,7 @@ function raw(i){const d=add(today(),i),fb=fullBlock(d);let b=baseH(d),f=(fb?0:fi
 /* ongoing projects with a target: hours left divided evenly over the workable days left, recomputed every day */
 let OGP={};
 let MIG=false;
-function prepOg(){OGP={};for(const t of ogAll()){if(!t.target){t.target=add(today(),+S.settings.ogDays||28);t.autoT=1;MIG=true}if(t.personal)continue;const n=Math.max(0,diff(today(),t.target));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;if(w<=0)w=1;const L=logOn(t,today()),w0=raw(0).wt,per0=(left(t)+L)/w,td=closedOn(t,today())?0:Math.max(0,Math.min(left(t),per0*w0-L)),rest=w-w0;OGP[t.id]={last:n,per:rest>0?Math.max(0,left(t)-td)/rest:0,today:td,per0};if(!(+t.rate0>0))t.rate0=OGP[t.id].per0}}
+function prepOg(){OGP={};for(const t of ogAll()){if(!t.target){t.target=add(today(),+S.settings.ogDays||28);t.autoT=1;MIG=true}if(t.personal)continue;const n=Math.max(0,diff(today(),t.target));let w=0;for(let i=0;i<=n;i++)w+=raw(i).wt;if(w<=0)w=1;const L=logOn(t,today()),w0=raw(0).wt,per0=(left(t)+L)/w,td=closedOn(t,today())?0:Math.max(0,Math.min(left(t),per0*w0-L,capLeft(t,L))),rest=w-w0;OGP[t.id]={last:n,per:rest>0?Math.max(0,left(t)-td)/rest:0,today:td,per0};if(!(+t.rate0>0))t.rate0=OGP[t.id].per0}}
 const rateNow=t=>OGP[t.id]?OGP[t.id].per0:0;
 function dayInfo(i){const r=raw(i),by={};let need=0;for(const id in OGP){const p=OGP[id];if(i<=p.last||(p.last<0&&i===0)){const v=i===0?p.today:p.per*r.wt;if(v>0){by[id]=v;need+=v}}}
  const res=Math.min(r.c0,need);return{d:r.d,base:r.b,fixed:r.f,res,resOver:need-res,by,cap:Math.max(0,r.c0-res)}}
@@ -315,11 +318,11 @@ function days(l,extra=0){let m=13;for(const t of open(l))m=Math.max(m,diff(today
 const idx=(t,H)=>Math.max(0,Math.min(H-1,diff(today(),t.due)));
 /* latest-possible schedule: shows the least you must do each day, so leftover = true free room */
 function alap(l,D){const H=D.length,free=D.map(x=>x.cap),alloc=D.map(()=>({})),short={};
- for(const t of open(l).sort((a,b)=>a.due<b.due?1:a.due>b.due?-1:0)){let r=left(t);const lo=closedOn(t,today())?1:0;for(let i=idx(t,H);i>=lo&&r>1e-6;i--){const k=Math.min(free[i],r);if(k>0){free[i]-=k;r-=k;alloc[i][t.id]=(alloc[i][t.id]||0)+k}}short[t.id]=r>1e-6?r:0}
+ for(const t of open(l).sort((a,b)=>a.due<b.due?1:a.due>b.due?-1:0)){let r=left(t);const lo=closedOn(t,today())?1:0;const c0=capLeft(t,logOn(t,today()));for(let i=idx(t,H);i>=lo&&r>1e-6;i--){const k=Math.min(free[i],r,i===0?c0:Infinity);if(k>0){free[i]-=k;r-=k;alloc[i][t.id]=(alloc[i][t.id]||0)+k}}short[t.id]=r>1e-6?r:0}
  return{free,alloc,short}}
 /* earliest-deadline-first plan: what to actually work on each day */
 function edf(l,D){const free=D.map(x=>x.cap),alloc=D.map(()=>({})),fin={},ts=open(l).sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:0),rem={};ts.forEach(t=>rem[t.id]=left(t));
- D.forEach((x,i)=>{for(const t of ts){if(free[i]<=1e-6)break;if(i===0&&closedOn(t,today()))continue;if(rem[t.id]<=1e-6)continue;const k=Math.min(free[i],rem[t.id]);free[i]-=k;rem[t.id]-=k;alloc[i][t.id]=k;if(rem[t.id]<=1e-6)fin[t.id]=i}});
+ D.forEach((x,i)=>{for(const t of ts){if(free[i]<=1e-6)break;if(i===0&&closedOn(t,today()))continue;if(rem[t.id]<=1e-6)continue;const k=Math.min(free[i],rem[t.id],i===0?capLeft(t,logOn(t,today())):Infinity);if(k<=1e-6)continue;free[i]-=k;rem[t.id]-=k;alloc[i][t.id]=k;if(rem[t.id]<=1e-6)fin[t.id]=i}});
  return{free,alloc,fin}}
 function test(h,due){prepOg();const nt={id:'_new',title:'New request',est:h,spent:0,due},l=[...S.tasks,nt],D=days(l),b=alap(S.tasks,D),w=alap(l,D);
  const extra=sum(Object.values(w.short))-sum(Object.values(b.short));const hit=S.tasks.filter(t=>(w.short[t.id]||0)>(b.short[t.id]||0)+0.05);
@@ -367,7 +370,7 @@ const LOGSRC=['task','rt','wk','fx','one','blk'];
 const lkey=it=>it.src+':'+it.id;
 const canLog=it=>!RO&&PT==='day'&&PO<=0&&it&&LOGSRC.includes(it.src);
 function logLine(it){const isDone=it&&(it.k==='dn'||it.k==='dnp'||it.k==='skip');if(!canLog(it)||OPENLOG!==lkey(it))return'';if(isDone&&PITEMS.some(x=>lkey(x)===lkey(it)&&!['dn','dnp','skip'].includes(x.k)))return'';const k=lkey(it),d=PDAY||today(),g=dlog(d,k),done=it.src==='task'?logOn(S.tasks.find(t=>t.id===it.id)||{},d):(+(g||{}).h||0);
- return`<li class="logrow" data-lk="${esc(k)}"><label><input type="number" min="0" step="0.25" value="" placeholder="0" data-lh> hours done on</label><input type="date" data-ld value="${d}" max="${today()}"><input type="text" data-ln maxlength="400" placeholder="Note (optional): what was done, where it stands" class="lnin"><button type="button" class="sm" data-dlog>Log</button><label class="dfd"><input type="checkbox" data-dclose${(g||{}).closed?' checked':''}>Done for the day</label><button type="button" class="sm ghost" data-dclear title="Remove the hours and notes logged on this date and put the item back as planned">Undo log</button><button type="button" class="sm ghost" data-dedit>Edit item</button>${done>0?`<span class="note">${esc(h1(done))} logged ${d===today()?'so far today':'on '+esc(fmtD(d))}</span>`:''}</li>`}
+ return`<li class="logrow" data-lk="${esc(k)}"><label><input type="number" min="0" step="0.25" value="" placeholder="0" data-lh> hours done on</label><input type="date" data-ld value="${d}" max="${today()}"><input type="text" data-ln maxlength="400" placeholder="Note (optional): what was done, where it stands" class="lnin"><button type="button" class="sm" data-dlog>Log</button>${d===today()?`<span class="lplan"><label><input type="number" min="0" step="0.25" data-lp value="${planOn(k)==null?'':planOn(k)}"> today's plan</label><button type="button" class="sm ghost" data-dplan title="Cap how many hours this gets today; the rest moves forward">Set</button>${planOn(k)!=null?`<button type="button" class="sm ghost" data-dplanx>Clear</button>`:''}</span>`:''}<label class="dfd"><input type="checkbox" data-dclose${(g||{}).closed?' checked':''}>Done for the day</label><button type="button" class="sm ghost" data-dclear title="Remove the hours and notes logged on this date and put the item back as planned">Undo log</button><button type="button" class="sm ghost" data-dedit>Edit item</button>${done>0?`<span class="note">${esc(h1(done))} logged ${d===today()?'so far today':'on '+esc(fmtD(d))}</span>`:''}</li>`}
 function table(){const W=640,H=460,PL=[['#b07a46',0],['#a6713f',118],['#b4804c',232],['#a8733f',348]];let t='<g aria-hidden="true">';
  PL.forEach(([c,y],k)=>{const h=(PL[k+1]?PL[k+1][1]:H)-y;t+=`<rect x="0" y="${y}" width="${W}" height="${h}" fill="${c}"/>`;
   for(let g=0;g<7;g++){const yy=y+10+g*(h-14)/6,amp=2+((k*7+g*3)%5),ph=(k*1.3+g*0.7);let d=`M0 ${yy.toFixed(1)}`;for(let x=0;x<=W;x+=40)d+=` L${x} ${(yy+amp*Math.sin(x/90+ph)).toFixed(1)}`;t+=`<path d="${d}" fill="none" stroke="#5a3412" stroke-opacity="${(0.08+((g+k)%3)*0.04).toFixed(2)}" stroke-width="${g%3?1:1.6}"/>`}
@@ -403,7 +406,7 @@ function drawPlate(items,limit,wlim=0,SLG={h:0,n:0}){SLG_CUR=SLG;const allN=Math
  s+=`<circle cx="${PC.x}" cy="${PC.y}" r="47" fill="var(--plate)"/><text x="${PC.x}" y="${PC.y+4}" text-anchor="middle" font-family="Source Serif 4,Georgia,serif" font-size="30" font-weight="600" fill="${(allLog?SLG.h/allN:Math.max(0,limit-tot)/nights)<(+S.settings.sleep||0)-0.01?'var(--sr)':'var(--sb)'}">${esc(h1(allLog?SLG.h/allN:Math.max(0,limit-tot)/nights))}</text><text x="${PC.x}" y="${PC.y+24}" text-anchor="middle" font-size="12.5" fill="var(--mut)">${allLog?(allN>1?'slept a night':'slept, logged'):SLG.n?'sleep a night left':'sleep a night'}</text>`;
  s=s.replace('<g class="pp" data-i="over"','<g class="pp" data-i="over"');
  $('#plate').innerHTML=s;{const sv=$('#plate');sv.setAttribute('viewBox',matchMedia('(max-width:600px)').matches?sv.dataset.vbNarrow:sv.dataset.vbWide)}
- const rowH=(it,i)=>{const rs=rowSt(it),r0=rs.split(' ')[0];return`<li data-i="${i}" class="${rs}"${ST_TIP[r0]?` title="${ST_TIP[r0]}${rs.includes('st-pers')?', outside work':it.k==='dn'?', work':''}"`:''}><span><i class="sw${it.k==='og'?' ogb':it.k==='pp'?' ppb':it.k==='rt'?' rtb':it.k==='life'?' rob':''}" style="${['og','pp','rt','life'].includes(it.k)?'':'background:'+it.fill}"></i>${esc(it.name)} <span class="note">${esc(it.nolog?'Not logged':KIND[it.k])}</span></span>${canLog(it)?`<em class="lgc">${OPENLOG===lkey(it)?'Close':'Log'}</em>`:''}<b>${it.k==='skip'?'0h':esc(h1(it.h))}</b></li>${noteHTML(it)}${logLine(it)}`};
+ const rowH=(it,i)=>{const rs=rowSt(it),r0=rs.split(' ')[0];return`<li data-i="${i}" class="${rs}"${ST_TIP[r0]?` title="${ST_TIP[r0]}${rs.includes('st-pers')?', outside work':it.k==='dn'?', work':''}"`:''}><span><i class="sw${it.k==='og'?' ogb':it.k==='pp'?' ppb':it.k==='rt'?' rtb':it.k==='life'?' rob':''}" style="${['og','pp','rt','life'].includes(it.k)?'':'background:'+it.fill}"></i>${esc(it.name)} <span class="note">${esc(it.nolog?'Not logged':KIND[it.k])}${PDAY===today()&&planOn(it.src+':'+it.id)!=null&&!['dn','dnp','skip'].includes(it.k)?`, today's plan ${esc(h1(planOn(it.src+':'+it.id)))}`:''}</span></span>${canLog(it)?`<em class="lgc">${OPENLOG===lkey(it)?'Close':'Log'}</em>`:''}<b>${it.k==='skip'?'0h':esc(h1(it.h))}</b></li>${noteHTML(it)}${logLine(it)}`};
  $('#plist').innerHTML=plGroups(items,rowH)+(over>0?`<li data-i="over"><span><i class="sw" style="background:var(--or)"></i>More than the ${esc(h1(limit))} that exist</span><b style="color:var(--or)">${esc(h1(over))}</b></li>`:tot<limit?(allLog?`<li data-i="sleep"><span><i class="sw" style="background:var(--slp);opacity:.45"></i>Not accounted for <span class="note">time left after logged sleep</span></span><b>${esc(h1(limit-tot))}</b></li>`:`<li data-i="sleep"><span><i class="sw" style="background:${(limit-tot)/nights<(+S.settings.sleep||0)-0.01?'var(--srl)':'var(--sbl)'}"></i>Possible sleep <span class="note">${esc(h1((limit-tot)/nights))} a night${SLG.n?` for the ${openN} night${openN>1?'s':''} not logged`:''}, target ${esc(h1(stg/nights))}</span></span><b style="color:${(limit-tot)/nights<(+S.settings.sleep||0)-0.01?'var(--sr)':'var(--sb)'}">${esc(h1(limit-tot))}</b></li>`):'');
  Object.assign(PLATE,{tot,over,limit,nights,stg,allLog,slept:SLG.h,sn:SLG.n});$('#plSum').textContent=`What's on this plate (${items.length} items)`}
 let PLATE={tot:0,over:0,limit:40};
@@ -634,6 +637,8 @@ let adjId=null,PT='day',PO=0;
 function setDay(k,f,d){d=d||today();S.daylog=S.daylog||{};const day=S.daylog[d]=S.daylog[d]||{};day[k]=Object.assign(day[k]||{h:0,closed:false},f(day[k]||{h:0,closed:false}))}
 document.addEventListener('click',e=>{const row=e.target.closest('.logrow');if(!row||RO)return;const k=row.dataset.lk,[src,id]=k.split(/:(.+)/);
  if(e.target.closest('[data-dedit]')){openEdit(src,id);return}
+ if(e.target.closest('[data-dplan]')){const raw=(row.querySelector('[data-lp]')||{}).value;if(raw===''||raw==null)return;setDay(k,()=>({plan:Math.max(0,+raw)}),today());OPENLOG=null;save();return}
+ if(e.target.closest('[data-dplanx]')){const g=((S.daylog||{})[today()]||{})[k];if(g)delete g.plan;OPENLOG=null;save();return}
  if(e.target.closest('[data-dclear]')){const ld=(row.querySelector('[data-ld]')||{}).value||today(),dd=ld>today()?today():ld,day=(S.daylog||{})[dd]||{};
   if(src==='task'){const t=S.tasks.find(x=>x.id===id);if(t){const L=logOn(t,dd);if(L>0){t.spent=Math.max(0,(+t.spent||0)-L);if(left(t)>0)t.doneFlag=false;stamp(t,{log:-L,left:left(t),undo:1});t.hist[t.hist.length-1].at=dd+'T'+nowISO().slice(11)}}}
   else if(src==='wk'){const q=(S.weekly||[]).find(x=>x.id===id),g=day[k];if(q&&g&&+g.h>0){q.log=q.log||{};const cw=wkStart(dd);q.log[cw]=Math.max(0,(+q.log[cw]||0)-(+g.h))}}
