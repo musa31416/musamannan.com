@@ -47,25 +47,39 @@
 .nav-drop-btn[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 3px; }
 .nav-drop-menu {
   position: absolute; top: calc(100% + 10px); left: var(--tools-offset, 0px);
-  width: min(620px, calc(100vw - 24px)); z-index: 50;
+  width: min(600px, calc(100vw - 24px)); z-index: 50;
 }
 .nav-drop-panel {
   max-height: var(--tools-height, 70vh); overflow: auto; overscroll-behavior: contain;
   background: #fff; border: 1px solid #d7e1ec; border-radius: 14px;
   box-shadow: 0 18px 48px rgba(21, 41, 68, .2); padding: 12px; text-align: left;
 }
-.tools-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.tools-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 10px; }
+.tools-grid { display: flex; flex-direction: column; gap: 1px; }
 .nav-drop-panel a.tool {
-  display: block; padding: 10px 12px; border-radius: 8px; text-decoration: none;
-  white-space: normal;
+  display: flex; align-items: baseline; gap: 10px; padding: 8px 10px; border-radius: 7px;
+  text-decoration: none; white-space: nowrap;
 }
-.nav-drop-panel a.tool:hover { background: #eef4fa; }
-.tool-name { display: block; font-weight: 700; font-size: .9rem; line-height: 1.3; color: #102b49; }
-.tool-desc { display: block; font-size: .8rem; line-height: 1.5; color: #3c4e65; margin-top: 4px; font-weight: 400; }
-.tool-url { display: block; font-size: .75rem; color: #526980; margin-top: 4px; font-weight: 400; }
-.tool-new { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: .68rem; font-weight: 600; vertical-align: 2px; color: #1d4f82; background: #dbeafa; }
-@media (max-width: 540px) {
-  .tools-grid { grid-template-columns: 1fr; }
+.nav-drop-panel a.tool:hover, .nav-drop-panel a.tool.is-on { background: #eef4fa; }
+.tool-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; font-size: .88rem; line-height: 1.3; color: #102b49; }
+.tool-desc { display: none; }
+.tool-url { display: none; font-size: .72rem; color: #6a7f94; font-weight: 400; }
+.nav-drop-panel a.tool::after { content: "\2192"; margin-left: auto; color: #9fb1c4; font-size: .8rem; opacity: 0; transition: opacity .15s; }
+.nav-drop-panel a.tool:hover::after, .nav-drop-panel a.tool.is-on::after { opacity: 1; }
+.tool-new { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px; font-size: .66rem; font-weight: 600; vertical-align: 1px; color: #1d4f82; background: #dbeafa; }
+.tools-peek { border-left: 1px solid #e3eaf2; padding: 8px 6px 8px 16px; display: flex; flex-direction: column; gap: 6px; }
+.tools-peek b { font-size: .9rem; line-height: 1.3; color: #102b49; }
+.tools-peek p { margin: 0; font-size: .8rem; line-height: 1.55; color: #3c4e65; white-space: normal; }
+.tools-peek span { font-size: .72rem; color: #2563a6; font-weight: 600; }
+.tools-count { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: #6a7f94; padding: 2px 10px 6px; }
+@media (max-width: 600px) {
+  .tools-wrap { grid-template-columns: 1fr; }
+  .tools-peek { display: none; }
+  .nav-drop-panel a.tool { flex-wrap: wrap; row-gap: 2px; white-space: normal; }
+  .tool-name { flex-basis: 100%; white-space: normal; }
+  .tool-url { display: block; flex-basis: 100%; }
+  .nav-drop-panel a.tool::after { display: none; }
+  .tool-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; flex-basis: 100%; font-size: .76rem; line-height: 1.45; color: #3c4e65; }
 }
 </style>
 </head>
@@ -82,42 +96,48 @@
         <button class="nav-drop-btn" type="button" aria-expanded="false" aria-controls="tools-menu">Tools I made</button>
         <div class="nav-drop-menu" id="tools-menu" hidden>
           <div class="nav-drop-panel">
-            <div class="tools-grid">
-              <a class="tool" href="https://aagebangladesh.org/avroremote/">
-                <span class="tool-name">Avro Remote Patch <span class="tool-new">New</span></span>
-                <span class="tool-desc">A free patch that lets Avro Keyboard type Bangla when you control a Windows PC over RustDesk, Chrome Remote Desktop and other remote tools.</span>
-                <span class="tool-url">aagebangladesh.org/avroremote</span>
-              </a>
-              <a class="tool" href="https://musamannan.com/huxley-imon/">
-                <span class="tool-name">Huxley-Imon Model in 2 minutes</span>
-                <span class="tool-desc">Pick a label like Muslim, Christian or atheist and see nine people who share it stand in nine different places on the method and need grid.</span>
-                <span class="tool-url">musamannan.com/huxley-imon</span>
-              </a>
-              <a class="tool" href="https://aagebangladesh.org/blasphemy/">
-                <span class="tool-name">Bangladesh Blasphemy Map</span>
-                <span class="tool-desc">A sourced map of blasphemy-allegation attacks, arrests and punishments in Bangladesh, 1994 to 2026.</span>
-                <span class="tool-url">aagebangladesh.org/blasphemy</span>
-              </a>
-              <a class="tool" href="https://musamannan.com/Mos2/">
-                <span class="tool-name">Raman Calibration Tool</span>
-                <span class="tool-desc">Calibrates Raman spectra for MoS<sub>2</sub> samples, built from the work in my CVD line.</span>
-                <span class="tool-url">musamannan.com/Mos2</span>
-              </a>
-              <a class="tool" href="https://aagebangladesh.org/PAA/">
-                <span class="tool-name">Pages for All Ages</span>
-                <span class="tool-desc">Free books for students. It connects donors to bookshops, and bookshops to the students who want the books.</span>
-                <span class="tool-url">aagebangladesh.org/PAA</span>
-              </a>
-              <a class="tool" href="https://aagebangladesh.org/spell/">
-                <span class="tool-name">Illuminati Bangla Spell Checker</span>
-                <span class="tool-desc">A spell checker built on 13 years of writing and publishing books in Bangla. Free for everyone.</span>
-                <span class="tool-url">aagebangladesh.org/spell</span>
-              </a>
-              <a class="tool" href="https://kpimon.com/rapemap/">
-                <span class="tool-name">Rape Map</span>
-                <span class="tool-desc">A map and running record of child rape cases in Bangladeshi madrasas, so more people can see how widespread and horrifying this is, and push to stop it.</span>
-                <span class="tool-url">kpimon.com/rapemap</span>
-              </a>
+            <div class="tools-wrap">
+              <div>
+                <div class="tools-count">7 tools</div>
+              <div class="tools-grid">
+                <a class="tool" href="https://aagebangladesh.org/avroremote/">
+                  <span class="tool-name">Avro Remote Patch <span class="tool-new">New</span></span>
+                  <span class="tool-desc">A free patch that lets Avro Keyboard type Bangla when you control a Windows PC over RustDesk, Chrome Remote Desktop and other remote tools.</span>
+                  <span class="tool-url">aagebangladesh.org/avroremote</span>
+                </a>
+                <a class="tool" href="https://musamannan.com/huxley-imon/">
+                  <span class="tool-name">Huxley-Imon Model in 2 minutes</span>
+                  <span class="tool-desc">Pick a label like Muslim, Christian or atheist and see nine people who share it stand in nine different places on the method and need grid.</span>
+                  <span class="tool-url">musamannan.com/huxley-imon</span>
+                </a>
+                <a class="tool" href="https://aagebangladesh.org/blasphemy/">
+                  <span class="tool-name">Bangladesh Blasphemy Map</span>
+                  <span class="tool-desc">A sourced map of blasphemy-allegation attacks, arrests and punishments in Bangladesh, 1994 to 2026.</span>
+                  <span class="tool-url">aagebangladesh.org/blasphemy</span>
+                </a>
+                <a class="tool" href="https://musamannan.com/Mos2/">
+                  <span class="tool-name">Raman Calibration Tool</span>
+                  <span class="tool-desc">Calibrates Raman spectra for MoS<sub>2</sub> samples, built from the work in my CVD line.</span>
+                  <span class="tool-url">musamannan.com/Mos2</span>
+                </a>
+                <a class="tool" href="https://aagebangladesh.org/PAA/">
+                  <span class="tool-name">Pages for All Ages</span>
+                  <span class="tool-desc">Free books for students. It connects donors to bookshops, and bookshops to the students who want the books.</span>
+                  <span class="tool-url">aagebangladesh.org/PAA</span>
+                </a>
+                <a class="tool" href="https://aagebangladesh.org/spell/">
+                  <span class="tool-name">Illuminati Bangla Spell Checker</span>
+                  <span class="tool-desc">A spell checker built on 13 years of writing and publishing books in Bangla. Free for everyone.</span>
+                  <span class="tool-url">aagebangladesh.org/spell</span>
+                </a>
+                <a class="tool" href="https://kpimon.com/rapemap/">
+                  <span class="tool-name">Rape Map</span>
+                  <span class="tool-desc">A map and running record of child rape cases in Bangladeshi madrasas, so more people can see how widespread and horrifying this is, and push to stop it.</span>
+                  <span class="tool-url">kpimon.com/rapemap</span>
+                </a>
+              </div>
+              </div>
+              <div class="tools-peek" aria-hidden="true"><b id="peekName"></b><p id="peekDesc"></p><span id="peekGo"></span></div>
             </div>
           </div>
         </div>
@@ -570,6 +590,21 @@
     }
   });
   window.addEventListener('resize', function () { if (!menu.hidden) place(); });
+  var tools = menu.querySelectorAll('a.tool');
+  var pn = document.getElementById('peekName'), pd = document.getElementById('peekDesc'), pg = document.getElementById('peekGo');
+  function peek(a) {
+    tools.forEach(function (t) { t.classList.toggle('is-on', t === a); });
+    var nm = a.querySelector('.tool-name').cloneNode(true);
+    var badge = nm.querySelector('.tool-new'); if (badge) badge.remove();
+    pn.textContent = nm.textContent.trim();
+    pd.innerHTML = a.querySelector('.tool-desc').innerHTML;
+    pg.textContent = 'Open ' + a.querySelector('.tool-url').textContent + ' \u2192';
+  }
+  tools.forEach(function (a) {
+    a.addEventListener('mouseenter', function () { peek(a); });
+    a.addEventListener('focus', function () { peek(a); });
+  });
+  if (tools.length) peek(tools[0]);
 })();
 </script>
 <script>
