@@ -6,5 +6,6 @@ Allow: /leemlab/proposals/proposals.css
 Allow: /leemlab/proposals/reader.js
 Disallow: /leemlab/
 Disallow: /tubeshift/
+Disallow: /rosehulman/
 
 Sitemap: https://musamannan.com/sitemap.xml
