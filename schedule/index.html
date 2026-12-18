@@ -65,6 +65,7 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;
 body.ro #histList [data-ss=edit],body.ro #histList .sedit{display:none!important}
 
 .logrow .lplan{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1 1 100%;order:9;padding-top:8px;border-top:1px dashed var(--rule)}.logrow .lplan label{font-size:14px}
+.donerow{margin-top:6px}.donerow button{min-height:28px;padding:2px 10px;font-size:12.5px}
 #plist li.plsec{display:flex;align-items:center;gap:8px;padding:10px 2px 2px;border:0;cursor:default;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);opacity:.75;background:none}#plist li.plsec::before,#plist li.plsec::after{content:'';flex:1;height:1px;background:var(--rule)}#plist li.plsec::before{flex:0 0 14px}
 #plist li.st-skip{background:light-dark(#eceef2,#2a2d35);color:light-dark(#6b7280,#9aa1ad);font-style:italic}
 #plist li.st-skip>span:first-child{text-decoration:line-through;text-decoration-color:light-dark(#9aa1ad,#6b7280)}
@@ -464,7 +465,7 @@ function renderInner(){
  const acts=(t,adj)=>`<div class="acts"><input type="number" min="0.25" step="0.25" placeholder="hrs" aria-label="Hours worked" id="lg_${esc(t.id)}"><button class="sm" data-a="log" data-id="${esc(t.id)}">Log</button>${adj?`<button class="sm ghost" data-a="adj" data-id="${esc(t.id)}">Update hours left</button>`:''}<button class="sm ghost" data-a="done" data-id="${esc(t.id)}">Done</button><button class="sm ghost" data-a="edit" data-id="${esc(t.id)}">Edit</button><button class="sm ghost" data-a="del" data-id="${esc(t.id)}">Delete</button></div>`;
  $('#tasks').innerHTML=ot.length?`<table class="stack"><thead><tr><th>Task</th><th>Due</th><th style="text-align:right">Hours left</th><th>Status</th></tr></thead><tbody>${ot.map(t=>{const sh=A.short[t.id],buf=sum(A.free.slice(0,idx(t,D.length)+1)),f=E.fin[t.id],dd=diff(t0,t.due);
   const st=t.personal?`<span class="tag">Personal: ${h1(pRate(t))} a day until due</span>`:t.due<t0?`<span class="tag bad">Overdue ${-dd}d</span>`:sh>0?`<span class="tag bad">Won't fit, short ${h1(sh)}</span>`:`<span class="tag ok">Buffer ${h1(buf)}</span>`;
-  return`<tr><td>${edLink('task',t.id,esc(t.title))}${wTog('task',t.id,!t.personal)} <span class="tag">${esc(t.cat)}</span>${t.ex?' <span class="note">example</span>':''}${lastSaid(t)}</td><td style="white-space:nowrap">${esc(fmtD(t.due))}<div class="note">${dd>0?'in '+dd+' days':dd===0?'today':''}</div></td><td class="n">${h1(left(t))}<div class="note">of ${h1(+t.est)}</div></td><td>${st}${f!=null?`<div class="note">Plan finishes ${i2(f)}</div>`:''}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">No deadline work yet. Add it with the form above, or fill the page with an example week from Setup.</p>`;
+  return`<tr><td>${edLink('task',t.id,esc(t.title))}${wTog('task',t.id,!t.personal)} <span class="tag">${esc(t.cat)}</span>${t.ex?' <span class="note">example</span>':''}${lastSaid(t)}${doneBtn(t)}</td><td style="white-space:nowrap">${esc(fmtD(t.due))}<div class="note">${dd>0?'in '+dd+' days':dd===0?'today':''}</div></td><td class="n">${h1(left(t))}<div class="note">of ${h1(+t.est)}</div></td><td>${st}${f!=null?`<div class="note">Plan finishes ${i2(f)}</div>`:''}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">No deadline work yet. Add it with the form above, or fill the page with an example week from Setup.</p>`;
  function i2(f){return f===0?'today':fmtD(D[f].d)}
  const og2=ogAll().sort((a,b)=>(a.target||'9')<(b.target||'9')?-1:1),ET=eta(D,E);
  $('#ogs').innerHTML=og2.length?`<table class="stack"><thead><tr><th>Project</th><th style="text-align:right">Hours left</th><th>Target finish</th><th>Daily load</th></tr></thead><tbody>${og2.map(t=>{let load,tg;
@@ -473,7 +474,7 @@ function renderInner(){
    tg=`<b>${esc(fmtL(dd))}</b>${t.autoT?' <span class="tag">default date</span>':''}<div class="note">${dd>=0?Math.max(1,Math.round(dd/7))+' weeks left':'past target'}</div>`;
    load=`<b>${h1(p)} a day</b><div class="note">${h1(wk)} in the next 7 days</div>${dd<0?'<span class="tag bad">Past target, all of it lands today</span>':p>r0*1.1+0.05?`<span class="tag bad">Up from ${h1(r0)} a day</span>`:p<r0*0.9-0.05?`<span class="tag ok">Down from ${h1(r0)} a day</span>`:`<span class="tag ok">On track</span>`}`}
 
-  return`<tr><td>${edLink('task',t.id,esc(t.title))}${wTog('task',t.id,!t.personal)} <span class="tag">${esc(t.cat)}</span>${t.ex?' <span class="note">example</span>':''}${lastSaid(t)}</td><td class="n">${h1(left(t))}<div class="note">of ${h1(+t.est)}</div></td><td>${tg}</td><td>${load}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">No ongoing projects yet. Big ones go here, with a best guess of total hours and a target finish date.</p>`;
+  return`<tr><td>${edLink('task',t.id,esc(t.title))}${wTog('task',t.id,!t.personal)} <span class="tag">${esc(t.cat)}</span>${t.ex?' <span class="note">example</span>':''}${lastSaid(t)}${doneBtn(t)}</td><td class="n">${h1(left(t))}<div class="note">of ${h1(+t.est)}</div></td><td>${tg}</td><td>${load}</td></tr>`}).join('')}</tbody></table>`:`<p class="empty">No ongoing projects yet. Big ones go here, with a best guess of total hours and a target finish date.</p>`;
  const dn=S.tasks.filter(t=>t.doneFlag||left(t)<=0);$('#doneSum').textContent=`Done (${dn.length})`;
  $('#doneList').innerHTML=dn.map(t=>`<li><span>${esc(t.title)} <span class="note">${h1(+t.spent)} logged</span></span><span class="acts"><button class="sm ghost" data-a="undo" data-id="${esc(t.id)}">Reopen</button><button class="sm ghost" data-a="del" data-id="${esc(t.id)}">Delete</button></span></li>`).join('');
  renderSleep(debt);renderHistory();renderSetup();
@@ -576,7 +577,7 @@ function load(o){if(!o||o.v!==1)return false;const b=blank();S=Object.assign(b,o
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||(RO&&!['ed','edit','adj'].includes(b.dataset.a)))return;e.preventDefault();const id=b.dataset.id,a=b.dataset.a,t=S.tasks.find(x=>x.id===id);
  if(a==='log'&&t){const v=+$('#lg_'+id).value;if(v>0){t.spent=(+t.spent||0)+v;stamp(t,{log:v,left:left(t)});if(left(t)<=0)t.doneFlag=true;save()}}
- if(a==='done'&&t){t.doneFlag=true;save()}if(a==='undo'&&t){t.doneFlag=false;if(left(t)<=0)t.est=(+t.spent||0)+1;save()}
+ if(a==='done'&&t){t.doneFlag=true;stamp(t,{done:1,left:left(t)});save()}if(a==='undo'&&t){t.doneFlag=false;if(left(t)<=0)t.est=(+t.spent||0)+1;save()}
  if(a==='del'){S.tasks=S.tasks.filter(x=>x.id!==id);save()}
  if(a==='ed'){openEdit(b.dataset.k,id);return}
  if((a==='edit'||a==='adj')&&t){openEdit('task',id);return}
@@ -595,7 +596,7 @@ const COL={one:()=>S.oneoffs=S.oneoffs||[],task:()=>S.tasks,rt:()=>S.routines,wk
 const nowISO=()=>{const n=kNow();return ds(n)+'T'+pad(n.getHours())+':'+pad(n.getMinutes())};
 const stamp=(o,e={})=>{o.hist=(o.hist||[]).concat([{at:nowISO(),...e}])};
 function histLine(o,kind){const H=o.hist||[];if(!H.length)return'<p class="note">No changes recorded yet.</p>';
- const ln=h=>kind==='task'?(h.log!=null?(h.log<0?`On ${fmtDT(h.at)}, ${h1(-h.log)} logged by mistake was undone, leaving ${h1(h.left)}.`:`On ${fmtDT(h.at)}, ${h1(h.log)} was logged, leaving ${h1(h.left)}.${h.note?` Note: ${h.note}`:''}`):`On ${fmtDT(h.at)}, it was marked as needing ${h1(h.left).slice(0,-1)} more hours${h.due?` by ${fmtD(h.due)}`:''}.`):`${h.added?'Added':'Changed'} on ${fmtDT(h.at)}.`;
+ const ln=h=>kind==='task'?(h.done?`On ${fmtDT(h.at)}, it was marked done${h.left>0.01?` with ${h1(h.left)} left unused`:''}.`:h.log!=null?(h.log<0?`On ${fmtDT(h.at)}, ${h1(-h.log)} logged by mistake was undone, leaving ${h1(h.left)}.`:`On ${fmtDT(h.at)}, ${h1(h.log)} was logged, leaving ${h1(h.left)}.${h.note?` Note: ${h.note}`:''}`):`On ${fmtDT(h.at)}, it was marked as needing ${h1(h.left).slice(0,-1)} more hours${h.due?` by ${fmtD(h.due)}`:''}.`):`${h.added?'Added':'Changed'} on ${fmtDT(h.at)}.`;
  const L=H.slice().reverse();return`<p class="ehl"><b>${esc(ln(L[0]))}</b></p>${L.length>1?`<details><summary class="note">Earlier (${L.length-1})</summary><ul class="list">${L.slice(1).map(h=>`<li class="note">${esc(ln(h))}</li>`).join('')}</ul></details>`:''}`}
 let ED=null;
 function fieldHTML(f){const id='e_'+f.k;if(f.t==='days')return`<div class="wd" style="flex-basis:100%">${DOW.map((d,i)=>`<label><input type="checkbox" name="${id}" value="${i}"${f.v.includes(i)?' checked':''}>${d}</label>`).join('')}</div>`;
@@ -630,6 +631,7 @@ $('#edF').addEventListener('submit',e=>{e.preventDefault();if(!ED||RO)return;con
  else{Object.assign(o,val);stamp(o)}
  closeEd();save()});
 const wTog=(k,id,on)=>`<label class="wtg" title="Untick for personal, outside work"><input type="checkbox" data-tg="${k}" data-id="${esc(id)}"${on?' checked':''}>Work</label>`;
+const doneBtn=t=>`<div class="donerow"><button type="button" class="sm ghost" data-a="done" data-id="${esc(t.id)}" title="Mark finished even if hours are left; it leaves the plate and moves to History">✓ Done</button></div>`;
 const edLink=(k,id,txt)=>`<button type="button" class="lnk" data-a="ed" data-k="${k}" data-id="${esc(id)}" title="Edit">${txt}</button>`;
 const lastSaid=t=>{const h=(t.hist||[]).slice(-1)[0];return h?`<div class="note">${h.log!=null?`Logged ${h1(h.log)} on ${esc(fmtD(h.at.slice(0,10)))}`:`Marked ${h1(h.left)} left on ${esc(fmtD(h.at.slice(0,10)))}`}</div>`:''};
 let adjId=null,PT='day',PO=0;
