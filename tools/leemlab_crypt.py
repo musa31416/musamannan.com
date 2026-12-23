@@ -13,9 +13,13 @@ encrypt rebuilds leemlab/ (keeping leemlab/_gate/) from the source folder.
 decrypt recovers the full plaintext tree from the published ciphertext.
 The salt in leemlab/_gate/config.json is reused so remembered devices keep
 working; a different password is refused unless --new-password is given.
+Files whose content did not change keep their existing ciphertext, so git
+does not store a fresh copy of every paper on each run. Identical files that
+sit in several folders (the same paper in p01/refs and p02/refs) are stored
+once; links to the other copies point at that one (_gate/dupes.json).
 Requires: pip install cryptography
 """
-import base64, json, os, re, shutil, sys, posixpath
+import base64, hashlib, json, os, re, shutil, sys, posixpath
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
@@ -31,6 +35,7 @@ PLAIN = {'proposals/proposals.css', 'proposals/reader.js', 'lab/glass.css', 'lab
 # thumbnail and a password prompt; lab members see the real files (lab/public.js).
 PUBLIC = {'learning-curve/index.html', 'learning-curve/l01/index.html'}
 URL_ROOT = '/leemlab/'
+DUPES = os.path.join(GATE, 'dupes.json')
 
 b64 = lambda b: base64.b64encode(b).decode()
 
@@ -89,7 +94,7 @@ SHELL = '''<!DOCTYPE html>
 
 ATTR = re.compile(r'(<(?:img|a|source)\b[^>]*?\s)(src|href)="([^"#?]+)"', re.I)
 
-def rewrite(html, rel, files):
+def rewrite(html, rel, files, alias={}):
     """Point local encrypted assets at data-e* attributes for the browser helper."""
     base = posixpath.dirname(rel)
     def rep(m):
@@ -99,6 +104,7 @@ def rewrite(html, rel, files):
         elif url.startswith('/'): return m.group(0)
         else: target = posixpath.normpath(posixpath.join(base, url))
         if target in files and not target.endswith('.html') and target not in PLAIN:
+            if target in alias: url = URL_ROOT + alias[target]   # one stored copy of a duplicate file
             if attr.lower() == 'src': return f'{pre}data-esrc="{url}"'
             return f'{pre}href="#" data-ehref="{url}"'
         return m.group(0)
@@ -143,6 +149,28 @@ def encrypt(src):
             if f.endswith('.html') and '_gate' not in d:
                 r = os.path.relpath(os.path.join(d, f), SITE).replace(os.sep, '/')
                 keep[r] = open(os.path.join(d, f), encoding='utf-8').read()
+    # reuse: remember what is published now, so unchanged files keep the same bytes in git
+    old = {}
+    for d, _, fs in os.walk(SITE):
+        if os.path.relpath(d, SITE).replace(os.sep, '/').split('/')[0] == '_gate': continue
+        for f in fs:
+            if f.endswith('.enc'):
+                p = os.path.join(d, f)
+                old[os.path.relpath(p, SITE).replace(os.sep, '/')[:-4]] = open(p, 'rb').read()
+    def seal(rel, data):
+        blob = old.get(rel)
+        if blob is not None:
+            try:
+                if dec(key, blob) == data: return blob
+            except Exception: pass
+        return enc(key, data)
+    # dedupe: identical non-page files are stored once, at the first path in sorted order
+    first, alias = {}, {}
+    for rel in sorted(files):
+        if rel.endswith('.html') or rel in PLAIN: continue
+        h = hashlib.sha256(open(os.path.join(src, rel), 'rb').read()).hexdigest()
+        if h in first: alias[rel] = first[h]
+        else: first[h] = rel
     # wipe old output except the gate code
     for name in os.listdir(SITE):
         if name == '_gate': continue
@@ -154,18 +182,25 @@ def encrypt(src):
         if rel in PLAIN:
             open(out, 'wb').write(data); continue
         if rel.endswith('.html'):
-            html = rewrite(data.decode('utf-8'), rel, files)
-            open(out + '.enc', 'wb').write(enc(key, html.encode('utf-8')))
+            html = rewrite(data.decode('utf-8'), rel, files, alias)
+            open(out + '.enc', 'wb').write(seal(rel, html.encode('utf-8')))
             if rel in PUBLIC:
                 open(out, 'w', encoding='utf-8').write(public_page(html, rel, src))
             else:
                 shell = keep.get(rel) if keep.get(rel) and 'gate.js' in keep.get(rel) else None
                 open(out, 'w', encoding='utf-8').write(shell or SHELL.format(payload=posixpath.basename(rel) + '.enc'))
+        elif rel in alias:
+            continue
         else:
-            open(out + '.enc', 'wb').write(enc(key, data))
+            open(out + '.enc', 'wb').write(seal(rel, data))
         n += 1
     json.dump(cfg, open(CFG, 'w'), indent=1)
-    print(f'encrypted {n} files, {len(PLAIN & files)} shared plain files, {len(PUBLIC & files)} public pages')
+    json.dump(alias, open(DUPES, 'w'), indent=1, sort_keys=True)
+    for d, _, fs in os.walk(SITE, topdown=False):   # drop folders left empty by deduping
+        if not fs and not os.listdir(d): os.rmdir(d)
+    kept = sum(1 for r, b in old.items() if os.path.exists(os.path.join(SITE, r + '.enc')) and open(os.path.join(SITE, r + '.enc'), 'rb').read() == b)
+    print(f'encrypted {n} files ({kept} unchanged, kept as they were), {len(alias)} duplicates stored once, '
+          f'{len(PLAIN & files)} shared plain files, {len(PUBLIC & files)} public pages')
 
 def decrypt(out):
     key, _ = load_key()
@@ -184,6 +219,10 @@ def decrypt(out):
                     s = re.sub(r'href="#" data-ehref="', 'href="', s); s = s.replace('data-esrc="', 'src="')
                     data = s.encode('utf-8')
             open(dst, 'wb').write(data)
+    if os.path.exists(DUPES):   # put back the duplicate copies that are stored once
+        for rel, orig in json.load(open(DUPES)).items():
+            dst = os.path.join(out, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(os.path.join(out, orig), dst)
     print('decrypted to', out)
 
 if __name__ == '__main__':

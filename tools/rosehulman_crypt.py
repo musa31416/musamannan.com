@@ -101,7 +101,15 @@ def load_key(new):
 def encrypt(src):
     key, cfg = load_key("--new-password" in sys.argv)
     page = open(os.path.join(src, "index.html"), "rb").read()
-    open(os.path.join(SITE, "index.html.enc"), "wb").write(enc(key, page))
+    out = os.path.join(SITE, "index.html.enc")
+    try:
+        same = os.path.exists(out) and dec(key, open(out, "rb").read()) == page
+    except Exception:
+        same = False
+    if same:
+        print("page unchanged, kept the existing encrypted copy (no new version in git)")
+    else:
+        open(out, "wb").write(enc(key, page))
     open(os.path.join(SITE, "index.html"), "w", encoding="utf-8").write(SHELL)
     json.dump(cfg, open(CFG, "w"), indent=1)
     print(f"encrypted index.html ({len(page) // 1024} kB) into {SITE}")
