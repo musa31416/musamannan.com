@@ -7,11 +7,12 @@
   "use strict";
   var root = document.documentElement;
   var KEY = "leemlab-type-v1";
-  var D = { font: "Tahoma", size: 10, ls: "exactly", lsv: 12, before: 0, after: 6, same: true, align: "justify", glass: "light" };
+  var D = { font: "Tahoma", size: 10, ls: "exactly", lsv: 12, before: 0, after: 6, same: true, align: "justify", glass: "lab", v2: 1 };
   var S = Object.assign({}, D);
-  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) S = Object.assign(S, saved); } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) { S = Object.assign(S, saved); if (!saved.v2) { S.glass = "lab"; S.v2 = 1; } } } catch (e) {}
 
-  var THEMES = [["light", "Color glass", "Frosted glass over moving color", "sw-aurora"],
+  var THEMES = [["lab", "Lab", "Graphite and wafer, like the lab front page", "sw-lab"],
+                ["light", "Color glass", "Frosted glass over moving color", "sw-aurora"],
                 ["dark", "Color glass, dark", "Smoked glass over deep color", "sw-dark"],
                 ["amoled", "AMOLED black glass", "Black glass on true black", "sw-amoled"],
                 ["white", "White glass", "Clear glass on soft white", "sw-white"]];

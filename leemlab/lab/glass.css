@@ -335,3 +335,77 @@ html:not(.lg-unlocked) a[data-ehref]::after { content: " \1F512"; font-size: .85
   .list-wrap .pcard .pnum { width: 40px; height: 40px; }
   .list-wrap .pcard .pnum small { left: 68px; top: 15px; }
 }
+
+/* ---------- Lab theme: graphite and wafer, like the hub (Dec 2026) ---------- */
+:root[data-glass="lab"] {
+  --g-ink: #1B1D1D; --g-dim: #474a4a; --g-faint: #6c6f6d;
+  --g-glass: #ffffff; --g-glass-hi: #ffffff; --g-glass-lo: #ffffff;
+  --g-edge: rgba(27, 29, 29, .12); --g-line: rgba(27, 29, 29, .12); --g-accent: #9A5226;
+  --g-shadow: none; --g-blur: none;
+  --rule-hi: rgba(27, 29, 29, .2); --accent-soft: rgba(181, 101, 47, .08); --accent-line: rgba(181, 101, 47, .3); --soft: #F5F6F4;
+  --hl: rgba(181, 101, 47, .14);
+  --lab-copper: #B5652F; --lab-teal: #3D8B84; --lab-wafer: #F5F6F4; --lab-mono: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+:root[data-glass="lab"], :root[data-glass="lab"] html { background: #F5F6F4; }
+:root[data-glass="lab"] body::before, :root[data-glass="lab"] body::after { display: none !important; }
+:root[data-glass="lab"] :is(.list-wrap, .doc, .toc, .shell, .workspace, .panel, .pop, .pcard, .card, .gate, .prob, .lg-panel) {
+  background: #fff !important; border: 1px solid rgba(27, 29, 29, .12) !important; box-shadow: none !important;
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-radius: 4px !important;
+}
+:root[data-glass="lab"] .pop, :root[data-glass="lab"] .lg-panel { box-shadow: 0 12px 30px rgba(27, 29, 29, .14) !important; }
+:root[data-glass="lab"] :is(.btn, .chip, .tags li, .step, .seg) { background: #fff !important; border-color: rgba(27, 29, 29, .16) !important; color: #1B1D1D; border-radius: 4px !important; }
+:root[data-glass="lab"] th { background: #EEF0EC !important; color: #1B1D1D !important; }
+:root[data-glass="lab"] :is(.tbl-wrap, figure .fig-btn) { border-color: rgba(27, 29, 29, .12) !important; border-radius: 2px !important; }
+:root[data-glass="lab"] .gapbox { background: rgba(181, 101, 47, .1) !important; }
+:root[data-glass="lab"] ::selection { background: rgba(181, 101, 47, .25); }
+:root[data-glass="lab"] .foot { color: #6c6f6d !important; text-shadow: none; }
+:root[data-glass="lab"] .lg-fab { background: #fff !important; color: #1B1D1D !important; border: 1px solid rgba(27, 29, 29, .16) !important; box-shadow: 0 4px 14px rgba(27, 29, 29, .12) !important; backdrop-filter: none !important; }
+:root[data-glass="lab"] .kicker, :root[data-glass="lab"] .eyebrow { font-family: var(--lab-mono) !important; color: var(--lab-copper) !important; font-weight: 500 !important; letter-spacing: .1em !important; }
+:root[data-glass="lab"] :is(.doc-inner, .list-wrap) a:not(.btn):not(.chip):not(.pcard) { color: #9A5226; }
+:root[data-glass="lab"] .doc-inner h2 .n, :root[data-glass="lab"] .doc-inner h3 .n { color: var(--lab-copper) !important; }
+:root[data-glass="lab"] .toc a.active { color: var(--lab-copper) !important; border-left-color: var(--lab-copper) !important; }
+:root[data-glass="lab"] .toc h2, :root[data-glass="lab"] .toc summary { font-family: var(--lab-mono) !important; color: var(--lab-teal) !important; letter-spacing: .1em; }
+
+/* list pages in the Lab theme: page on the wafer, cards in a hairline grid like the hub */
+:root[data-glass="lab"] .list-wrap { background: transparent !important; border: 0 !important; padding: 34px 28px 40px !important; margin-top: 0 !important; }
+:root[data-glass="lab"] .list-wrap .kicker { font-size: 10.5px !important; display: flex; align-items: center; gap: 10px; }
+:root[data-glass="lab"] .list-wrap .kicker::before { content: ""; width: 18px; height: 1px; background: var(--lab-copper); }
+:root[data-glass="lab"] .list-wrap h1 { font-family: Inter, system-ui, sans-serif !important; font-size: clamp(20px, 2.4vw, 24px) !important; font-weight: 700; color: #1B1D1D; }
+:root[data-glass="lab"] .list-wrap .lede { font-family: Inter, system-ui, sans-serif !important; font-size: 13px !important; color: rgba(27, 29, 29, .68) !important; margin-bottom: 20px !important; }
+:root[data-glass="lab"] .list-wrap .plist { gap: 1px !important; background: rgba(27, 29, 29, .12); border: 1px solid rgba(27, 29, 29, .12); }
+:root[data-glass="lab"] .list-wrap .plist .pcard { background: var(--lab-wafer) !important; border: 0 !important; border-radius: 0 !important; transform: none !important; grid-template-columns: 1fr !important; padding: 18px 18px 15px !important; }
+:root[data-glass="lab"] .list-wrap .plist .pcard:hover { background: #fff !important; }
+:root[data-glass="lab"] .list-wrap .plist .pcard::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--lab-copper); transform: scaleY(0); transform-origin: top; transition: transform .2s ease; }
+:root[data-glass="lab"] .list-wrap .plist .pcard:hover::after { transform: scaleY(1); }
+:root[data-glass="lab"] .list-wrap .pcard .pnum { position: absolute; top: 17px; right: 18px; width: auto; height: auto; padding: 0; border: 0 !important; background: none !important; font: 500 11.5px/1 var(--lab-mono) !important; color: var(--lab-copper); }
+:root[data-glass="lab"] .list-wrap .pcard .pnum small { position: static; display: block; margin-top: 5px !important; font: 500 10px/1 var(--lab-mono) !important; color: rgba(27, 29, 29, .5); text-align: right; letter-spacing: .06em; }
+:root[data-glass="lab"] .list-wrap .pcard h2 { font-family: Inter, system-ui, sans-serif !important; font-size: 15px !important; margin: 0 70px 6px 0 !important; color: #1B1D1D; }
+:root[data-glass="lab"] .list-wrap .pcard .pabs { font-family: Inter, system-ui, sans-serif !important; font-size: 12.5px !important; color: rgba(27, 29, 29, .72) !important; }
+:root[data-glass="lab"] .list-wrap .pcard .pmeta { font-family: Inter, system-ui, sans-serif !important; font-size: 11px !important; color: rgba(27, 29, 29, .55); margin-right: 70px !important; }
+:root[data-glass="lab"] .list-wrap .pcard .pmeta .status { background: rgba(181, 101, 47, .1); color: #9A5226; }
+:root[data-glass="lab"] .list-wrap .pcard .tags li { background: transparent !important; border-color: rgba(61, 139, 132, .35) !important; color: var(--lab-teal) !important; font-family: var(--lab-mono) !important; font-size: 10px !important; border-radius: 2px !important; }
+:root[data-glass="lab"] .list-wrap .pcard .open { position: static; width: auto; height: auto; display: inline-block !important; margin-top: 12px !important; font: 500 11px/1 var(--lab-mono) !important; color: var(--lab-copper); opacity: 1; background: none !important; }
+:root[data-glass="lab"] .list-wrap .pcard .open::after { content: none; }
+:root[data-glass="lab"] .list-wrap .pcard:hover .open { transform: translateX(3px); }
+.sw-lab { background: linear-gradient(180deg, #1A1D1F 0 34%, #F5F6F4 34% 100%); position: relative; }
+.sw-lab::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 22%; height: 3px; background: #B5652F; }
+/* samples page in the Lab theme */
+:root[data-glass="lab"] .shell { background: transparent !important; border: 0 !important; margin-top: 0 !important; }
+:root[data-glass="lab"] .hero h1 { font-family: Inter, system-ui, sans-serif !important; font-size: clamp(20px, 2.4vw, 24px) !important; font-weight: 700 !important; letter-spacing: -.01em !important; }
+:root[data-glass="lab"] .hero .intro { font-family: Inter, system-ui, sans-serif !important; font-size: 13px !important; }
+:root[data-glass="lab"] .hero-stats strong { font-size: 19px !important; font-family: var(--lab-mono); }
+:root[data-glass="lab"] .hero-stats span { font-family: var(--lab-mono); font-size: 9.5px !important; }
+:root[data-glass="lab"] .sample-heading h2 { font-family: Inter, system-ui, sans-serif !important; font-size: 17px !important; font-weight: 700 !important; }
+:root[data-glass="lab"] .metrics strong { font-size: 20px !important; font-family: var(--lab-mono); }
+:root[data-glass="lab"] .metrics .width-value { font-size: 17px !important; }
+:root[data-glass="lab"] .date-tab { font-size: 12.5px !important; }
+:root[data-glass="lab"] .date-tab[aria-pressed=true] { color: var(--lab-copper) !important; }
+:root[data-glass="lab"] .date-tab[aria-pressed=true]::after { background: var(--lab-copper) !important; }
+:root[data-glass="lab"] .sample-thumb[aria-pressed=true] { border-color: var(--lab-copper) !important; box-shadow: 0 0 0 2px var(--lab-copper) !important; }
+:root[data-glass="lab"] .workspace, :root[data-glass="lab"] .visual, :root[data-glass="lab"] .metrics { border-radius: 4px !important; }
+/* document titles a little smaller in the Lab theme */
+:root[data-glass="lab"] .titleblock h1 { font-family: Inter, system-ui, sans-serif !important; font-size: clamp(19px, 2vw, 22px) !important; line-height: 1.25 !important; }
+:root[data-glass="lab"] .titleblock .kicker { font-size: 10.5px !important; }
+:root[data-glass="lab"] .doc-inner h2 { font-family: Inter, system-ui, sans-serif !important; font-size: 15.5px !important; }
+:root[data-glass="lab"] .doc-inner h3 { font-family: Inter, system-ui, sans-serif !important; font-size: 13.5px !important; }
