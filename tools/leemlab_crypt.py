@@ -33,7 +33,7 @@ CHECK = b'leemlab-ok'
 PLAIN = {'proposals/proposals.css', 'proposals/reader.js', 'lab/glass.css', 'lab/typeset.js', 'lab/public.js'}   # shared, no licensed content
 # Pages whose text is public. Their figures and papers stay encrypted: visitors see a tiny blurred
 # thumbnail and a password prompt; lab members see the real files (lab/public.js).
-PUBLIC = {'learning-curve/index.html', 'learning-curve/l01/index.html'}
+PUBLIC = {'learning-curve/index.html', 'learning-curve/l01/index.html', 'learning-curve/l02/index.html'}
 URL_ROOT = '/leemlab/'
 DUPES = os.path.join(GATE, 'dupes.json')
 
