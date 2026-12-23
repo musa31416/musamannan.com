@@ -127,3 +127,6 @@
   });
   if (lb) lb.addEventListener('click', closeLb);
 })();
+
+/* print preview (US Legal, 10 pt Times New Roman) */
+(function () { var s = document.createElement('script'); s.src = '/leemlab/lab/print.js'; s.defer = true; document.head.appendChild(s); })();
