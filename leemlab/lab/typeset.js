@@ -179,3 +179,6 @@
   document.addEventListener("click", function (e) { if (!tpanel.hidden && !tpanel.contains(e.target) && !tfab.contains(e.target)) closeTheme(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeTheme(); });
 })();
+
+/* section top bar and menu */
+(function () { var s = document.createElement('script'); s.src = '/leemlab/lab/nav.js'; document.head.appendChild(s); })();
