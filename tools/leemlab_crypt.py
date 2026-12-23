@@ -30,7 +30,7 @@ GATE = os.path.join(SITE, '_gate')
 CFG = os.path.join(GATE, 'config.json')
 ITER = 600_000
 CHECK = b'leemlab-ok'
-PLAIN = {'proposals/proposals.css', 'proposals/reader.js', 'lab/glass.css', 'lab/typeset.js', 'lab/public.js'}   # shared, no licensed content
+PLAIN = {'proposals/proposals.css', 'proposals/reader.js', 'lab/glass.css', 'lab/typeset.js', 'lab/public.js', 'lab/print.js', 'lab/paged.min.js'}   # shared, no licensed content
 # Pages whose text is public. Their figures and papers stay encrypted: visitors see a tiny blurred
 # thumbnail and a password prompt; lab members see the real files (lab/public.js).
 PUBLIC = {'learning-curve/index.html', 'learning-curve/l01/index.html', 'learning-curve/l02/index.html'}
