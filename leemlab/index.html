@@ -3,30 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Leem Lab | Locked</title>
+<title>Leem Lab | Musa Ibne Mannan</title>
+<meta name="theme-color" content="#1A1D1F">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="#1e3a5f">
-<link rel="stylesheet" href="/leemlab/_gate/gate.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/leemlab/lab/wafer.css">
 </head>
-<body>
-<main class="gate" id="gate" hidden>
-  <img src="/img/avatar.jpg" alt="" width="56" height="56">
-  <h1>Leem Lab</h1>
-  <form id="gate-form" autocomplete="on">
-    <input type="text" name="username" value="leemlab" autocomplete="username" hidden>
-    <input id="gate-pw" type="password" name="password" autocomplete="current-password" placeholder="Password" required autofocus>
-    <label class="rem"><input id="gate-rem" type="checkbox" checked> Remember this device</label>
-    <button type="submit">Unlock</button>
-    <p class="err" id="gate-err" role="alert"></p>
-  </form>
-  <a class="home" href="/">&larr; musamannan.com</a>
-</main>
-<p class="gate-wait" id="gate-wait">Opening&hellip;</p>
-<noscript><p class="gate-wait">This section needs JavaScript.</p></noscript>
-<script src="/leemlab/_gate/gate.js" data-payload="index.html.enc"></script>
+<body class="wafer">
+<div class="topbar">
+  <div class="topbar-inner wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><span class="sep"></span><span class="here">Leem Lab</span></nav>
+    <div class="tb-actions"></div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">ECSW 2.430 &middot; Leem Research Group &middot; UT Dallas</div>
+    <h1>Leem Lab</h1>
+    <p class="lede">Working material from my Ph.D. work in the Leem Research Group, Department of Mechanical Engineering, The University of Texas at Dallas.</p>
+    <div class="hero-meta">
+      <div><strong>Location</strong>ECSW 2.430</div>
+      <div><strong>Focus</strong>CVD growth of MoS<sub>2</sub>, Raman characterization, machine learning</div>
+      <div><strong>Advisor</strong>Prof. Juyoung Leem</div>
+    </div>
+    <div class="hero-cta">
+      <a class="w-btn w-btn-primary" href="#project">Browse the work</a>
+      <a class="w-btn w-btn-ghost" href="#equipment">See our equipment</a>
+    </div>
+  </div>
+</header>
+
+<section id="project" class="wfx-band">
+<style>
+#wfx{--wbg:#F5F6F4;--wp:#fff;--wi:#1B1D1D;--wd:#5d605e;--wl:rgba(27,29,29,.14);--cu:#B5652F;--tl:#2F7F78;--sv:#C99A14;--mv:#2E6FD0;--mo:#E9E2CF;--bt:#b8b2a4;--ht:#ece4dc;--sb:#5a4a93;--fk:#86e0d4;--gs:rgba(27,29,29,.42);--q1:#9fc0d4;--qs:rgba(27,29,29,.35);--rw:#F2F3F0;--rl:#E3F1EE;--ax:rgba(27,29,29,.55)}
+#wfx[data-mode=dark]{--wbg:#1A1D1F;--wp:#22262A;--wi:#F2F1EC;--wd:#b9b8b1;--wl:rgba(242,241,236,.14);--cu:#D9803F;--tl:#4FA59D;--sv:#E8C547;--mv:#9cc9ff;--mo:#EDE6D6;--bt:#c9c4b8;--ht:#3a2b24;--sb:#6a58a3;--fk:#7dd3c8;--gs:rgba(242,241,236,.55);--q1:#cfe3ef;--qs:rgba(255,255,255,.4);--rw:#2b3035;--rl:#33393f;--ax:rgba(242,241,236,.5)}
+#project{scroll-margin-top:56px}
+.wfx-band{padding:38px 0 30px;background:var(--wafer,#F5F6F4)}
+#wfx{background:var(--wbg);border:1px solid var(--wl);border-radius:6px;padding:10px 10px 14px;transition:background .3s}
+#wfx svg{display:block;width:100%;height:auto}
+#wfx text{font-family:Inter,system-ui,sans-serif}
+#wfx .pn{cursor:pointer;transition:opacity .45s}
+#wfx .pn rect.bg{fill:var(--wp);stroke:var(--wl)}
+#wfx .pn.up{opacity:.34}#wfx .pn.done{opacity:.8}#wfx .pn.on{opacity:1}
+#wfx .pn.on rect.bg{stroke:var(--cu);stroke-width:1.6}
+#wfx .t1{fill:var(--wi);font-size:15px;font-weight:700}
+#wfx .t2{fill:var(--wd);font-size:11.5px}
+#wfx .lb{fill:var(--wi);font-size:11.5px}
+#wfx .sm{fill:var(--wd);font-size:10.5px}
+#wfx .flow{fill:none;stroke:var(--cu);stroke-width:2;stroke-dasharray:7 7;animation:wfd 1.2s linear infinite}
+#wfx .flow.loop{stroke:var(--tl)}
+#wfx.paused .flow{animation-play-state:paused}
+@keyframes wfd{to{stroke-dashoffset:-14}}
+#wfx .row rect{fill:var(--rw);stroke:var(--wl)}
+#wfx .row.lit rect{fill:var(--rl);stroke:var(--tl)}
+#wfx .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 6px 0}
+#wfx .bar button,#wfx .bar a{font:600 13px Inter,system-ui,sans-serif;min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--wl);background:var(--wp);color:var(--wi);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+#wfx .bar button[aria-pressed=true]{background:var(--cu);border-color:var(--cu);color:#fff}
+#wfx .bar button:focus-visible,#wfx .bar a:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+#wfx .bar .sp{flex:1 1 0}
+#wfx .cap{margin:8px 6px 0;font-size:13.5px;color:var(--wi);max-width:100ch;min-height:2.9em}
+#wfx .cap b{color:var(--cu)}
+#wfx.rec .bar .ctl{display:none}
+#wfx .dl[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#wfx .flow{animation:none}}
+</style>
+<div class="wrap">
+  <div class="section-head">
+    <div class="eyebrow">Primary project</div>
+    <h2>My primary project at Leem Lab</h2>
+    <p>Predicting MoS<sub>2</sub> growth from 161 APCVD runs and carrying a working recipe from the 2-inch two-zone furnace to the 3-inch single-zone furnace. Click a panel or a step to stop on it.</p>
+  </div>
+  <div id="wfx" data-mode="light">
+<svg id="wfs" viewBox="0 0 1210 700" role="img" aria-label="Animated workflow: System 01 furnace, TubeShift prediction, System 02 furnace, grown flakes, Raman spectrum, run dataset">
+<defs>
+  <linearGradient id="wqz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--q1)" stop-opacity=".5"/><stop offset=".5" style="stop-color:var(--q1)" stop-opacity=".12"/><stop offset="1" style="stop-color:var(--q1)" stop-opacity=".4"/></linearGradient>
+  <linearGradient id="whot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#c2361b"/></linearGradient>
+  <linearGradient id="wwf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a58a3"/><stop offset="1" stop-color="#433873"/></linearGradient>
+  <marker id="wah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--cu)"/></marker>
+  <marker id="wah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" style="fill:var(--tl)"/></marker>
+  <clipPath id="wt1"><rect x="52" y="172" width="516" height="40" rx="20"/></clipPath>
+  <clipPath id="wt2"><rect x="896" y="176" width="268" height="38" rx="19"/></clipPath>
+  <clipPath id="wlens"><circle cx="452" cy="96" r="31"/></clipPath>
+  <clipPath id="wwaf"><rect x="64" y="420" width="220" height="220" rx="6"/></clipPath>
+</defs>
+<path class="flow" d="M582,174 H608" marker-end="url(#wah)"/>
+<path class="flow" d="M850,174 H876" marker-end="url(#wah)"/>
+<path class="flow" d="M1028,326 V348 H174 V368" marker-end="url(#wah)"/>
+<path class="flow" d="M326,522 H352" marker-end="url(#wah)"/>
+<path class="flow" d="M818,522 H844" marker-end="url(#wah)"/>
+<path class="flow loop" d="M1178,522 H1196 V10 H730 V20" marker-end="url(#wah2)"/>
+<text class="sm" x="1192" y="270" text-anchor="middle" transform="rotate(-90 1192 270)" style="fill:var(--tl)">next prediction</text>
+
+<g class="pn" data-i="0">
+  <rect class="bg" x="24" y="24" width="556" height="302" rx="14"/>
+  <text class="t1" x="44" y="52">System 01: 2-inch, two zones</text>
+  <text class="t2" x="44" y="70">Where the recipe is written and the 161 runs were grown</text>
+  <rect x="64" y="128" width="72" height="40" rx="6" style="fill:var(--ht)"/><rect x="64" y="216" width="72" height="40" rx="6" style="fill:var(--ht)"/>
+  <rect class="glow" x="64" y="128" width="72" height="40" rx="6" fill="url(#whot)"/><rect class="glow" x="64" y="216" width="72" height="40" rx="6" fill="url(#whot)"/>
+  <text x="100" y="152" text-anchor="middle" style="fill:#fff;font-size:11.5px;font-weight:600">Zone 1</text>
+  <rect x="398" y="128" width="160" height="40" rx="6" style="fill:var(--ht)"/><rect x="398" y="216" width="160" height="40" rx="6" style="fill:var(--ht)"/>
+  <rect class="glow" x="398" y="128" width="160" height="40" rx="6" fill="url(#whot)"/><rect class="glow" x="398" y="216" width="160" height="40" rx="6" fill="url(#whot)"/>
+  <text x="478" y="152" text-anchor="middle" style="fill:#fff;font-size:11.5px;font-weight:600">Zone 2</text>
+  <rect x="52" y="172" width="516" height="40" rx="20" fill="url(#wqz)" style="stroke:var(--qs)"/>
+  <g clip-path="url(#wt1)" id="wgas1"></g>
+  <path d="M83,198 h34 l-4,9 h-26 z" style="fill:var(--bt)"/><ellipse cx="100" cy="198" rx="14" ry="3.5" style="fill:var(--sv)"/>
+  <path d="M369,198 h30 l-4,9 h-22 z" style="fill:var(--bt)"/><ellipse cx="384" cy="198" rx="12" ry="3" style="fill:var(--mo);stroke:var(--bt)"/>
+  <rect x="438" y="201" width="30" height="5" style="fill:var(--sb)"/>
+  <line x1="452" y1="127" x2="453" y2="200" style="stroke:var(--ax)" stroke-dasharray="2 3"/>
+  <circle cx="452" cy="96" r="31" fill="url(#wwf)"/>
+  <g clip-path="url(#wlens)" id="wlensF"></g>
+  <circle cx="452" cy="96" r="31" fill="none" style="stroke:var(--wi)" stroke-width="2"/>
+  <text class="sm" x="414" y="112" text-anchor="end">substrate, top view</text>
+  <text class="lb" x="100" y="276" text-anchor="middle">S, 0 cm</text>
+  <text class="lb" x="378" y="276" text-anchor="end">MoO₃, 33 cm</text>
+  <text class="lb" x="460" y="276">substrate, 41 cm</text>
+  <line x1="478" y1="122" x2="478" y2="262" style="stroke:var(--ax)" stroke-dasharray="3 3"/>
+  <text class="sm" x="484" y="122">Zone 2 center, 44 cm</text>
+  <text class="t2" x="44" y="306">Ar flows left to right · MoO₃ boat 745 °C, substrate 884 °C at a 900 °C hold</text>
+  <circle cx="60" cy="96" r="3.5" style="fill:var(--sv)"/><text class="sm" x="68" y="100">S vapor</text>
+  <rect x="57" y="108" width="6" height="6" style="fill:var(--mv)"/><text class="sm" x="68" y="115">MoO₃ vapor</text>
+</g>
+
+<g class="pn" data-i="1">
+  <rect class="bg" x="612" y="24" width="236" height="302" rx="14"/>
+  <text class="t1" x="630" y="52">TubeShift</text>
+  <text class="t2" x="630" y="70">Checks it against the 161 runs</text>
+  <g id="wrows"></g>
+  <g id="wverd" opacity="0"><rect x="628" y="268" width="204" height="40" rx="20" fill="#1e9e5a"/>
+    <text x="730" y="293" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:700">In the proven zone</text></g>
+</g>
+
+<g class="pn" data-i="2">
+  <rect class="bg" x="880" y="24" width="296" height="302" rx="14"/>
+  <text class="t1" x="898" y="52">System 02: 3-inch, one zone</text>
+  <text class="t2" x="898" y="70">Same temperatures, new positions</text>
+  <polyline id="wprof" fill="none" style="stroke:var(--cu)" stroke-width="2"/>
+  <text class="sm" x="900" y="100">900 °C profile</text>
+  <rect x="1000" y="132" width="164" height="40" rx="6" style="fill:var(--ht)"/><rect x="1000" y="218" width="164" height="22" rx="6" style="fill:var(--ht)"/>
+  <rect class="glow2" x="1000" y="132" width="164" height="40" rx="6" fill="url(#whot)"/><rect class="glow2" x="1000" y="218" width="164" height="22" rx="6" fill="url(#whot)"/>
+  <rect x="896" y="176" width="268" height="38" rx="19" fill="url(#wqz)" style="stroke:var(--qs)"/>
+  <g clip-path="url(#wt2)" id="wgas2"></g>
+  <g id="wdrops"></g>
+  <g id="wboats"></g>
+  <polyline id="wprog" fill="none" style="stroke:var(--tl)" stroke-width="2"/>
+  <text class="sm" id="wprogT" x="1164" y="276" text-anchor="end" opacity="0">20 °C/min to 800 °C, then the 900 °C hold</text>
+</g>
+
+<g class="pn" data-i="3">
+  <rect class="bg" x="24" y="372" width="302" height="302" rx="14"/>
+  <text class="t1" x="44" y="400">Grow, cool, image</text>
+  <rect x="64" y="420" width="220" height="220" rx="6" fill="url(#wwf)"/>
+  <g clip-path="url(#wwaf)" id="wflakes"></g>
+  <text class="sm" x="64" y="660">Monolayer triangles on SiO₂/Si (drawn example)</text>
+</g>
+
+<g class="pn" data-i="4">
+  <rect class="bg" x="356" y="372" width="462" height="302" rx="14"/>
+  <text class="t1" x="376" y="400">Raman: calibrate to Si, read the modes</text>
+  <line x1="400" y1="630" x2="796" y2="630" style="stroke:var(--ax)"/>
+  <line x1="400" y1="630" x2="400" y2="426" style="stroke:var(--ax)"/>
+  <g id="wticks"></g>
+  <text class="sm" x="598" y="662" text-anchor="middle">Raman shift (cm⁻¹)</text>
+  <path id="wspec" fill="none" style="stroke:var(--wi)" stroke-width="2"/>
+  <g id="wramL" opacity="0">
+    <text class="lb" x="466" y="574" text-anchor="end">E₂g</text>
+    <text class="lb" x="524" y="558">A₁g</text>
+    <text class="lb" x="728" y="442">Si 520.7</text>
+    <path d="M474,546 V538 H516 V546" fill="none" style="stroke:var(--cu)" stroke-width="1.5"/>
+    <text x="495" y="530" text-anchor="middle" style="fill:var(--cu);font-size:11.5px;font-weight:600">Δ 20.6 cm⁻¹</text>
+    <text class="sm" x="495" y="515" text-anchor="middle">monolayer (18 to 23)</text>
+  </g>
+  <text class="sm" x="796" y="400" text-anchor="end">example spectrum</text>
+</g>
+
+<g class="pn" data-i="5">
+  <rect class="bg" x="848" y="372" width="330" height="302" rx="14"/>
+  <text class="t1" x="866" y="400">Log the run, retrain</text>
+  <g id="wgrid"></g>
+  <rect x="868" y="560" width="10" height="10" rx="2" style="fill:var(--cu)"/><text class="sm" x="884" y="569">grew (109)</text>
+  <rect x="958" y="560" width="10" height="10" rx="2" fill="none" style="stroke:var(--wd)"/><text class="sm" x="974" y="569">did not (52)</text>
+  <rect x="1062" y="560" width="10" height="10" rx="2" style="fill:var(--tl)"/><text class="sm" x="1078" y="569">new run</text>
+  <text class="lb" id="wcount" x="868" y="600">161 runs</text>
+  <text class="t2" x="868" y="620">Retrain Random Forest and XGBoost;</text>
+  <text class="t2" x="868" y="636">zone and placement counts update</text>
+</g>
+</svg>
+    <div class="bar" id="wbar"></div>
+    <p class="cap" id="wcap"></p>
+  </div>
+</div>
+<script>
+{
+const NS='http://www.w3.org/2000/svg', box=document.getElementById('wfx'), $=id=>document.getElementById(id);
+const mk=(tag,attrs,parent,style)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(style)e.setAttribute('style',style);if(parent)parent.appendChild(e);return e};
+const STAGES=[
+ ['Plan','Write the recipe in System 01 terms: masses, Ar flow, a 900 °C hold, the S plateau, the MoO₃ boat 33 cm from S and the substrate 8 cm past it.'],
+ ['Predict','TubeShift reads the boat and substrate temperatures from the calibration, checks every input and the placement against the 161 runs, then scores the recipe with Random Forest and XGBoost.'],
+ ['Transfer','The boat and substrate go where the 3-inch tube reaches the same temperatures; the S boat goes where it gives off the same sulfur while MoO₃ evaporates. The program ramps at 20 °C/min to 800 °C, then follows the System 01 step and hold.'],
+ ['Grow','Run the program in System 02, let the furnace cool naturally, then image the substrate.'],
+ ['Measure','Calibrate each spectrum to the Si peak at 520.7 cm⁻¹ and read E₂g and A₁g; their difference gives the layer count.'],
+ ['Learn','Log the run in the sheet and rebuild TubeShift, so the next prediction knows one more run.']];
+const DUR=4.8, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let stage=0, clock=0, playing=!reduce, held=0, manual=false;
+
+/* controls */
+let mode='light'; try { mode = localStorage.getItem('leemlab-wfx-mode') || 'light'; } catch (e) {}
+box.dataset.mode = mode;
+$('wbar').innerHTML=STAGES.map((s,i)=>'<button type="button" id="wst'+i+'" aria-pressed="false">'+s[0]+'</button>').join('')+
+  '<span class="sp"></span><button type="button" class="ctl" id="wplay"></button><button type="button" class="ctl" id="wmode"></button>' +
+  '<a class="ctl dl" id="wdlL" href="media/MoS2_growth_workflow_light.mp4" download>Download MP4</a><a class="ctl dl" id="wdlD" href="media/MoS2_growth_workflow_dark.mp4" download>Download MP4</a>';
+function syncBar(){ $('wplay').textContent=playing?'Pause':'Play'; $('wmode').textContent=mode==='light'?'Dark mode':'Light mode';
+  $('wdlL').hidden=mode!=='light'; $('wdlD').hidden=mode==='light'; box.classList.toggle('paused',!playing); }
+function go(i){ stage=i; clock=0; held=1; playing=false; syncBar(); render(); }
+STAGES.forEach((s,i)=>$('wst'+i).addEventListener('click',()=>go(i)));
+box.querySelectorAll('.pn').forEach(g=>g.addEventListener('click',()=>go(+g.dataset.i)));
+$('wplay').addEventListener('click',()=>{ playing=!playing; if(playing&&held>=1){ stage=(stage+1)%6; clock=0; held=0; } syncBar(); });
+$('wmode').addEventListener('click',()=>{ mode=mode==='light'?'dark':'light'; box.dataset.mode=mode; try{localStorage.setItem('leemlab-wfx-mode',mode)}catch(e){} syncBar(); });
+syncBar();
+
+/* particles and drawings */
+const gas=(g,x0,x1,y0,y1,n)=>Array.from({length:n},()=>({e:mk('circle',{r:1.6},g,'fill:var(--gs)'),x:x0+Math.random()*(x1-x0),y:y0+Math.random()*(y1-y0),v:40+Math.random()*30,x0,x1}));
+const g1=gas($('wgas1'),52,568,178,206,40), g2=gas($('wgas2'),896,1164,182,208,26);
+const vap=[];for(let i=0;i<26;i++){const s=i%2==0;vap.push({e:s?mk('circle',{r:2.6},$('wgas1'),'fill:var(--sv)'):mk('rect',{width:4.5,height:4.5},$('wgas1'),'fill:var(--mv)'),s,ph:(i*0.381)%1,y:182+((i*7.3)%20)})}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const tri=(g,cx,cy,r,rot)=>mk('polygon',{points:[0,1,2].map(k=>{const a=rot+k*2.094;return (cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)}).join(' '),opacity:0},g,'fill:var(--fk)');
+const lens=Array.from({length:9},()=>({e:tri($('wlensF'),425+rnd()*55,70+rnd()*52,4+rnd()*5,rnd()*6.28),d:rnd()}));
+const big=Array.from({length:34},()=>({e:tri($('wflakes'),70+rnd()*208,426+rnd()*208,6+rnd()*16,rnd()*6.28),d:rnd()}));
+const ROWS=[['Temperatures','745 / 884 °C'],['Proven-zone checks','all pass'],['Placement check','44 past runs'],['Random Forest','81%'],['XGBoost','98%']];
+const rows=ROWS.map((r,i)=>{const g=mk('g',{class:'row'},$('wrows')),y=84+i*36;mk('rect',{x:628,y,width:204,height:30,rx:6},g);
+  mk('text',{x:638,y:y+19,class:'lb'},g).textContent=r[0];const v=mk('text',{x:822,y:y+19,'text-anchor':'end',opacity:0},g,'fill:var(--tl);font-size:11.5px;font-weight:700');v.textContent=r[1];return {g,v,r}});
+const PX=c=>896+(c-25)*268/70, PY=T=>150-(T-150)*80/800;
+const PROF=[[25,160],[30,200],[35,250],[40,330],[45,400],[50,470],[55,580],[60,720],[65,850],[70,890],[75.5,895],[80,885],[85,840],[90,740],[95,560]];
+$('wprof').setAttribute('points',PROF.map(p=>PX(p[0]).toFixed(1)+','+PY(p[1]).toFixed(1)).join(' '));
+const plen=$('wprof').getTotalLength(); $('wprof').style.strokeDasharray=plen;
+const Tat=c=>{for(let i=1;i<PROF.length;i++)if(c<=PROF[i][0]){const a=PROF[i-1],b=PROF[i];return a[1]+(b[1]-a[1])*(c-a[0])/(b[0]-a[0])}return 560};
+const B2=[['S boat','36.07 cm',36.07,'var(--sv)',0],['MoO₃','61.59 cm',61.59,'var(--mo)',1],['substrate','70.53 cm',70.53,'var(--sb)',2]];
+const drops=B2.map(b=>mk('line',{x1:PX(b[2]),x2:PX(b[2]),y1:PY(Tat(b[2])),y2:200,'stroke-dasharray':'2 3',opacity:0},$('wdrops'),'stroke:var(--ax)'));
+const boats=B2.map(b=>{const g=mk('g',{},$('wboats')),x=PX(b[2]);
+  if(b[4]==2)mk('rect',{x:x-12,y:201,width:24,height:5},g,'fill:'+b[3]);else{mk('path',{d:'M'+(x-13)+',198 h26 l-4,8 h-18 z'},g,'fill:var(--bt)');mk('ellipse',{cx:x,cy:198,rx:10,ry:3},g,'fill:'+b[3]+';stroke:var(--bt)')}
+  const lab=mk('text',{x:b[4]==1?x-4:b[4]==2?x+4:x,y:b[4]==0?168:252,'text-anchor':b[4]==1?'end':b[4]==2?'start':'middle',class:'lb'},g);lab.textContent=b[0]+' '+b[1];return g});
+const TX=m=>896+m*268/120, TY=T=>316-T*32/900;
+$('wprog').setAttribute('points',[[0,0],[40,800],[50,800],[60,900],[90,900],[100,770],[120,560]].map(p=>TX(p[0]).toFixed(1)+','+TY(p[1]).toFixed(1)).join(' '));
+const glen=$('wprog').getTotalLength(); $('wprog').style.strokeDasharray=glen;
+const RX=w=>400+(w-350)*396/190, RY=v=>628-v*190;
+[360,400,440,480,520].forEach(w=>{mk('line',{x1:RX(w),x2:RX(w),y1:630,y2:635},$('wticks'),'stroke:var(--ax)');mk('text',{x:RX(w),y:648,'text-anchor':'middle',class:'sm'},$('wticks')).textContent=w});
+const L=(x,c,w,h)=>h/(1+((x-c)/w)**2);
+let d='';for(let w=350;w<=540;w+=0.5){const v=0.03+L(w,385.3,3,.28)+L(w,405.9,3.2,.36)+L(w,520.7,2.4,.92);d+=(d?'L':'M')+RX(w).toFixed(1)+','+RY(v).toFixed(1)}
+$('wspec').setAttribute('d',d);const slen=$('wspec').getTotalLength();$('wspec').style.strokeDasharray=slen;
+const order=Array.from({length:161},(_,i)=>i).sort(()=>rnd()-0.5),GREW=new Set(order.slice(0,109));
+const cells=[];for(let i=0;i<162;i++){const c=i%22,r=Math.floor(i/22),x=868+c*13,y=418+r*16,grew=GREW.has(i);
+  cells.push(mk('rect',{x,y,width:10,height:10,rx:2,opacity:i==161?0:1},$('wgrid'),i==161?'fill:var(--tl)':grew?'fill:var(--cu)':'fill:none;stroke:var(--wd)'))}
+
+const prog=i=>i<stage?1:i>stage?0:Math.min(1,held);
+const pns=box.querySelectorAll('.pn');
+function render(){
+  const p=[0,1,2,3,4,5].map(prog);
+  pns.forEach((g,i)=>g.setAttribute('class','pn '+(i==stage?'on':i<stage?'done':'up')));
+  STAGES.forEach((s,i)=>$('wst'+i).setAttribute('aria-pressed',i==stage));
+  $('wcap').innerHTML='<b>'+STAGES[stage][0]+'.</b> '+STAGES[stage][1];
+  box.querySelectorAll('.glow').forEach(e=>e.setAttribute('opacity',(0.25+0.75*p[0]).toFixed(2)));
+  lens.forEach(f=>f.e.setAttribute('opacity',p[0]>f.d*0.8?1:0));
+  rows.forEach((r,i)=>{const on=p[1]>i/6+0.04;r.g.setAttribute('class','row'+(on?' lit':''));r.v.setAttribute('opacity',on?1:0);
+    if(i>=3){const k=Math.max(0,Math.min(1,(p[1]-i/6)*4));r.v.textContent=Math.round(parseInt(r.r[1])*k)+'%'}});
+  $('wverd').setAttribute('opacity',p[1]>0.86?1:0);
+  $('wprof').style.strokeDashoffset=plen*(1-Math.min(1,p[2]*2));
+  boats.forEach((b,i)=>{const k=Math.max(0,Math.min(1,(p[2]-0.25-i*0.08)*3));b.setAttribute('transform','translate('+((1-k)*-60).toFixed(1)+',0)');b.setAttribute('opacity',k.toFixed(2));drops[i].setAttribute('opacity',k>0.99?1:0)});
+  box.querySelectorAll('.glow2').forEach(e=>e.setAttribute('opacity',(0.2+0.8*Math.max(p[2]>0.6?1:0,p[3])).toFixed(2)));
+  $('wprog').style.strokeDashoffset=glen*(1-Math.max(0,Math.min(1,(p[2]-0.55)*2.4)));$('wprogT').setAttribute('opacity',p[2]>0.95?1:0);
+  big.forEach(f=>f.e.setAttribute('opacity',Math.max(0,Math.min(1,(p[3]-f.d*0.7)*4)).toFixed(2)));
+  $('wspec').style.strokeDashoffset=slen*(1-Math.min(1,p[4]*1.6));$('wramL').setAttribute('opacity',p[4]>0.66?1:0);
+  cells[161].setAttribute('opacity',p[5]>0.3?1:0);$('wcount').textContent=(p[5]>0.3?162:161)+' runs';
+}
+let T=0;
+function step(dt){
+  T+=dt;
+  if(playing){clock+=dt;held=clock/DUR;if(held>=1.25){stage=(stage+1)%6;clock=0;held=0}}
+  g1.forEach(q=>{q.x+=q.v*dt*(stage==0?1:0.35);if(q.x>q.x1)q.x=q.x0;q.e.setAttribute('cx',q.x.toFixed(1));q.e.setAttribute('cy',q.y.toFixed(1))});
+  g2.forEach(q=>{q.x+=q.v*dt*(stage>=2&&stage<=3?1:0.3);if(q.x>q.x1)q.x=q.x0;q.e.setAttribute('cx',q.x.toFixed(1));q.e.setAttribute('cy',q.y.toFixed(1))});
+  vap.forEach(v=>{const ph=(T*0.35+v.ph)%1,x0=v.s?100:384,x=x0+ph*(450-x0),op=stage==0?Math.max(0,1-ph*1.05):0;
+    if(v.s){v.e.setAttribute('cx',x.toFixed(1));v.e.setAttribute('cy',v.y.toFixed(1))}else{v.e.setAttribute('x',x.toFixed(1));v.e.setAttribute('y',(v.y-2).toFixed(1))}
+    v.e.setAttribute('opacity',op.toFixed(2))});
+  render();
+}
+/* recorder hook: drive the clock by hand, from the start */
+window.__wfx={manual:function(m){manual=true;mode=m||mode;box.dataset.mode=mode;box.classList.add('rec');stage=0;clock=0;held=0;T=0;playing=true;syncBar();step(0)},step:step,cycle:6*DUR*1.25};
+let last=performance.now();
+function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(!manual&&playing)step(dt);requestAnimationFrame(frame)}
+if(reduce){stage=5;held=1;render()}else requestAnimationFrame(frame);
+}
+</script>
+</section>
+
+
+<section id="documents">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Documents</div>
+      <h2>Proposals, studies and samples</h2>
+      <p>Write-ups and records, each in its own reader with figures, references and downloads.</p>
+    </div>
+    <div class="grid-3">
+      <a class="rcard" href="/leemlab/proposals/">
+        <div class="rnum">01</div>
+        <div class="tag">Proposals</div>
+        <h3>Research proposals</h3>
+        <p>Written-up research ideas with the gap, the method and the expected outputs, in an adjustable reader with linked references.</p>
+        <span class="go">Open &rarr;</span>
+      </a>
+      <a class="rcard" href="/leemlab/learning-curve/">
+        <div class="rnum">02</div>
+        <div class="tag">Learning</div>
+        <h3>Learning curve</h3>
+        <p>Literature summaries with the papers and their figures attached: how other groups built their devices, calibrated them and measured the results.</p>
+        <span class="go">Open &rarr;</span>
+      </a>
+      <a class="rcard" href="/leemlab/maria/">
+        <div class="rnum">03</div>
+        <div class="tag">Samples</div>
+        <h3>Maria and her samples</h3>
+        <p>MoS<sub>2</sub> sample records, Raman measurements and corresponding microscope images, organized by experiment date and spectrum number.</p>
+        <span class="go">Open &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="equipment" class="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Facilities</div>
+      <h2>Equipment</h2>
+      <p>Core instrumentation in the lab.</p>
+    </div>
+    <div class="eq-list">
+      <div class="eq-item">
+        <div class="eq-num">01</div>
+        <div>
+          <div class="eq-name">Dual-zone CVD Furnace</div>
+          <div class="eq-model">OTF-1200X-S &middot; F2231134SU</div>
+        </div>
+        <div class="eq-specs">
+          <span><b>Chamber</b> 80 &times; 200 mm</span>
+          <span><b>Weight</b> 20 kg</span>
+          <span><b>Thermocouple</b> K-type</span>
+          <span><b>Max Temp</b> 1200 &deg;C</span>
+          <span><b>Voltage</b> AC 110V / 50/60Hz</span>
+        </div>
+        <span></span>
+      </div>
+      <div class="eq-item">
+        <div class="eq-num">02</div>
+        <div>
+          <div class="eq-name">3-zone CVD Furnace</div>
+          <div class="eq-model">OTF-1200X-III &middot; 3F223007U</div>
+        </div>
+        <div class="eq-specs">
+          <span><b>Chamber</b> 150 &times; 300 mm (3-zone)</span>
+          <span><b>Weight</b> 100 kg</span>
+          <span><b>Thermocouple</b> K-type</span>
+          <span><b>Max Temp</b> 1200 &deg;C</span>
+          <span><b>Voltage</b> AC 220V / 50/60Hz</span>
+        </div>
+        <a class="eq-link" href="https://www.mtixtl.com/tubefurnace-OTF-1200X-III-S-UL.aspx" target="_blank" rel="noopener">Product page &rarr;</a>
+      </div>
+      <div class="eq-item">
+        <div class="eq-num">03</div>
+        <div>
+          <div class="eq-name">Hydrogen Generator</div>
+          <div class="eq-model">Precision Hydrogen SL100 &middot; 724010619</div>
+        </div>
+        <div class="eq-specs">
+          <span><b>Max output pressure</b> 100 PSI</span>
+          <span><b>Voltage</b> AC 100&ndash;240V, 50/60Hz</span>
+        </div>
+        <span></span>
+      </div>
+      <div class="eq-item">
+        <div class="eq-num">04</div>
+        <div>
+          <div class="eq-name">Laser Raman Microscope</div>
+          <div class="eq-model">RAMANwalk VIS-NIR-TDL &middot; Nanophoton &middot; 600102403</div>
+        </div>
+        <div class="eq-specs">
+          <span><b>Manufactured</b> March 2024</span>
+          <span><b>Voltage</b> AC 100&ndash;240V, 50/60Hz, 10A</span>
+        </div>
+        <span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Tools</div>
+      <h2>Calculators that run in the browser</h2>
+      <p>Nothing to install: open one and work in the page.</p>
+    </div>
+    <div class="eq-list light">
+      <a class="eq-item" href="/Mos2/">
+        <div class="eq-num">04</div>
+        <div>
+          <div class="eq-name">MoS<sub>2</sub> Raman calibration tool</div>
+          <div class="eq-model">Calibrate to Si &middot; measure E<sub>2g</sub>, A<sub>1g</sub> and their difference</div>
+        </div>
+        <div class="eq-specs">
+          <span><b>Input</b> Raman spectra</span>
+          <span><b>Reference</b> Si peak</span>
+          <span><b>Output</b> E<sub>2g</sub>, A<sub>1g</sub>, difference</span>
+        </div>
+        <span class="eq-link">Open &rarr;</span>
+      </a>
+      <a class="eq-item" href="/tubeshift/">
+        <div class="eq-num">05</div>
+        <div>
+          <div class="eq-name">TubeShift</div>
+          <div class="eq-model">Growth prediction and the move to another tube</div>
+        </div>
+        <div class="eq-specs">
+          <span><b>Data</b> 161 APCVD runs</span>
+          <span><b>Models</b> Random Forest, XGBoost</span>
+          <span><b>Transfer</b> boat and S positions, masses, flow</span>
+          <span><b>Output</b> heating programs, run sheet</span>
+          <span><b>Access</b> Its own password</span>
+        </div>
+        <span class="eq-link">Open &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>LEEM LAB &middot; ECSW 2.430</div>
+    <div>Department of Mechanical Engineering &middot; The University of Texas at Dallas</div>
+    <div><a href="/">musamannan.com</a></div>
+  </div>
+</footer>
+<script src="/leemlab/lab/nav.js"></script>
+<script src="/leemlab/lab/public.js" defer></script>
 </body>
 </html>
