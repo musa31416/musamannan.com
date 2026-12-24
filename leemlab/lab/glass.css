@@ -409,3 +409,25 @@ html:not(.lg-unlocked) a[data-ehref]::after { content: " \1F512"; font-size: .85
 :root[data-glass="lab"] .titleblock .kicker { font-size: 10.5px !important; }
 :root[data-glass="lab"] .doc-inner h2 { font-family: Inter, system-ui, sans-serif !important; font-size: 15.5px !important; }
 :root[data-glass="lab"] .doc-inner h3 { font-family: Inter, system-ui, sans-serif !important; font-size: 13.5px !important; }
+
+/* contents panel: the smallest text on the page (8 pt), tight, narrow column */
+@media (min-width: 961px) { html body .reader { grid-template-columns: 200px minmax(0, 1fr) !important; gap: 28px !important; } }
+html body .toc { padding: 10px 10px 10px 8px !important; }
+html body .toc h2 { font-size: 8pt !important; margin: 2px 0 6px !important; line-height: 1.2 !important; }
+html body .toc summary { font-size: 8pt !important; }
+html body .toc ol { font-size: 8pt !important; }
+html body .toc li { margin: 0 !important; font-size: 8pt !important; line-height: 1.25 !important; }
+html body .toc li a { font-size: 8pt !important; line-height: 1.25 !important; padding: 2px 0 2px 9px !important; font-family: inherit; }
+html body .toc li.sub a { font-size: 7.5pt !important; padding-left: 17px !important; }
+html body .toc .toc-dl { margin-top: 10px !important; gap: 4px !important; }
+html body .toc .toc-dl .btn { font-size: 8pt !important; padding: 4px 8px !important; line-height: 1.2 !important; min-height: 0 !important; }
+
+/* top-bar buttons stay readable in every theme: light text on the graphite bar */
+html body .topbar .tb-actions .btn, :root[data-glass] body .topbar .tb-actions .btn {
+  background: transparent !important; color: #F2F1EC !important; border: 1px solid rgba(242, 241, 236, .28) !important;
+  box-shadow: none !important; font: 500 12px/1 Inter, system-ui, sans-serif !important; padding: 6px 10px !important;
+  border-radius: 4px !important; -webkit-text-fill-color: #F2F1EC;
+}
+html body .topbar .tb-actions .btn:hover { background: rgba(242, 241, 236, .1) !important; border-color: rgba(242, 241, 236, .5) !important; }
+html body .topbar .tb-actions .btn svg { stroke: #F2F1EC !important; color: #F2F1EC !important; }
+html body .topbar .tb-actions .btn .lbl, html body .topbar .tb-actions .btn span { color: #F2F1EC !important; }
