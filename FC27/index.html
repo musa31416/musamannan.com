@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FC 27 Tournament | Musa Ibne Mannan</title>
-<meta name="description" content="A three-player home and away FC 27 tournament with live scores and table.">
+<meta name="description" content="A three-player home and away FC 27 tournament with live scores, table, final and a printable result sheet.">
 <meta name="theme-color" content="#f8f9fb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,15 +111,81 @@ tr.first td{background:var(--accent-soft)}
  .pts{font-size:1.15rem}
  .stp button{width:42px}
 }
+.set{display:grid;grid-template-columns:2fr 1fr 2fr;gap:14px 20px;align-items:end;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:-20px 0 36px}
+.set h2{grid-column:1/-1}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.95rem;color:var(--text);font-weight:600;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.final .g{padding:20px 16px;border-top:3px solid var(--accent)}
+.wait{text-align:center;color:var(--dim);margin:0}
+.wait+.mid{flex-wrap:wrap}
+.pens{text-align:center;font-weight:600;margin:14px 0 0}
+.saved{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.saved li{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 16px}
+.saved li+li{border-top:1px solid var(--border)}
+.saved b{display:block;overflow-wrap:anywhere}
+.saved small{color:var(--faint);font-size:.84rem}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.hint{color:var(--faint);font-size:.86rem;margin:10px 0 0}
+#sheet{display:none}
+@media(max-width:820px){.set{grid-template-columns:1fr}}
+
+/* one page, US Legal */
+@page{size:8.5in 14in;margin:.4in}
+@media print{
+ html,body{background:#fff;margin:0;padding:0}
+ .wrap{display:none}
+ #sheet{display:flex;flex-direction:column;gap:.13in;height:13.1in;padding:0 1.5pt;overflow:hidden;color:#000;font:11pt/1.3 var(--sans);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #sheet *{color:#000}
+ .bx{border:1.5pt solid #000;break-inside:avoid;display:flex;flex-direction:column;min-height:0}
+ .bx>h3{font:700 12pt/1 var(--sans);margin:0;padding:.08in .12in;border-bottom:1.5pt solid #000;background:#e6ebf2}
+ .hd{flex-direction:row;justify-content:space-between;align-items:center;gap:.2in;padding:.12in .16in}
+ .hd h1{font-size:23pt;margin:0}
+ .hd p{margin:0;text-align:right;white-space:nowrap}
+ .gm{flex:1 1 0}
+ .gg{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:.1in;padding:.1in}
+ .mt{border:1pt solid #000;display:flex;flex-direction:column}
+ .mt header{display:flex;justify-content:space-between;font-size:9pt;border-bottom:1pt solid #000;padding:.03in .08in}
+ .vs{flex:1;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:.08in;padding:.06in}
+ .vs>div{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+ .vs b{font-size:11.5pt;line-height:1.2;overflow-wrap:anywhere;margin-top:.03in}
+ .vs small{font-size:8.5pt;line-height:1.2}
+ .vs p{margin:0;display:flex;align-items:center;gap:.06in}
+ .n{display:grid;place-items:center;width:.46in;height:.52in;border:1.25pt solid #000;font:700 21pt/1 var(--serif)}
+ #sheet .tbl{border:0;border-radius:0;overflow:visible}
+ #sheet th,#sheet td{padding:.06in .03in;font-size:11pt;border:.75pt solid #000}
+ #sheet tr>:first-child{border-left:0}#sheet tr>:last-child{border-right:0}
+ #sheet thead th{border-top:0;font-size:10pt}#sheet tbody tr:last-child td{border-bottom:0}
+ #sheet tr.first td{background:none}
+ #sheet .tm{padding-left:.1in}
+ #sheet td.pts{font-size:15pt}
+ #sheet .pos,#sheet .tm .crest{display:table-cell}#sheet .tm .crest{display:grid}
+ .ky{font-size:8.5pt;margin:0;padding:.05in .12in;border-top:.75pt solid #000}
+ .fl .vs{padding:.12in}.fl .vs b{font-size:15pt}.fl .vs small{font-size:10pt}
+ .fl .n{width:.72in;height:.8in;font-size:34pt}
+ .pn{text-align:center;margin:0;padding:.06in;border-top:.75pt solid #000;font-weight:600}
+ .ch>div{display:grid;grid-template-columns:1.7fr 1fr 1fr}
+ .ch section{padding:.12in;display:flex;align-items:center;gap:.14in;min-height:1.15in;min-width:0}
+ .ch section+section{border-left:1pt solid #000}
+ .ch small{display:block;font-size:9.5pt}
+ .ch b{display:block;font:700 14pt/1.15 var(--serif);overflow-wrap:anywhere}
+ .ch section:first-child b{font-size:25pt}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <div class="top"><a href="https://musamannan.com/">← Musa Ibne Mannan</a></div>
 <h1>FC 27 Tournament</h1>
-<p class="lead">Three players, six games. Everyone hosts everyone once. Pick your teams, then tap the goals in as they happen.</p>
+<p class="lead">Three players, six group games, then a final. Everyone hosts everyone once. Pick your teams, then tap the goals in as they happen.</p>
 
 <section class="players" id="players" aria-label="Players and teams"></section>
+
+<section class="set" aria-labelledby="sh">
+ <h2 id="sh">Settings</h2>
+ <div><label for="tn">Tournament name</label><input class="in" id="tn" maxlength="40" placeholder="FC 27 Tournament" autocomplete="off"></div>
+ <div><label for="td">Date</label><input class="in" id="td" type="date"></div>
+ <label class="chk"><input type="checkbox" id="fo"> Play a final between 1st and 2nd</label>
+</section>
 
 <section aria-labelledby="th">
  <div id="win"></div>
@@ -131,17 +197,31 @@ tr.first td{background:var(--accent-soft)}
 </section>
 
 <section class="fx" aria-labelledby="fh">
- <div class="bar"><h2 id="fh">Games</h2></div>
+ <div class="bar"><h2 id="fh">Group games</h2></div>
  <div class="games" id="games"></div>
 </section>
 
+<section class="fx final" id="fsec" aria-labelledby="flh">
+ <div class="bar"><h2 id="flh">Final</h2></div>
+ <div id="final"></div>
+</section>
+
 <div class="foot">
+ <button class="btn pri" id="keep">Save tournament</button>
+ <button class="btn" id="print">Print or save as PDF</button>
  <button class="btn" id="copy">Copy results</button>
- <span id="rs"></span>
+ <span id="rs" class="acts"></span>
 </div>
-<p class="credit">Scores are saved in this browser. Crests belong to their clubs; team images come from an open crest library and Wikipedia.</p>
+<p class="hint" id="khint" role="status"></p>
+
+<section class="fx" aria-labelledby="svh">
+ <div class="bar"><h2 id="svh">Saved tournaments</h2><div class="acts"><button class="btn" id="bk">Download backup</button><button class="btn" id="ld">Load backup</button><input type="file" id="lf" accept=".json,application/json" hidden></div></div>
+ <div id="saved"></div>
+</section>
+<p class="credit">Everything is saved in this browser on this device. Download a backup to keep a copy or move it to another device. Crests belong to their clubs; team images come from an open crest library and Wikipedia.</p>
 <div class="sr" aria-live="polite" id="say"></div>
 </div>
+<div id="sheet"></div>
 <script>
 const CLUBS={"Austria - Bundesliga":["Austria Vienna","Grazer AK 1902","LASK","Rapid Vienna","Red Bull Salzburg","SC Austria Lustenau","SCR Altach","SK Sturm Graz","SV Ried","TSV Hartberg","WSG Tirol","Wolfsberger AC"],"Belgium - Jupiler Pro League":["Cercle Brugge","Club Brugge KV","KAA Gent","KRC Genk","KV Kortrijk","KV Mechelen","KVC Westerlo","Lommel SK","Oud-Heverlee Leuven","RAAL La Louvière","RSC Anderlecht","Royal Antwerp FC","Royal Charleroi SC","SK Beveren","Sint-Truidense VV","Standard Liège","Union Saint-Gilloise","Zulte Waregem"],"Bulgaria - efbet Liga":["Arda Kardzhali","Botev Plovdiv","Botev Vratsa","CSKA 1948","CSKA Sofia","Cherno More Varna","Dunav Ruse","Levski Sofia","Lokomotiv Plovdiv","Lokomotiv Sofia","Ludogorets Razgrad","Septemvri Sofia","Slavia Sofia","Spartak Varna"],"Croatia - SuperSport HNL":["GNK Dinamo Zagreb","HNK Gorica","HNK Hajduk Split","HNK Rijeka","NK Istra 1961","NK Lokomotiva Zagreb","NK Osijek","NK Rudes","NK Varazdin","Slaven Belupo Koprivnica"],"Czech Republic - Chance Liga":["1.FC Slovacko","AC Sparta Prague","Bohemians Prague 1905","FC Banik Ostrava","FC Hradec Kralove","FC Slovan Liberec","FC Viktoria Plzen","FC Zbrojovka Brno","FC Zlin","FK Jablonec","FK Mlada Boleslav","FK Pardubice","FK Teplice","SK Artis Brno","SK Sigma Olomouc","SK Slavia Prague"],"Denmark - Superliga":["AC Horsens","Aarhus GF","Bröndby IF","FC Copenhagen","FC Midtjylland","FC Nordsjaelland","Lyngby Boldklub","Odense Boldklub","Randers FC","Silkeborg IF","Sönderjyske Fodbold","Viborg FF"],"England - Premier League":["AFC Bournemouth","Arsenal FC","Aston Villa","Brentford FC","Brighton & Hove Albion","Chelsea FC","Coventry City","Crystal Palace","Everton FC","Fulham FC","Hull City","Ipswich Town","Leeds United","Liverpool FC","Manchester City","Manchester United","Newcastle United","Nottingham Forest","Sunderland AFC","Tottenham Hotspur"],"France - Ligue 1":["AJ Auxerre","AS Monaco","Angers SCO","ESTAC Troyes","FC Lorient","FC Toulouse","LOSC Lille","Le Havre AC","Le Mans FC","OGC Nice","Olympique Lyon","Olympique Marseille","Paris FC","Paris Saint-Germain","RC Lens","RC Strasbourg Alsace","Stade Brestois 29","Stade Rennais FC"],"Germany - Bundesliga":["1.FC Köln","1.FC Union Berlin","1.FSV Mainz 05","Bayer 04 Leverkusen","Bayern Munich","Borussia Dortmund","Borussia Mönchengladbach","Eintracht Frankfurt","FC Augsburg","FC Schalke 04","Hamburger SV","RB Leipzig","SC Freiburg","SC Paderborn 07","SV 07 Elversberg","SV Werder Bremen","TSG 1899 Hoffenheim","VfB Stuttgart"],"Greece - Super League 1":["AE Kifisia","AEK Athens","Aris Thessaloniki","Asteras Aktor","Atromitos Athens","Iraklis Thessaloniki","Kalamata FC","Levadiakos","OFI Crete","Olympiacos Piraeus","PAOK Thessaloniki","Panathinaikos","Panetolikos","Volos NFC"],"Israel - Ligat ha'Al":["Beitar Jerusalem","Hapoel Beer Sheva","Hapoel Haifa","Hapoel Jerusalem","Hapoel Petah Tikva","Hapoel Ramat Gan","Hapoel Tel Aviv","Ihud Bnei Sakhnin","Ironi Kiryat Shmona","Ironi Tiberias","Maccabi Haifa","Maccabi Netanya","Maccabi Petah Tikva","Maccabi Tel Aviv"],"Italy - Serie A":["AC Milan","AC Monza","ACF Fiorentina","AS Roma","Atalanta BC","Bologna FC 1909","Cagliari Calcio","Como 1907","Frosinone Calcio","Genoa CFC","Inter Milan","Juventus FC","Parma Calcio 1913","SS Lazio","SSC Napoli","Torino FC","US Lecce","US Sassuolo","Udinese Calcio","Venezia FC"],"Netherlands - Eredivisie":["ADO Den Haag","AZ Alkmaar","Ajax Amsterdam","Excelsior Rotterdam","FC Groningen","FC Twente Enschede","FC Utrecht","Feyenoord Rotterdam","Fortuna Sittard","Go Ahead Eagles","NEC Nijmegen","PEC Zwolle","PSV Eindhoven","SC Cambuur Leeuwarden","SC Heerenveen","SC Telstar","Sparta Rotterdam","Willem II Tilburg"],"Norway - Eliteserien":["Aalesunds FK","FK BodøGlimt","Fredrikstad FK","Hamarkameratene","IK Start","KFUM-Kameratene Oslo","Kristiansund BK","Lillestrøm SK","Molde FK","Rosenborg BK","SK Brann","Sandefjord Fotball","Sarpsborg 08 FF","Tromsø IL","Viking FK","Vålerenga Fotball Elite"],"Poland - PKO BP Ekstraklasa":["Cracovia","GKS Katowice","Górnik Zabrze","Jagiellonia Bialystok","Korona Kielce","Lech Poznan","Legia Warszawa","Motor Lublin","Piast Gliwice","Pogon Szczecin","Radomiak Radom","Raków Częstochowa","Slask Wroclaw","Widzew Lodz","Wieczysta Krakow","Wisla Kraków","Wisla Plock","Zaglebie Lubin"],"Portugal - Liga Portugal":["Académico Viseu FC","CD Nacional","CD Santa Clara","CF Estrela Amadora","CS Marítimo","Casa Pia AC","FC Alverca","FC Arouca","FC Famalicão","FC Porto","GD Estoril Praia","Gil Vicente FC","Moreirense FC","Rio Ave FC","SC Braga","SL Benfica","Sporting CP","Vitória Guimarães SC"],"Romania - SuperLiga":["ACSC FC Arges","CFR Cluj","Corvinul Hunedoara","FC Botosani","FC Dinamo 1948","FC Rapid 1923","FC Universitatea Cluj","FC Voluntari","FCSB","FCV Farul Constanta","FK Csikszereda Miercurea Ciuc","Petrolul Ploiesti","SC Otelul Galati","Sepsi OSK Sf. Gheorghe","UTA Arad","Universitatea Craiova"],"Russia - Premier Liga":["Akhmat Grozny","Akron Tolyatti","Baltika Kaliningrad","CSKA Moscow","Dinamo Makhachkala","Dynamo Moscow","FC Krasnodar","FC Orenburg","FC Rostov","Fakel Voronezh","Krylya Sovetov Samara","Lokomotiv Moscow","Rodina Moscow","Rubin Kazan","Spartak Moscow","Zenit St. Petersburg"],"Scotland - Scottish Premiership":["Aberdeen FC","Celtic FC","Dundee FC","Dundee United FC","Falkirk FC","Heart of Midlothian FC","Hibernian FC","Kilmarnock FC","Motherwell FC","Rangers FC","St. Johnstone FC","St. Mirren FC"],"Serbia - Super liga Srbije":["FK Cukaricki","FK IMT Belgrad","FK Macva Sabac","FK Mladost Lucani","FK Novi Pazar","FK Partizan Belgrade","FK Radnicki 1923 Kragujevac","FK Radnicki Nis","FK Radnik Surdulica","FK Vojvodina Novi Sad","FK Zeleznicar Pancevo","FK Zemun","OFK Beograd","Red Star Belgrade"],"Spain - LaLiga":["Athletic Bilbao","Atlético de Madrid","CA Osasuna","Celta de Vigo","Deportivo A Coruña","Deportivo Alavés","Elche CF","FC Barcelona","Getafe CF","Levante UD","Málaga CF","RCD Espanyol Barcelona","Racing Santander","Rayo Vallecano","Real Betis Balompié","Real Madrid","Real Sociedad","Sevilla FC","Valencia CF","Villarreal CF"],"Sweden - Allsvenskan":["AIK","BK Häcken","Degerfors IF","Djurgårdens IF","GAIS","Halmstads BK","Hammarby IF","IF Brommapojkarna","IF Elfsborg","IFK Göteborg","IK Sirius","Kalmar FF","Malmö FF","Mjällby AIF","Västerås SK","Örgryte IS"],"Switzerland - Super League":["BSC Young Boys","FC Basel 1893","FC Lausanne-Sport","FC Lugano","FC Luzern","FC Sion","FC St. Gallen 1879","FC Thun","FC Vaduz","FC Zürich","Grasshopper Club Zurich","Servette FC"],"Türkiye - Süper Lig":["Alanyaspor","Amed SK","Basaksehir FK","Besiktas JK","Caykur Rizespor","Corum FK","Erzurumspor FK","Eyüpspor","Fenerbahce","Galatasaray","Gaziantep FK","Genclerbirligi Ankara","Göztepe","Kasimpasa","Kocaelispor","Konyaspor","Samsunspor","Trabzonspor"],"Ukraine - Premier Liga":["Bukovyna Chernivtsi","Chornomorets Odesa","Dynamo Kyiv","Epicentr Kamyanets-Podilskyi","FC Kharkiv","FC Kudrivka","Karpaty Lviv","Kolos Kovalivka","Kryvbas Kryvyi Rig","LNZ Cherkasy","Livyi Bereg Kyiv","NK Veres Rivne","Obolon Kyiv","Polissya Zhytomyr","Shakhtar Donetsk","Zorya Lugansk"]};
 const NATIONS="af al dz as ad ao ag ar am aw au at az bs bh bd bb by be bz bj bm bt bo ba bw br bn bg bf bi kh cm ca cv ky cf td cl cn co km cg cd cr ci hr cu cw cy cz dk dj dm do ec eg sv gq er ee sz et fo fj fi fr gm ge de gh gi gr gd gu gt gn gw gy ht hn hk hu is in id ir iq ie il it jm jp jo kz ke xk kw kg la lv lb ls lr ly li lt lu mo mg mw my mv ml mt mr mu mx md mn me ms ma mz mm na np nl nc nz ni ne ng kp mk no om pk ps pa pg py pe ph pl pt pr qa ro ru rw kn lc vc ws sm st sa sn rs sc sl sg sk si sb so za kr ss es lk sd sr se ch sy tw tj tz th tl tg to tt tn tr tm tc ug ua ae us uy uz vu ve vn vg vi ye zm zw".split(" ");
@@ -160,22 +240,45 @@ for(const lg in CLUBS)for(const f of CLUBS[lg]){const n=f.normalize('NFC');
 /* ---- state ---- */
 const KEY='mim-fc27-v1';
 const FIX=[[0,1],[2,0],[1,2],[1,0],[0,2],[2,1]]; // [home, away]; each player has 2 home, 2 away
-const fresh=()=>({p:[0,1,2].map(()=>({name:'',team:null})),m:FIX.map(()=>({h:null,a:null,ft:false}))});
-let S=fresh(),view='all',asking=false;
-try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&o.p&&o.p.length===3&&o.m&&o.m.length===6)S=o}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const fresh=()=>({p:[0,1,2].map(()=>({name:'',team:null})),m:FIX.map(()=>({h:null,a:null,ft:false})),f:{on:true,p:null,h:null,a:null,ft:false,pen:false,ph:0,pa:0,out:null},name:'',date:'',id:null});
+const num=v=>Number.isInteger(v)&&v>=0&&v<=99?v:null;
+/* accepts older saves and backup files; returns null if it isn't a tournament */
+function clean(o){
+ if(!o||!Array.isArray(o.p)||o.p.length!==3||!Array.isArray(o.m)||o.m.length!==6)return null;
+ const s=fresh();
+ o.p.forEach((p,i)=>{p=p||{};s.p[i].name=String(p.name||'').slice(0,24);const t=p.team;if(t&&t.n)s.p[i].team={n:String(t.n).slice(0,80),l:/^https:\/\//.test(t.l)?String(t.l):''}});
+ const score=(m,x)=>{if(m&&num(m.h)!==null&&num(m.a)!==null){x.h=m.h;x.a=m.a;x.ft=!!m.ft}};
+ o.m.forEach((m,i)=>score(m,s.m[i]));
+ const f=o.f;if(f){s.f.on=f.on!==false;if([0,1,2].includes(f.out))s.f.out=f.out;
+  if(Array.isArray(f.p)&&f.p.length===2&&f.p[0]!==f.p[1]&&f.p.every(i=>[0,1,2].includes(i))){s.f.p=f.p.slice();score(f,s.f);s.f.pen=!!f.pen&&s.f.h!==null&&s.f.h===s.f.a;s.f.ph=num(f.ph)||0;s.f.pa=num(f.pa)||0;
+   if(s.f.ft&&s.f.h===s.f.a&&(!s.f.pen||s.f.ph===s.f.pa))s.f.ft=false}}
+ s.name=String(o.name||'').slice(0,40);s.date=/^\d{4}-\d\d-\d\d$/.test(o.date)?o.date:'';s.id=typeof o.id==='string'?o.id.slice(0,40):null;
+ return s;
+}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const nice=d=>{if(!d)return'';const [y,m,x]=d.split('-').map(Number);return new Date(y,m-1,x).toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})};
+const isOn=s=>s.m.some(m=>m.h!==null);
+let S=fresh(),view='all',asking=false,dropping=null;
+try{S=clean(JSON.parse(localStorage.getItem(KEY)))||S}catch(e){}
+if(isOn(S)&&!S.date)S.date=today();
+const ARC='mim-fc27-saved-v1';
+const saved=()=>{try{const l=JSON.parse(localStorage.getItem(ARC));return Array.isArray(l)?l.filter(e=>e&&typeof e.id==='string'&&clean(e.s)):[]}catch(e){return[]}};
+const setSaved=l=>{try{localStorage.setItem(ARC,JSON.stringify(l));return true}catch(e){return false}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+ if(S.id){const l=saved(),e=l.find(e=>e.id===S.id),j=JSON.stringify(S);if(e&&JSON.stringify(e.s)!==j){e.s=JSON.parse(j);e.u=Date.now();setSaved(l)}}};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const pname=i=>S.p[i].name.trim()||'Player '+(i+1);
-const tname=i=>S.p[i].team?S.p[i].team.n:'';
+const pname=(i,s=S)=>s.p[i].name.trim()||'Player '+(i+1);
+const tname=(i,s=S)=>s.p[i].team?s.p[i].team.n:'';
+const title=(s=S)=>s.name.trim()||'FC 27 Tournament';
 const inits=s=>{const w=s.trim().split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase()};
 const crest=(t,fb,size)=>`<span class="crest" style="--s:${size}px" data-i="${esc(inits(t?t.n:fb))}">${t&&t.l?`<img src="${esc(t.l)}" alt="" decoding="async">`:`<i>${esc(inits(t?t.n:fb))}</i>`}</span>`;
 document.addEventListener('error',e=>{if(e.target.tagName==='IMG'){const c=e.target.closest('.crest');if(c)c.innerHTML=`<i>${esc(c.dataset.i)}</i>`}},true);
 
 /* ---- table ---- */
-function standings(v){
+function standings(v,s=S){
  const r=[0,1,2].map(i=>({i,P:0,W:0,D:0,L:0,GF:0,GA:0,HG:0,AG:0,Pts:0,GD:0}));
- S.m.forEach((m,k)=>{if(m.h===null)return;
+ s.m.forEach((m,k)=>{if(m.h===null)return;
   const [h,a]=FIX[k];
   const put=(x,f,g,home)=>{x.P++;x.GF+=f;x.GA+=g;x[home?'HG':'AG']+=f;if(f>g){x.W++;x.Pts+=3}else if(f===g){x.D++;x.Pts++}else x.L++;x.GD=x.GF-x.GA};
   if(v!=='away')put(r[h],m.h,m.a,true);
@@ -184,42 +287,92 @@ function standings(v){
 }
 const cmp=(x,y)=>y.Pts-x.Pts||y.GD-x.GD||y.GF-x.GF||y.AG-x.AG;
 const sg=n=>n>0?'+'+n:n<0?'−'+-n:'0';
-function drawTable(){
- const all=view==='all',r=standings(view),started=r.some(x=>x.P);
+/* Who plays the final, and who has won. The final's score is kept with the pair that played it,
+   so reopening a group game and closing it again brings the same final back. */
+function result(s=S){
+ const o=standings('all',s),f=s.f,done=s.m.every(m=>m.ft);let cand=null,pair=null,on=false,champ=null,second=null,third=null;
+ if(!f.on){if(done&&cmp(o[0],o[1])<0){champ=o[0].i;if(cmp(o[1],o[2])<0){second=o[1].i;third=o[2].i}}return{o,done,cand,pair,on,champ,second,third}}
+ if(done){
+  if(cmp(o[1],o[2])===0){cand=o.filter(x=>cmp(x,o[1])===0).map(x=>x.i);if(cand.includes(f.out))pair=o.map(x=>x.i).filter(i=>i!==f.out)}
+  else pair=[o[0].i,o[1].i];
+  if(pair&&f.p&&pair.every(i=>f.p.includes(i))){pair=f.p;on=f.h!==null}
+  if(on&&f.ft){const hw=f.h!==f.a?f.h>f.a:f.ph>f.pa;champ=pair[hw?0:1];second=pair[hw?1:0];third=3-champ-second}
+ }
+ return{o,done,cand,pair,on,champ,second,third};
+}
+const names=(l,s=S)=>{const n=l.map(i=>pname(i,s));return n.length>2?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n.join(' and ')};
+const finalLine=(s,r)=>{const f=s.f,w=r.champ===r.pair[0];return `${w?f.h:f.a}–${w?f.a:f.h}${f.pen?` (${w?f.ph:f.pa}–${w?f.pa:f.ph} on penalties)`:''}`};
+function tableHTML(v,s,size){
+ const all=v==='all',r=standings(v,s),started=r.some(x=>x.P);
  const cols=[['P','Played'],['W','Won'],['D','Drawn'],['L','Lost'],['GF','Goals for'],['GA','Goals against'],['GD','Goal difference']].concat(all?[['HG','Goals scored at home'],['AG','Goals scored away']]:[],[['Pts','Points']]);
- $('tbl').innerHTML=`<table><thead><tr><th class="pos" scope="col"><span class="sr">Position</span></th><th class="tm" scope="col">Team</th>${cols.map(c=>`<th scope="col"><abbr title="${c[1]}">${c[0]}</abbr></th>`).join('')}</tr></thead><tbody>${
- r.map((x,n)=>`<tr class="${n===0&&started&&cmp(x,r[1])<0?'first':''}"><td class="pos">${n+1}</td><td class="tm"><div>${crest(S.p[x.i].team,pname(x.i),36)}<span><b>${esc(pname(x.i))}</b><small>${esc(tname(x.i))}</small></span></div></td>${cols.map(c=>`<td class="${c[0]==='Pts'?'pts':''}">${c[0]==='GD'?sg(x.GD):x[c[0]]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
- $('key').textContent=all?'HG is goals scored at home, AG is goals scored away. Level on points? GD decides, then GF, then AG.':view==='home'?'Home games only.':'Away games only.';
+ return `<table><thead><tr><th class="pos" scope="col"><span class="sr">Position</span></th><th class="tm" scope="col">Team</th>${cols.map(c=>`<th scope="col"><abbr title="${c[1]}">${c[0]}</abbr></th>`).join('')}</tr></thead><tbody>${
+ r.map((x,n)=>`<tr class="${n===0&&started&&cmp(x,r[1])<0?'first':''}"><td class="pos">${n+1}</td><td class="tm"><div>${crest(s.p[x.i].team,pname(x.i,s),size)}<span><b>${esc(pname(x.i,s))}</b><small>${esc(tname(x.i,s))}</small></span></div></td>${cols.map(c=>`<td class="${c[0]==='Pts'?'pts':''}">${c[0]==='GD'?sg(x.GD):x[c[0]]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+function drawTable(){
+ $('tbl').innerHTML=tableHTML(view,S,36);
+ $('key').textContent=view==='all'?'HG is goals scored at home, AG is goals scored away. Level on points? GD decides, then GF, then AG.'+(S.f.on?' The top two play the final.':''):view==='home'?'Home games only.':'Away games only.';
  document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));
- const o=standings('all'),done=S.m.every(m=>m.ft);let w='';
- if(done){const top=o.filter(x=>cmp(x,o[0])===0);
-  w=top.length===1?`<div class="win">${crest(S.p[o[0].i].team,pname(o[0].i),56)}<div><strong>${esc(pname(o[0].i))} wins the tournament</strong><span>${tname(o[0].i)?esc(tname(o[0].i))+', ':''}${o[0].Pts} points, goal difference ${sg(o[0].GD)}</span></div></div>`
-  :`<div class="win"><div><strong>Dead level at the top</strong><span>${top.map(x=>esc(pname(x.i))).join(' and ')} can't be separated. Time for a decider.</span></div></div>`;}
+ const r=result(),o=r.o;let w='';
+ const box=(i,h,t)=>`<div class="win">${i===null?'':crest(S.p[i].team,pname(i),56)}<div><strong>${h}</strong><span>${t}</span></div></div>`;
+ if(r.champ!==null){const c=r.champ,x=o.find(x=>x.i===c),tm=tname(c)?esc(tname(c))+', ':'';
+  w=box(c,`${esc(pname(c))} wins the tournament`,S.f.on?`${tm}beat ${esc(pname(r.second))} ${finalLine(S,r)} in the final`:`${tm}${x.Pts} points, goal difference ${sg(x.GD)}`)}
+ else if(r.done&&!S.f.on)w=box(null,'Dead level at the top',`${esc(names(o.filter(x=>cmp(x,o[0])===0).map(x=>x.i)))} can't be separated. Time for a decider.`);
+ else if(r.done&&r.pair)w=box(null,`${esc(names(r.pair))} play the final`,'Group games are finished.');
  $('win').innerHTML=w;
 }
 
 /* ---- games ---- */
+const game=k=>k==='F'?S.f:S.m[+k];
+const step=(k,m,s,i,what='goal')=>`<div class="stp"><button data-f="${k}${s}-" data-k="${k}" data-s="${s}" data-d="-1" aria-label="Remove a ${what} from ${esc(pname(i))}" ${m[s]?'':'disabled'}>−</button><button class="add" data-f="${k}${s}+" data-k="${k}" data-s="${s}" data-d="1" aria-label="${what==='goal'?'Goal':'Penalty scored'} for ${esc(pname(i))}">+</button></div>`;
+const side=(i,t,z=52)=>`<div class="side">${crest(S.p[i].team,pname(i),z)}<b>${esc(pname(i))}</b><small>${esc(tname(i))}${tname(i)&&t?'<br>':''}${t}</small></div>`;
+const btn=(k,c,t,x='',f=1)=>`<button class="btn ${x}" ${f?`data-f="${k}x"`:''} data-k="${k}" data-c="${c}">${t}</button>`;
 function drawGames(){
- const act=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null;
  $('games').innerHTML=S.m.map((m,k)=>{const [h,a]=FIX[k],on=m.h!==null,live=on&&!m.ft;
-  const side=(i,t)=>`<div class="side">${crest(S.p[i].team,pname(i),52)}<b>${esc(pname(i))}</b><small>${esc(tname(i))}${tname(i)?'<br>':''}${t}</small></div>`;
-  const step=(s,i)=>`<div class="stp"><button data-f="${k}${s}-" data-k="${k}" data-s="${s}" data-d="-1" aria-label="Remove a goal from ${esc(pname(i))}" ${m[s]?'':'disabled'}>−</button><button class="add" data-f="${k}${s}+" data-k="${k}" data-s="${s}" data-d="1" aria-label="Goal for ${esc(pname(i))}">+</button></div>`;
   return `<article class="g ${live?'live':''}" aria-label="Game ${k+1}"><div class="g-h"><span>Game ${k+1}, ${esc(pname(3-h-a))} sits out</span><span class="st">${m.ft?'Full time':live?'Playing now':'Not played'}</span></div>
   <div class="row">${side(h,'Home')}<div class="sc ${on?'':'no'}">${on?`${m.h}<span>–</span>${m.a}`:'v'}</div>${side(a,'Away')}</div>
-  ${live?`<div class="ct">${step('h',h)}<button class="btn" data-f="${k}x" data-k="${k}" data-c="ft">Full time</button>${step('a',a)}</div>`
-  :`<div class="mid">${m.ft?`<button class="btn" data-f="${k}x" data-k="${k}" data-c="edit">Edit score</button><button class="btn" data-k="${k}" data-c="clear">Clear</button>`:`<button class="btn pri" data-f="${k}x" data-k="${k}" data-c="go">Kick off</button>`}</div>`}</article>`}).join('');
- if(act){let e=$('games').querySelector(`[data-f="${act}"]`);if(!e||e.disabled)e=$('games').querySelector(`[data-f="${act.slice(0,-1)}+"],[data-f="${act[0]}x"]`);if(e)e.focus({preventScroll:true})}
+  ${live?`<div class="ct">${step(k,m,'h',h)}${btn(k,'ft','Full time')}${step(k,m,'a',a)}</div>`
+  :`<div class="mid">${m.ft?btn(k,'edit','Edit score')+btn(k,'clear','Clear','',0):btn(k,'go','Kick off','pri')}</div>`}</article>`}).join('');
 }
-$('games').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=+b.dataset.k,m=S.m[k],c=b.dataset.c;
+function drawFinal(){
+ $('fsec').hidden=!S.f.on;if(!S.f.on){$('final').innerHTML='';return}
+ const r=result(),f=S.f;let h='';
+ if(!r.done){const left=S.m.filter(m=>!m.ft).length,clear=isOn(S)&&cmp(r.o[1],r.o[2])<0;
+  h=`<p class="wait">Opens when all six group games are at full time. ${left} to go.${clear?` As it stands: ${esc(names([r.o[0].i,r.o[1].i]))}.`:''}</p>`}
+ else if(!r.pair)h=`<p class="wait">${esc(names(r.cand))} are completely level, so the table can't pick the finalists. Settle it between you: who misses the final?</p><div class="mid">${r.cand.map(i=>`<button class="btn" data-k="F" data-c="out" data-i="${i}">${esc(pname(i))}</button>`).join('')}</div>`;
+ else{const [a,b]=r.pair,on=r.on,live=on&&!f.ft,pen=on&&f.pen;
+  h=`<div class="g-h"><span>1st v 2nd, neutral ground</span><span class="st">${on&&f.ft?'Full time':pen?'Penalties':live?'Playing now':'Not played'}</span></div>
+  <div class="row">${side(a,'',72)}<div class="sc ${on?'':'no'}">${on?`${f.h}<span>–</span>${f.a}`:'v'}</div>${side(b,'',72)}</div>
+  ${pen?`<p class="pens">Penalties: ${f.ph}–${f.pa}</p>`:''}
+  ${!on?`<div class="mid">${btn('F','go','Kick off the final','pri')}${r.cand?btn('F','unout','Change finalists','',0):''}</div>`
+  :f.ft?`<div class="mid">${btn('F','edit','Edit score')}${btn('F','clear','Clear','',0)}</div>`
+  :pen?`<div class="ct">${step('F',f,'ph',a,'penalty')}<button class="btn" data-f="Fx" data-k="F" data-c="ft" ${f.ph===f.pa?'disabled':''}>Finish</button>${step('F',f,'pa',b,'penalty')}</div><div class="mid">${btn('F','back','Back to the match','',0)}</div>`
+  :`<div class="ct">${step('F',f,'h',a)}${btn('F','ft',f.h===f.a?'Penalties':'Full time')}${step('F',f,'a',b)}</div>`}`}
+ $('final').innerHTML=`<article class="g ${r.on&&!f.ft?'live':''}" aria-label="Final">${h}</article>`;
+}
+function onGame(e){const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,m=game(k),c=b.dataset.c,F=k==='F';
  if(b.dataset.s)m[b.dataset.s]=Math.min(99,Math.max(0,m[b.dataset.s]+ +b.dataset.d));
- else if(c==='go'){m.h=0;m.a=0;m.ft=false}
- else if(c==='ft')m.ft=true;
+ else if(c==='go'){if(F){m.p=result().pair.slice();m.pen=false;m.ph=m.pa=0}else if(!S.date){S.date=today();syncSet()}m.h=0;m.a=0;m.ft=false}
+ else if(c==='ft'){if(F&&m.h===m.a&&!m.pen){m.pen=true;m.ph=m.pa=0}else m.ft=true}
+ else if(c==='back')m.pen=false;
  else if(c==='edit')m.ft=false;
- else if(c==='clear'){m.h=m.a=null;m.ft=false}
+ else if(c==='clear'){m.h=m.a=null;m.ft=false;if(F){m.pen=false;m.p=null}}
+ else if(c==='out')m.out=+b.dataset.i;
+ else if(c==='unout')m.out=null;
  refresh();
- if(m.h!==null)$('say').textContent=`${pname(FIX[k][0])} ${m.h}, ${pname(FIX[k][1])} ${m.a}`;
-};
-const refresh=()=>{save();drawTable();drawGames()};
+ if(m.h!==null){const [h,a]=F?m.p:FIX[k];$('say').textContent=`${pname(h)} ${m.h}, ${pname(a)} ${m.a}${F&&m.pen?`, penalties ${m.ph} to ${m.pa}`:''}`}
+}
+$('games').onclick=$('final').onclick=onGame;
+function refresh(){
+ const act=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.f:null;
+ save();drawTable();drawGames();drawFinal();drawSaved();
+ if(act){let e=document.querySelector(`[data-f="${act}"]`);if(!e||e.disabled)e=document.querySelector(`[data-f="${act.slice(0,-1)}+"],[data-f="${act[0]}x"]`);if(e)e.focus({preventScroll:true})}
+}
+
+/* ---- settings ---- */
+const syncSet=()=>{$('tn').value=S.name;$('td').value=S.date;$('fo').checked=S.f.on};
+$('tn').oninput=()=>{S.name=$('tn').value;refresh()};
+$('td').onchange=()=>{S.date=$('td').value;refresh()};
+$('fo').onchange=()=>{S.f.on=$('fo').checked;refresh()};
 $('seg').onclick=e=>{if(e.target.dataset.v){view=e.target.dataset.v;drawTable()}};
 
 /* ---- team search ---- */
@@ -263,15 +416,78 @@ const syncs=[0,1,2].map(i=>{
  list.onclick=e=>{const o=e.target.closest('.opt');if(o){pick(opts[+o.dataset.n]);inp.blur()}};
  sync();return sync;});
 
+/* ---- saved tournaments ---- */
+const status=s=>{const r=result(s);if(r.champ!==null)return `Winner: ${pname(r.champ,s)}${s.f.on?`, final ${finalLine(s,r)} v ${pname(r.second,s)}`:''}`;
+ const n=s.m.filter(m=>m.ft).length;return r.done?(s.f.on?'Final to play':'Level at the top'):`${n} of 6 group games played`};
+function drawSaved(){
+ const l=saved().sort((a,b)=>(b.s.date||'').localeCompare(a.s.date||'')||b.u-a.u),cur=S.id&&l.some(e=>e.id===S.id);
+ $('keep').textContent=cur?'Saved':'Save tournament';$('keep').disabled=!!cur;
+ $('khint').textContent=cur?'This tournament is saved. Any changes you make to it are saved too.':'';
+ $('bk').disabled=!l.length&&!isOn(S);
+ $('saved').innerHTML=l.length?`<ul class="saved">${l.map(e=>{const s=clean(e.s),d=esc(e.id);
+  return `<li><div><b>${esc(title(s))}</b><small>${esc([nice(s.date),status(s),e.id===S.id?'open now':''].filter(Boolean).join(' · '))}</small></div><div class="acts">${
+  dropping===e.id?`<button class="btn warn" data-a="yes" data-id="${d}">Delete for good</button><button class="btn" data-a="no" data-id="${d}">Cancel</button>`
+  :`${e.id===S.id?'':`<button class="btn" data-a="open" data-id="${d}">Open</button>`}<button class="btn" data-a="print" data-id="${d}">Print</button><button class="btn" data-a="del" data-id="${d}">Delete</button>`}</div></li>`}).join('')}</ul>`
+ :'<p class="hint">Nothing saved yet. You can save a tournament at any point, finished or not.</p>';
+}
+function keep(){
+ const l=saved();if(S.id&&l.some(e=>e.id===S.id))return true;
+ if(!S.date)S.date=today();S.id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ l.push({id:S.id,u:Date.now(),s:JSON.parse(JSON.stringify(S))});
+ if(setSaved(l))return true;S.id=null;return false;
+}
+const noRoom="This browser wouldn't save it. Private browsing or full storage can cause that. Use Print or Copy results to keep a record.";
+const all=()=>{syncs.forEach(f=>f());syncSet();refresh()};
+$('keep').onclick=()=>{const ok=keep();all();if(!ok)$('khint').textContent=noRoom};
+$('saved').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,a=b.dataset.a,x=saved().find(e=>e.id===id);
+ dropping=a==='del'?id:null;
+ if(a==='print'&&x)printSheet(clean(x.s));
+ if(a==='yes'){setSaved(saved().filter(e=>e.id!==id));if(S.id===id)S.id=null}
+ if(a==='open'&&x){if(isOn(S)&&!keep()){$('khint').textContent=noRoom;return}S=clean(x.s);S.id=id;all();scrollTo({top:0});return}
+ refresh()};
+$('bk').onclick=()=>{if(isOn(S)&&!keep()){$('khint').textContent=noRoom;return}all();
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'fc27',saved:saved()})],{type:'application/json'}));
+ a.download='FC27-backup-'+today()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+$('ld').onclick=()=>$('lf').click();
+$('lf').onchange=async()=>{const file=$('lf').files[0];$('lf').value='';if(!file)return;let msg;
+ try{const d=JSON.parse(await file.text());if(!d||d.app!=='fc27'||!Array.isArray(d.saved))throw 0;
+  const l=saved();let n=0;d.saved.forEach(e=>{const s=e&&typeof e.id==='string'&&clean(e.s);if(!s)return;const id=e.id.slice(0,40),u=Number(e.u)||0,old=l.find(x=>x.id===id);s.id=id;
+   if(!old){l.push({id,u,s});n++}else if(u>old.u){old.u=u;old.s=s;n++;if(S.id===id)S=clean(s)}});
+  msg=!setSaved(l)?noRoom:n?`${n} tournament${n===1?'':'s'} loaded from the backup.`:'Everything in that backup is already here.'}
+ catch(e){msg="That file isn't an FC 27 backup."}
+ all();$('khint').textContent=msg;$('khint').scrollIntoView({block:'center'})};
+
+/* ---- print: one US Legal page ---- */
+function sheet(s){
+ const r=result(s),f=s.f,n=v=>`<i class="n" style="font-style:normal">${v===null?'':v}</i>`;
+ const sd=(i,t,z)=>i===null?`<div><b>${t}</b></div>`:`<div>${crest(s.p[i].team,pname(i,s),z)}<b>${esc(pname(i,s))}</b><small>${esc(tname(i,s))}</small></div>`;
+ const pl=(i,t,z)=>`<section>${i===null?'':crest(s.p[i].team,pname(i,s),z)}<div><small>${t}</small><b>${i===null?'&nbsp;':esc(pname(i,s))}</b>${i===null?'':`<small>${esc(tname(i,s))}</small>`}</div></section>`;
+ const pr=r.pair||[null,null];
+ return `<div class="bx hd"><h1>${esc(title(s))}</h1><p><b>${s.date?esc(nice(s.date)):'Date: ____________'}</b><br>${esc([0,1,2].map(i=>pname(i,s)).join(', '))}</p></div>
+ <div class="bx gm"><h3>Group matches</h3><div class="gg">${s.m.map((m,k)=>{const [h,a]=FIX[k];return `<div class="mt"><header><span>Game ${k+1}</span><span>${m.ft?'Full time':m.h!==null?'In progress':'Not played'}</span></header><div class="vs">${sd(h,'',44)}<p>${n(m.h)}<span>–</span>${n(m.a)}</p>${sd(a,'',44)}</div></div>`}).join('')}</div><p class="ky">Home team on the left, away team on the right.</p></div>
+ <div class="bx"><h3>Points table</h3><div class="tbl">${tableHTML('all',s,34)}</div><p class="ky">HG: goals scored at home. AG: goals scored away. Level on points is settled by GD, then GF, then AG.</p></div>
+ ${f.on?`<div class="bx fl"><h3>Final</h3><div class="vs">${sd(pr[0],'1st in the table',76)}<p>${n(r.on?f.h:null)}<span>–</span>${n(r.on?f.a:null)}</p>${sd(pr[1],'2nd in the table',76)}</div>${r.on&&f.pen?`<p class="pn">Penalties: ${f.ph}–${f.pa}</p>`:''}</div>`:''}
+ <div class="bx ch"><h3>Result</h3><div>${pl(r.champ,'Winner',84)}${pl(r.second,'Second',44)}${pl(r.third,'Third',44)}</div></div>`;
+}
+let printing=null;const pageTitle=document.title;
+const fill=()=>{const s=printing||S;$('sheet').innerHTML=sheet(s);document.title=(title(s)+(s.date?' '+s.date:'')).replace(/[\\/:*?"<>|]+/g,' ')};
+async function printSheet(s){printing=s;fill();
+ const wait=[...$('sheet').querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}));
+ await Promise.race([Promise.all(wait),new Promise(r=>setTimeout(r,3000))]);window.print()}
+addEventListener('beforeprint',()=>{if(!printing)fill()});
+addEventListener('afterprint',()=>{printing=null;document.title=pageTitle});
+$('print').onclick=()=>printSheet(S);
+
 /* ---- copy and reset ---- */
 $('copy').onclick=async()=>{
- const g=S.m.map((m,k)=>m.h===null?null:`${pname(FIX[k][0])} ${m.h}–${m.a} ${pname(FIX[k][1])}${m.ft?'':' (playing)'}`).filter(Boolean);
- const t='FC 27 Tournament\n\n'+standings('all').map((x,n)=>`${n+1}. ${pname(x.i)}${tname(x.i)?' ('+tname(x.i)+')':''}: ${x.Pts} pts, GD ${sg(x.GD)}, HG ${x.HG}, AG ${x.AG}`).join('\n')+(g.length?'\n\n'+g.join('\n'):'');
+ const r=result(),f=S.f;const g=S.m.map((m,k)=>m.h===null?null:`${pname(FIX[k][0])} ${m.h}–${m.a} ${pname(FIX[k][1])}${m.ft?'':' (playing)'}`).filter(Boolean);
+ const t=title()+(S.date?'\n'+nice(S.date):'')+'\n\n'+standings('all').map((x,n)=>`${n+1}. ${pname(x.i)}${tname(x.i)?' ('+tname(x.i)+')':''}: ${x.Pts} pts, GD ${sg(x.GD)}, HG ${x.HG}, AG ${x.AG}`).join('\n')+(g.length?'\n\n'+g.join('\n'):'')+(r.on?`\n\nFinal: ${pname(r.pair[0])} ${f.h}–${f.a} ${pname(r.pair[1])}${f.pen?` (${f.ph}–${f.pa} on penalties)`:''}${f.ft?'':' (playing)'}`:'')+(r.champ!==null?`\n\nWinner: ${pname(r.champ)}`:'');
  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(_){}a.remove()}
  $('copy').textContent=ok?'Copied':'Couldn’t copy';setTimeout(()=>$('copy').textContent='Copy results',1600)};
-function drawReset(){$('rs').innerHTML=asking?'<button class="btn warn" data-r="s">Clear all scores</button> <button class="btn warn" data-r="a">Clear scores and teams</button> <button class="btn" data-r="n">Cancel</button>':'<button class="btn" data-r="q">Start again</button>'}
-$('rs').onclick=e=>{const r=e.target.dataset.r;if(!r)return;asking=r==='q';if(r==='s')S.m=fresh().m;if(r==='a')S=fresh();drawReset();if(r==='s'||r==='a'){syncs.forEach(f=>f());refresh();scrollTo({top:0})}};
-drawReset();refresh();
+function drawReset(){$('rs').innerHTML=asking?`${isOn(S)?'<button class="btn pri" data-r="k">Save this one and start new</button>':''}<button class="btn warn" data-r="s">Clear scores</button><button class="btn warn" data-r="a">Clear scores and teams</button><button class="btn" data-r="n">Cancel</button>`:'<button class="btn" data-r="q">Start again</button>'}
+$('rs').onclick=e=>{const r=e.target.dataset.r;if(!r)return;if(r==='k'&&!keep()){$('khint').textContent=noRoom;return}
+ asking=r==='q';if(r==='s'||r==='k'||r==='a'){const n=fresh();n.f.on=S.f.on;if(r!=='a')n.p=S.p;S=n;all();scrollTo({top:0})}drawReset()};
+syncSet();drawReset();refresh();
 </script>
 </body>
 </html>
