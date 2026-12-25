@@ -142,7 +142,7 @@
                 </a>
                 <a class="tool" href="https://musamannan.com/Mos2/">
                   <span class="tool-name">Raman Calibration Tool</span>
-                  <span class="tool-desc">Calibrates Raman spectra for MoS<sub>2</sub> samples, built from the work in my CVD line.</span>
+                  <span class="tool-desc">Calibrates MoS<sub>2</sub> Raman spectra to the Si peak and sorts each spot by layer count.</span>
                   <span class="tool-url">musamannan.com/Mos2</span>
                 </a>
                 <a class="tool" href="https://aagebangladesh.org/PAA/">
@@ -152,12 +152,12 @@
                 </a>
                 <a class="tool" href="https://aagebangladesh.org/spell/">
                   <span class="tool-name">Illuminati Bangla Spell Checker</span>
-                  <span class="tool-desc">A spell checker built on 13 years of writing and publishing books in Bangla. Free for everyone.</span>
+                  <span class="tool-desc">A free Bangla spell checker that runs offline in the browser.</span>
                   <span class="tool-url">aagebangladesh.org/spell</span>
                 </a>
                 <a class="tool" href="https://kpimon.com/rapemap/">
                   <span class="tool-name">Rape Map</span>
-                  <span class="tool-desc">A map and running record of child rape cases in Bangladeshi madrasas, so more people can see how widespread and horrifying this is, and push to stop it.</span>
+                  <span class="tool-desc">A map and running record of child rape cases in Bangladeshi madrasas.</span>
                   <span class="tool-url">kpimon.com/rapemap</span>
                 </a>
               </div>
@@ -227,7 +227,7 @@
           </li>
           <li class="role">
             <button class="role-btn" type="button" aria-expanded="false" aria-controls="role-6">World&#39;s Best Bangla Spell Checker<span class="role-plus" aria-hidden="true"></span></button>
-            <div class="role-pop" id="role-6" role="region" aria-label="World&#39;s Best Bangla Spell Checker"><p>A free Bangla spell checker that works offline in the browser, for anyone who writes in Bengali. Try it at <a href="https://aagebangladesh.org/spell">aagebangladesh.org/spell</a>.</p></div>
+            <div class="role-pop" id="role-6" role="region" aria-label="World&#39;s Best Bangla Spell Checker"><p>A free Bangla spell checker that runs offline in the browser: <a href="https://aagebangladesh.org/spell">aagebangladesh.org/spell</a>.</p></div>
           </li>
           <li class="role">
             <button class="role-btn" type="button" aria-expanded="false" aria-controls="role-7">Crime Novelist, 26 Books<span class="role-plus" aria-hidden="true"></span></button>
@@ -288,8 +288,7 @@
       <p>
         Specified, assembled and commissioned a dual-zone CVD line with hydrogen generation and in-line Raman,
         then ran 139 MoS<sub>2</sub> growths on SiO<sub>2</sub>/Si from MoO<sub>3</sub> and elemental sulfur.
-        Measured the axial thermal gradient at roughly 37 &deg;C per centimeter, which is the reason published
-        recipes so often refuse to transfer.
+        Measured the axial thermal gradient at roughly 37 &deg;C per centimeter.
       </p>
       <div class="tags"><span class="tag">CVD</span><span class="tag">MoS&#8322;</span><span class="tag">Raman</span><span class="tag">High vacuum</span></div>
     </article>
@@ -297,7 +296,7 @@
       <span class="card-num">03</span>
       <h3>Machine learning for process and materials</h3>
       <p>
-        Random Forest and XGBoost trained on physically referenced inputs rather than controller set-points. The
+        Random Forest and XGBoost trained on measured substrate temperatures and other physical inputs. The
         MoS<sub>2</sub> growth classifier reached 89.3 percent accuracy with complete recall on growth-positive
         conditions, and ranked calibrated substrate temperature as the most informative variable of the set.
       </p>
@@ -330,8 +329,7 @@
       <h3>The Huxley&ndash;Imon Classification</h3>
       <p>
         A model that places every human being through three lenses: how a position on God was reached
-        (method), what the person calls themself (identity) and how often they need God (need). It grew out of
-        open debates among freethinkers in the region, who pressed for the theory to be written down. Preprint:
+        (method), what the person calls themself (identity) and how often they need God (need). Preprint:
         <a href="https://doi.org/10.5281/zenodo.24575565">doi.org/10.5281/zenodo.24575565</a>, awaiting journal
         publication. See it in action: <a href="/huxley-imon/">Huxley-Imon Model in 2 minutes</a>.
       </p>
@@ -343,11 +341,10 @@
 <section id="work" class="wrap">
   <p class="kicker">Selected work</p>
   <h2 class="section-title">Projects</h2>
-  <p class="section-lede">Ordered by how recently the work was published or completed.</p>
   <div class="grid grid-2">
     <article class="card reveal">
       <h3>Zero-shot transfer of MoS<sub>2</sub> growth conditions between reactors</h3>
-      <p>CVD recipes for monolayer MoS<sub>2</sub> almost never transfer between furnaces, and the usual reason is that the controller set-point is not the temperature the substrate sees. I measured the axial gradient through the growth zone at roughly 37 &deg;C per centimeter, which means a one-centimeter shift in boat position moves the local temperature by more than the entire useful growth window. Across 139 growths I logged a calibrated substrate temperature instead of a set-point, trained a Random Forest on those inputs to 89.3 percent held-out accuracy with complete recall on growth-positive conditions, then applied it to a geometrically different single-zone reactor. It produced MoS<sub>2</sub> in the first trials with no further iteration.</p>
+      <p>CVD recipes for monolayer MoS<sub>2</sub> almost never transfer between furnaces, and the usual reason is that the controller set-point is not the temperature the substrate sees. I measured the axial gradient through the growth zone at roughly 37 &deg;C per centimeter, which means a one-centimeter shift in boat position moves the local temperature by more than the entire useful growth window. Across 139 growths I logged the calibrated substrate temperature, trained a Random Forest on those inputs to 89.3 percent held-out accuracy with complete recall on growth-positive conditions, then applied it to a geometrically different single-zone reactor. It produced MoS<sub>2</sub> in the first trials with no further iteration.</p>
       <div class="tags"><span class="tag">Random Forest</span><span class="tag">MoS&#8322;</span><span class="tag">Thermal calibration</span><span class="tag">139 growths</span></div>
       <p style="margin-top:14px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;color:var(--faint)">Advanced Materials, under review</p>
     </article>
@@ -361,7 +358,7 @@
 
     <article class="card reveal">
       <h3>Urea-SCR with air preheating for diesel NOx reduction</h3>
-      <p>A four-stroke single-cylinder water-cooled diesel engine fitted with a mechanical urea injection system, a platinum-rhodium catalyst, and an air preheater driven by exhaust gas heat. Tested across engine speeds and loads, the combined system cut NOx by up to 55 percent at low load and CO by 19 percent, improved brake thermal efficiency and reduced brake-specific fuel consumption with no significant backpressure. Noise fell 21 to 27 percent, which was not the objective but turned out to matter.</p>
+      <p>A four-stroke single-cylinder water-cooled diesel engine fitted with a mechanical urea injection system, a platinum-rhodium catalyst, and an air preheater driven by exhaust gas heat. Tested across engine speeds and loads, the combined system cut NOx by up to 55 percent at low load and CO by 19 percent, improved brake thermal efficiency and reduced brake-specific fuel consumption with no significant backpressure. Noise fell 21 to 27 percent.</p>
       <div class="tags"><span class="tag">Urea-SCR</span><span class="tag">Emissions</span><span class="tag">Pt-Rh catalyst</span><span class="tag">Engine testing</span></div>
       <p style="margin-top:14px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;color:var(--faint)">Heliyon 11(1), e42399, 2025</p>
     </article>
@@ -389,7 +386,7 @@
 
     <article class="card reveal">
       <h3>Machine gun barrel thermal and stress failure analysis</h3>
-      <p>WWII machine guns firing up to 1,200 rounds per minute built heat faster than the barrel could shed it, which is why crews carried spares. I calculated the firing pressure analytically at roughly 130.54 MPa, then ran transient heat transfer and von Mises stress analysis in Abaqus with plasticity derived from converted true stress-strain data. AISI 4140, AK Steel 316L and ASTM A656 Grade 7 were compared; 4140 showed the lowest peak von Mises stress, and the steepest thermal gradients sat near the breach after 15 seconds of sustained fire.</p>
+      <p>WWII machine guns firing up to 1,200 rounds per minute built heat faster than the barrel could shed it. I calculated the firing pressure analytically at roughly 130.54 MPa, then ran transient heat transfer and von Mises stress analysis in Abaqus with plasticity derived from converted true stress-strain data. AISI 4140, AK Steel 316L and ASTM A656 Grade 7 were compared; 4140 showed the lowest peak von Mises stress, and the steepest thermal gradients sat near the breach after 15 seconds of sustained fire.</p>
       <div class="tags"><span class="tag">Transient thermal</span><span class="tag">von Mises</span><span class="tag">Material selection</span></div>
       <p style="margin-top:14px;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.06em;color:var(--faint)">Abaqus FEA</p>
     </article>
@@ -408,7 +405,7 @@
     <p class="kicker">Contact</p>
     <h2 class="section-title">Get in touch</h2>
     <p class="section-lede" style="margin-bottom:0">
-      Email reaches me fastest. I am based in Dallas and open to relocating for the right role.
+      Email is the fastest way to reach me. Based in Dallas, open to relocating.
     </p>
     <ul class="contact-list">
       <li><dfn>Email</dfn> <a href="mailto:musa314@utdallas.edu">musa314@utdallas.edu</a></li>
@@ -432,10 +429,8 @@
       <p class="kicker">Authorship</p>
         <h2 class="section-title">I am also the author of 26 books, published in two countries</h2>
         <p class="section-lede">
-          Novelist and screenwriter, writing crime fiction in Bangla as Kishor Pasha Imon. Twenty-six books
-          across Bangladesh and India, written alongside the engineering. Keeping a publishing deadline every
-          year is where I learned to finish things, and to make a complicated argument land for a reader who did
-          not come in already convinced.
+          Crime fiction in Bangla, written as Kishor Pasha Imon and published in Bangladesh and India. I also
+          write screenplays.
         </p>
       <ul class="author-stats">
         <li><b>26</b><span>Books published</span></li>

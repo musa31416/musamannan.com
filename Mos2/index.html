@@ -151,8 +151,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
       <div class="eyebrow">Leem Lab &middot; UT Dallas &middot; MoS&#8322; Raman</div>
       <h1>Raman Si Calibrator</h1>
       <p class="lede">Drop raw Raman TXT exports. Every spectrum is shifted so its Si peak sits at the reference, then E&sup1;&#8322;g, A&#8321;g and the peak difference are measured. You get a formatted Excel workbook and a ZIP of plots.</p>
-      <p class="lede" style="margin-top:10px;color:#ffffff;font-weight:600">Free for any researcher in the world who works with a Raman spectroscope. No account, no fee.</p>
-      <div class="pill">Free to use. Processed in your browser.</div>
+      <div class="pill">Free. No account. Runs in your browser.</div>
     </div>
     <canvas class="trace" id="trace" width="560" height="260" aria-label="Sketch of a Si peak at 520.7 per centimeter"></canvas>
   </div>
@@ -189,7 +188,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
   <section class="card" aria-labelledby="out-h">
     <h2 id="out-h">Results</h2>
     <p class="sub" id="out-sub">Click a row to see that spectrum's plot. Tick the boxes to stack several spectra for comparison.</p>
-    <div class="banner" id="banner"><b>Example</b><span>These are three synthetic spectra so you can see the output. Drop your own files above to replace them.</span></div>
+    <div class="banner" id="banner"><b>Example</b><span>Three synthetic spectra. Drop your own files to replace them.</span></div>
     <div class="stats">
       <div class="stat"><div class="k">Files</div><div class="v" id="sFiles">0</div></div>
       <div class="stat"><div class="k">Spectra</div><div class="v" id="sSpec">0</div></div>
@@ -236,7 +235,7 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
       <div><h3>Accuracy</h3><p>A spectrum counts as MoS&#8322; when A&#8321;g is more than 6 times the noise. On coarse 600 gr/mm scans the difference is good to about &plusmn;0.5 cm&#8315;&sup1;. Values within 0.3 of a class boundary are borderline.</p></div>
     </div>
   </section>
-  <footer>Leem Lab, Department of Mechanical Engineering, The University of Texas at Dallas. Free for any researcher in the world working with a Raman spectroscope. Built by <a href="/">Musa Ibne Mannan</a>.</footer>
+  <footer>Leem Lab, Department of Mechanical Engineering, The University of Texas at Dallas. Built by <a href="/">Musa Ibne Mannan</a>.</footer>
 </main>
 
 <script src="js/vendor/exceljs.min.js"></script>
