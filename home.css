@@ -62,6 +62,12 @@ body { font-size: 15.5px; font-feature-settings: "cv11", "ss01", "ss03"; }
   margin-bottom: 26px;
 }
 .hero .kicker::after { display: none; }
+.kick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 26px; }
+.kick-row .kicker { margin-bottom: 0 !important; }
+.life-btn { display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px; background: #1e3a5f; color: #fff; font-size: .78rem; font-weight: 600; text-decoration: none; border: 1px solid #1e3a5f; transition: background .2s, transform .2s; }
+.life-btn::after { content: "\2192"; margin-left: 7px; transition: transform .2s; }
+.life-btn:hover { background: #0f2440; transform: translateY(-1px); }
+.life-btn:hover::after { transform: translateX(3px); }
 
 .hero h1 {
   font-size: clamp(2.6rem, 7.4vw, 4.6rem);
@@ -550,10 +556,10 @@ body { font-size: 14.5px; line-height: 1.6; }
 @media (max-width: 780px) {
   .hero-grid { display: flex; flex-direction: column; gap: 0; align-items: stretch; }
   .hero-grid > div { display: contents; }
-  .hero-grid .kicker, .hero-grid h1, .hero-grid .hero-lede { order: 1; }
+  .hero-grid .kick-row, .hero-grid h1, .hero-grid .hero-lede { order: 1; }
   .hero-photo { order: 2; margin: 6px 0 26px; align-self: center; }
   .hero-grid .roles, .hero-grid .cta-row, .hero-grid .meta-row { order: 3; }
-  .hero .kicker { align-self: flex-start; }
+  .hero .kick-row { align-self: flex-start; }
 }
 
 /* ---------- Today on the schedule (one-line widget) --------------------- */
@@ -579,3 +585,5 @@ body { font-size: 14.5px; line-height: 1.6; }
 .kp-now-wrap.kp-top + .hero { padding-top: 18px; }
 
 .kp-tz { font-size: 10px; opacity: .7; margin-left: 4px; letter-spacing: .03em; }
+
+@media print { .life-btn { display: none; } }
