@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer | Musa Ibne Mannan</title>
+<meta name="description" content="Windows and web software by Musa Ibne Mannan.">
+<link rel="canonical" href="https://musamannan.com/developer/">
+<meta property="og:title" content="Developer | Musa Ibne Mannan">
+<meta property="og:description" content="Windows and web software by Musa Ibne Mannan.">
+<meta property="og:url" content="https://musamannan.com/developer/">
+<meta property="og:image" content="https://musamannan.com/img/musa-cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0f2440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+:root { --navy: #0f2440; --navy-2: #1e3a5f; --sky: #8fb8e6; --win: #1d4f82; --web: #0f766e; --ext: #9a4a0b; }
+body { background: var(--bg); }
+.nav { background: rgba(248, 249, 251, .85); }
+.nav-links > a { border-radius: 6px; padding: 7px 14px; font-weight: 600; color: #1d4f82; background: #e6f0fa; border: 1px solid #c9dcf0; }
+.nav-links > a[aria-current] { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
+
+.dev-hero { background: radial-gradient(1200px 400px at 85% -10%, rgba(143, 184, 230, .25), transparent 60%), linear-gradient(160deg, #0f2440 0%, #152a45 55%, #1e3a5f 100%); color: #e8f0fa; padding: 64px 0 56px; }
+.dev-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: center; }
+.dev-hero .kicker { color: var(--sky); border-color: rgba(143, 184, 230, .35); background: rgba(143, 184, 230, .08); }
+.dev-hero h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.2rem); line-height: 1.08; margin: 14px 0 14px; letter-spacing: -.02em; }
+.dev-hero p { color: #c3d3e6; font-size: 1.08rem; max-width: 34ch; margin: 0; }
+.term { background: #0a1729; border: 1px solid rgba(143, 184, 230, .22); border-radius: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); font-family: var(--mono); font-size: .86rem; overflow: hidden; }
+.term-bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid rgba(143, 184, 230, .15); }
+.term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #34465e; }
+.term-bar i:nth-child(1) { background: #ff5f56; } .term-bar i:nth-child(2) { background: #ffbd2e; } .term-bar i:nth-child(3) { background: #27c93f; }
+.term pre { margin: 0; padding: 16px 18px 18px; color: #c3d3e6; line-height: 1.75; white-space: pre-wrap; }
+.term .p { color: #5fd3a5; } .term .c { color: #8fb8e6; } .term .n { color: #fff; font-weight: 600; }
+.term .cur { display: inline-block; width: .55em; height: 1em; background: #8fb8e6; vertical-align: -2px; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 6px; }
+.filters button { font: inherit; font-size: .86rem; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-hi); background: var(--card); color: var(--dim); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--navy-2); border-color: var(--navy-2); color: #fff; }
+
+.group { margin: 30px 0 8px; display: flex; align-items: baseline; gap: 12px; }
+.group h2 { font-size: 1.15rem; margin: 0; }
+.group span { font-family: var(--mono); font-size: .78rem; color: var(--faint); }
+.apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.app { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px 20px 18px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; text-decoration: none; color: var(--text); box-shadow: var(--shadow-sm); transition: transform .18s, box-shadow .18s, border-color .18s; }
+.app:hover, .app:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--border-hi); outline: none; }
+.app-top { display: flex; align-items: center; gap: 12px; }
+.glyph { flex: none; width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; font-weight: 700; font-size: .95rem; color: #fff; letter-spacing: -.02em; }
+.app[data-kind="win"] .glyph { background: linear-gradient(135deg, #3b6ea5, #1d4f82); }
+.app[data-kind="web"] .glyph { background: linear-gradient(135deg, #14a090, #0f766e); }
+.app[data-kind="ext"] .glyph { background: linear-gradient(135deg, #c96a1d, #9a4a0b); }
+.app h3 { margin: 0; font-size: 1.02rem; line-height: 1.3; }
+.chip { display: inline-block; margin-top: 3px; font-family: var(--mono); font-size: .7rem; font-weight: 600; letter-spacing: .02em; padding: 2px 8px; border-radius: 999px; }
+.app[data-kind="win"] .chip { color: var(--win); background: #e6f0fa; }
+.app[data-kind="web"] .chip { color: var(--web); background: #e2f5f2; }
+.app[data-kind="ext"] .chip { color: var(--ext); background: #fbeee2; }
+.app p { margin: 0; color: var(--dim); font-size: .93rem; line-height: 1.55; flex: 1; }
+.app .url { font-family: var(--mono); font-size: .76rem; color: var(--faint); display: flex; justify-content: space-between; gap: 8px; }
+.app .url b { color: var(--navy-2); font-weight: 600; transition: transform .18s; }
+.app:hover .url b { transform: translateX(3px); }
+.new { font-family: var(--mono); font-size: .66rem; font-weight: 700; color: #15803d; background: #e3f5e9; padding: 2px 7px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+.app[hidden], .group[hidden] { display: none; }
+.foot { margin: 48px 0 40px; padding-top: 20px; border-top: 1px solid var(--border); color: var(--faint); font-size: .88rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+.foot a { color: var(--accent); }
+
+@media (max-width: 900px) { .apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dev-hero .wrap { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .apps { grid-template-columns: 1fr; } .dev-hero { padding: 44px 0 40px; } }
+@media (prefers-reduced-motion: reduce) { .app, .app .url b { transition: none; } .term .cur { animation: none; } }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="mark" href="/"><img class="mark-badge" src="/img/avatar.jpg" alt="" width="32" height="32"> Musa Ibne Mannan</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/developer/" aria-current="page">Developer</a>
+      <a href="/resume/">Résumé</a>
+    </div>
+  </div>
+</nav>
+
+<header class="dev-hero">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Developer portfolio</p>
+      <h1>Software I built.</h1>
+      <p>Windows apps and web apps. All free.</p>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i></div>
+<pre><span class="p">musa@dallas</span>:<span class="c">~</span>$ ls software/
+<span class="n">windows/</span>  6 apps
+<span class="n">web/</span>      7 apps
+<span class="p">musa@dallas</span>:<span class="c">~</span>$ <span class="cur"></span></pre>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="filters" role="group" aria-label="Filter">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="win" aria-pressed="false">Windows</button>
+    <button type="button" data-f="web" aria-pressed="false">Web</button>
+  </div>
+
+  <div class="group" data-g="win"><h2>Windows</h2><span>Windows 10 and 11</span></div>
+  <div class="apps" data-g="win">
+    <a class="app" data-kind="win" href="https://aagebangladesh.org/texthighlighter/">
+      <div class="app-top"><span class="glyph">TH</span><div><h3>Illuminati Text Highlighter<span class="new">NEW</span></h3><span class="chip">Windows</span></div></div>
+      <p>Turns PDFs and web pages into highlight videos. Select text, press Record.</p>
+      <span class="url">aagebangladesh.org/texthighlighter <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="win" href="https://aagebangladesh.org/junkcleaner/">
+      <div class="app-top"><span class="glyph">JC</span><div><h3>Illuminati Junk Cleaner<span class="new">NEW</span></h3><span class="chip">Windows</span></div></div>
+      <p>Finds and clears junk files. Shrinks large videos.</p>
+      <span class="url">aagebangladesh.org/junkcleaner <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="win" href="https://aagebangladesh.org/promotions/">
+      <div class="app-top"><span class="glyph">PR</span><div><h3>Illuminati Promotions<span class="new">NEW</span></h3><span class="chip">Windows</span></div></div>
+      <p>Book promo videos from a cover image and a few lines of text.</p>
+      <span class="url">aagebangladesh.org/promotions <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="win" href="https://aagebangladesh.org/lyricsvideo/">
+      <div class="app-top"><span class="glyph">LV</span><div><h3>Illuminati Lyrics Video Maker</h3><span class="chip">Windows</span></div></div>
+      <p>Song plus lyrics in, lyric video out. Word timing, visualizers, up to 4K.</p>
+      <span class="url">aagebangladesh.org/lyricsvideo <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="win" href="https://aagebangladesh.org/avrotobijoy/">
+      <div class="app-top"><span class="glyph">AB</span><div><h3>Avro to Bijoy Converter</h3><span class="chip">Windows</span></div></div>
+      <p>Converts Bangla Word files between Unicode and Bijoy (SutonnyMJ). Keeps formatting. Works offline.</p>
+      <span class="url">aagebangladesh.org/avrotobijoy <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="win" href="https://aagebangladesh.org/avroremote/">
+      <div class="app-top"><span class="glyph">AR</span><div><h3>Avro Remote Patch</h3><span class="chip">Windows</span></div></div>
+      <p>Avro Keyboard types Bangla over RustDesk, Chrome Remote Desktop and other remote tools.</p>
+      <span class="url">aagebangladesh.org/avroremote <b>&rarr;</b></span>
+    </a>
+  </div>
+
+  <div class="group" data-g="web"><h2>Web</h2><span>Runs in the browser</span></div>
+  <div class="apps" data-g="web">
+    <a class="app" data-kind="web" href="https://aagebangladesh.org/spell/">
+      <div class="app-top"><span class="glyph">SC</span><div><h3>Illuminati Bangla Spell Checker</h3><span class="chip">Web</span></div></div>
+      <p>Bangla spell checker. Runs offline in the browser.</p>
+      <span class="url">aagebangladesh.org/spell <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="web" href="/tubeshift/">
+      <div class="app-top"><span class="glyph">TS</span><div><h3>TubeShift</h3><span class="chip">Web &middot; lab access</span></div></div>
+      <p>Predicts MoS<sub>2</sub> growth from a CVD recipe and moves the recipe to another tube furnace. Trained on 161 lab runs.</p>
+      <span class="url">musamannan.com/tubeshift <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="web" href="/Mos2/">
+      <div class="app-top"><span class="glyph">Si</span><div><h3>Raman Si Calibrator</h3><span class="chip">Web</span></div></div>
+      <p>Calibrates MoS<sub>2</sub> Raman spectra to the Si peak and sorts each spot by layer count. Exports Excel and plots.</p>
+      <span class="url">musamannan.com/Mos2 <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="web" href="/schedule/">
+      <div class="app-top"><span class="glyph">MS</span><div><h3>My Schedule</h3><span class="chip">Web</span></div></div>
+      <p>Workload and sleep planner. Deadlines, daily logs, sleep debt, live viewer count.</p>
+      <span class="url">musamannan.com/schedule <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="web" href="/ecs1100/">
+      <div class="app-top"><span class="glyph">JB</span><div><h3>ECS 1100 Job Boards</h3><span class="chip">Web</span></div></div>
+      <p>Internships and entry-level jobs for UT Dallas engineering students, sorted by major, DFW first.</p>
+      <span class="url">musamannan.com/ecs1100 <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="web" href="https://aagebangladesh.org/lifespan">
+      <div class="app-top"><span class="glyph">WK</span><div><h3>আর কত সপ্তাহ বাঁচবেন?</h3><span class="chip">Web</span></div></div>
+      <p>How many weeks you likely have left.</p>
+      <span class="url">aagebangladesh.org/lifespan <b>&rarr;</b></span>
+    </a>
+    <a class="app" data-kind="web" href="/FC27/">
+      <div class="app-top"><span class="glyph">FC</span><div><h3>FC 27 Tournament</h3><span class="chip">Web</span></div></div>
+      <p>Runs a 3 to 5 player FC 27 tournament: fixtures, table, final, PDF.</p>
+      <span class="url">musamannan.com/FC27 <b>&rarr;</b></span>
+    </a>
+  </div>
+
+  <div class="foot"><span>&copy; 2026 Musa Ibne Mannan</span><span><a href="/">Home</a> &middot; <a href="https://github.com/musa31416">GitHub</a></span></div>
+</main>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filters button');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-f');
+      btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('[data-g]').forEach(function (el) { el.hidden = f !== 'all' && el.getAttribute('data-g') !== f; });
+    });
+  });
+})();
+</script>
+</body>
+</html>
