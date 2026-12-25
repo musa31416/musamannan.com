@@ -51,8 +51,8 @@ a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:34px 0 10px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .p{display:flex;flex-direction:column;padding:26px 24px 22px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;transition:background .2s}
 .p:hover{background:#fafafa}
-.logo{width:64px;height:64px;border-radius:6px;display:flex;align-items:flex-end;padding:0 0 7px 9px;color:#fff;font-weight:700;font-size:1.65rem;letter-spacing:-.04em;line-height:1;margin-bottom:20px;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.08)}
-.logo::after{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(255,255,255,.22),transparent 55%)}
+.logo{display:block;width:72px;height:72px;margin:0 0 18px -4px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.12));transition:transform .25s}
+.p:hover .logo{transform:translateY(-2px) rotate(-2deg)}
 .kind{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px;display:flex;gap:8px;align-items:center}
 .kind .new{color:#1a7f37;background:#e6f4ea;padding:1px 6px;border-radius:3px;letter-spacing:.04em}
 .p h2{font-size:1.18rem;line-height:1.25;letter-spacing:-.015em;margin:0 0 8px;font-weight:700}
@@ -126,20 +126,20 @@ footer a{text-decoration:none;font-weight:600;color:var(--ink);margin-left:16px}
 (function () {
   var A = 'https://aagebangladesh.org/';
   var P = [
-    {k:'win', t:'Th', c:'#e8590c', n:'Illuminati Text Highlighter', isNew:1, d:'Turns PDFs and web pages into highlight videos. Select text, press Record.', m:'v1.7 · 4.9 MB', dl:A+'texthighlighter/download.php', u:A+'texthighlighter/'},
-    {k:'win', t:'Jc', c:'#2f9e44', n:'Illuminati Junk Cleaner', isNew:1, d:'Finds and clears junk files. Shrinks large videos.', m:'v1.2 · 0.26 MB', dl:A+'junkcleaner/download.php', u:A+'junkcleaner/'},
-    {k:'win', t:'Pr', c:'#c2255c', n:'Illuminati Promotions', isNew:1, d:'Book promo videos from a cover image and a few lines of text.', m:'v1.1 · 2.5 MB', dl:A+'promotions/download.php', u:A+'promotions/'},
-    {k:'win', t:'Lv', c:'#7048e8', n:'Illuminati Lyrics Video Maker', d:'Song and lyrics in, lyric video out. Word timing, visualizers, up to 4K.', m:'v1.1 · 68 MB', dl:A+'lyricsvideo/download.php', u:A+'lyricsvideo/'},
-    {k:'win', t:'Ab', c:'#1971c2', n:'Avro to Bijoy Converter', d:'Converts Bangla Word files between Unicode and Bijoy (SutonnyMJ). Keeps formatting. Offline.', m:'v1.6 · 318 KB', dl:A+'avrotobijoy/download.php', u:A+'avrotobijoy/'},
-    {k:'win', t:'Ar', c:'#0b7285', n:'Avro Remote Patch', d:'Avro Keyboard types Bangla over RustDesk, Chrome Remote Desktop and other remote tools.', m:'Avro Keyboard 5.6.0', dl:A+'avroremote/Avro-Keyboard-5.6.0-remote.exe', u:A+'avroremote/'},
-    {k:'ext', t:'Es', c:'#d9480f', n:'Evidence Shot', d:'Evidence screenshots in Firefox: viewport, full page or main column, with timestamp overlays.', m:'Firefox', dl:'https://addons.mozilla.org/firefox/addon/evidenceshot/', u:'https://addons.mozilla.org/firefox/addon/evidenceshot/', ff:1},
-    {k:'web', t:'Sc', c:'#212529', n:'Illuminati Bangla Spell Checker', d:'Bangla spell checker. Runs offline in the browser.', u:A+'spell/'},
-    {k:'web', t:'Ts', c:'#1864ab', n:'TubeShift', d:'Predicts MoS₂ growth from a CVD recipe and moves the recipe to another tube furnace.', m:'Lab access', u:'/tubeshift/'},
-    {k:'web', t:'Si', c:'#5f3dc4', n:'Raman Si Calibrator', d:'Calibrates MoS₂ Raman spectra to the Si peak and sorts each spot by layer count.', u:'/Mos2/'},
-    {k:'web', t:'Ms', c:'#e67700', n:'My Schedule', d:'Workload and sleep planner. Deadlines, daily logs, sleep debt, live viewers.', u:'/schedule/'},
-    {k:'web', t:'Jb', c:'#c92a2a', n:'ECS 1100 Job Boards', d:'Internships and entry-level jobs for UT Dallas engineering students, by major, DFW first.', u:'/ecs1100/'},
-    {k:'web', t:'Wk', c:'#087f5b', n:'আর কত সপ্তাহ বাঁচবেন?', d:'How many weeks you likely have left.', u:A+'lifespan'},
-    {k:'web', t:'Fc', c:'#364fc7', n:'FC 27 Tournament', d:'Runs a 3 to 5 player FC 27 tournament: fixtures, table, final, PDF.', u:'/FC27/'}
+    {k:'win', t:'Th', c:'#e8590c', i:'texthighlighter', n:'Illuminati Text Highlighter', isNew:1, d:'Turns PDFs and web pages into highlight videos. Select text, press Record.', m:'v1.7 · 4.9 MB', dl:A+'texthighlighter/download.php', u:A+'texthighlighter/'},
+    {k:'win', t:'Jc', c:'#2f9e44', i:'junkcleaner', n:'Illuminati Junk Cleaner', isNew:1, d:'Finds and clears junk files. Shrinks large videos.', m:'v1.2 · 0.26 MB', dl:A+'junkcleaner/download.php', u:A+'junkcleaner/'},
+    {k:'win', t:'Pr', c:'#c2255c', i:'promotions', n:'Illuminati Promotions', isNew:1, d:'Book promo videos from a cover image and a few lines of text.', m:'v1.1 · 2.5 MB', dl:A+'promotions/download.php', u:A+'promotions/'},
+    {k:'win', t:'Lv', c:'#7048e8', i:'lyricsvideo', n:'Illuminati Lyrics Video Maker', d:'Song and lyrics in, lyric video out. Word timing, visualizers, up to 4K.', m:'v1.1 · 68 MB', dl:A+'lyricsvideo/download.php', u:A+'lyricsvideo/'},
+    {k:'win', t:'Ab', c:'#1971c2', i:'avrotobijoy', n:'Avro to Bijoy Converter', d:'Converts Bangla Word files between Unicode and Bijoy (SutonnyMJ). Keeps formatting. Offline.', m:'v1.6 · 318 KB', dl:A+'avrotobijoy/download.php', u:A+'avrotobijoy/'},
+    {k:'win', t:'Ar', c:'#0b7285', i:'avroremote', n:'Avro Remote Patch', d:'Avro Keyboard types Bangla over RustDesk, Chrome Remote Desktop and other remote tools.', m:'Avro Keyboard 5.6.0', dl:A+'avroremote/Avro-Keyboard-5.6.0-remote.exe', u:A+'avroremote/'},
+    {k:'ext', t:'Es', c:'#d9480f', i:'evidenceshot', n:'Evidence Shot', d:'Evidence screenshots in Firefox: viewport, full page or main column, with timestamp overlays.', m:'Firefox', dl:'https://addons.mozilla.org/firefox/addon/evidenceshot/', u:'https://addons.mozilla.org/firefox/addon/evidenceshot/', ff:1},
+    {k:'web', t:'Sc', c:'#212529', i:'spell', n:'Illuminati Bangla Spell Checker', d:'Bangla spell checker. Runs offline in the browser.', u:A+'spell/'},
+    {k:'web', t:'Ts', c:'#1864ab', i:'tubeshift', n:'TubeShift', d:'Predicts MoS₂ growth from a CVD recipe and moves the recipe to another tube furnace.', m:'Lab access', u:'/tubeshift/'},
+    {k:'web', t:'Si', c:'#5f3dc4', i:'raman', n:'Raman Si Calibrator', d:'Calibrates MoS₂ Raman spectra to the Si peak and sorts each spot by layer count.', u:'/Mos2/'},
+    {k:'web', t:'Ms', c:'#e67700', i:'schedule', n:'My Schedule', d:'Workload and sleep planner. Deadlines, daily logs, sleep debt, live viewers.', u:'/schedule/'},
+    {k:'web', t:'Jb', c:'#c92a2a', i:'ecs1100', n:'ECS 1100 Job Boards', d:'Internships and entry-level jobs for UT Dallas engineering students, by major, DFW first.', u:'/ecs1100/'},
+    {k:'web', t:'Wk', c:'#087f5b', i:'lifespan', n:'আর কত সপ্তাহ বাঁচবেন?', d:'How many weeks you likely have left.', u:A+'lifespan'},
+    {k:'web', t:'Fc', c:'#364fc7', i:'fc27', n:'FC 27 Tournament', d:'Runs a 3 to 5 player FC 27 tournament: fixtures, table, final, PDF.', u:'/FC27/'}
   ];
   var LABEL = {win:'Windows', web:'Web app', ext:'Firefox add-on'};
   var DL = '<svg viewBox="0 0 24 24"><path class="arrow" d="M12 4v11m-5-5 5 5 5-5"/><path d="M5 20h14"/></svg>';
@@ -154,7 +154,7 @@ footer a{text-decoration:none;font-weight:600;color:var(--ink);margin-left:16px}
         : '<a class="ins dl" href="' + p.dl + '">' + DL + '<span>Install</span></a>';
     var more = p.k === 'web' ? '' : '<a class="more" href="' + p.u + '">Learn more</a>';
     return '<article class="p" data-k="' + p.k + '" data-s="' + esc((p.n + ' ' + p.d + ' ' + LABEL[p.k]).toLowerCase()) + '">' +
-      '<div class="logo" style="background:' + p.c + '" aria-hidden="true">' + p.t + '</div>' +
+      '<img class="logo" src="icons/' + p.i + '.svg" alt="" width="72" height="72" loading="lazy">' +
       '<div class="kind">' + LABEL[p.k] + (p.isNew ? '<span class="new">NEW</span>' : '') + '</div>' +
       '<h2>' + esc(p.n) + '</h2><p>' + esc(p.d) + '</p>' +
       '<div class="meta">' + (p.m ? esc(p.m) : '') + '</div>' +
