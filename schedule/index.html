@@ -60,7 +60,13 @@ nav a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;
 #plist li.st-prog>span:first-child::before{content:'… ';font-weight:700}
 #plist li.st-prog.st-pers{background:light-dark(#f0f0f0,#2c2c2c);color:light-dark(#3a3a3a,#e6e6e6)}
 #plist li.st-done.st-pers{background:light-dark(#dcdcdc,#3a3a3a);color:light-dark(#262626,#f0f0f0)}
-.wwid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:0 auto 12px;padding:8px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--pale);font-size:13px;color:var(--mut);max-width:100%;width:max-content}.wwid.hide{display:none}.hl2.hide{display:none}.hlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}.hlrow:not(:has(>:not(.hide))){display:none}.hlrow .wwid{margin:0}header .wrap>div{min-width:0}
+.wwid{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;margin:0 auto 12px;padding:8px 14px;border:1px solid var(--rule);border-radius:14px;background:var(--pale);font-size:13px;color:var(--mut);max-width:100%;width:max-content}.wwid.hide{display:none}.hl2.hide{display:none}
+a.nlink{color:light-dark(rgb(0,0,255),#9db4ff);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.nterm{color:light-dark(#0b7a32,#5fd38a);font-weight:600;cursor:help;border-bottom:1px dotted currentColor;outline-offset:2px}
+.nterm:focus-visible{outline:2px solid var(--or)}
+#termPop{position:fixed;z-index:60;max-width:300px;padding:10px 12px;border-radius:10px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 10px 28px rgba(10,14,30,.22);font-size:13px;line-height:1.45;font-style:normal;pointer-events:auto}
+#termPop.hide{display:none}#termPop b{display:block;color:light-dark(#0b7a32,#5fd38a);margin-bottom:2px}
+#dictList li>span{flex:1 1 240px}#dictList .dm{display:block;color:var(--mut);font-size:13px}.hlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}.hlrow:not(:has(>:not(.hide))){display:none}.hlrow .wwid{margin:0}header .wrap>div{min-width:0}
 @media(max-width:600px){.hlrow{gap:6px}.hlrow .wwid{width:auto;justify-content:flex-start;gap:4px 8px;padding:6px 10px;font-size:11px;border-radius:10px}.hlrow .wwid b{font-size:12.5px}.hlrow .wwid .sm{min-height:24px;padding:1px 8px;font-size:11px}.hlrow .wwid a,.hlrow .wwid .wupd{font-size:11px}.hlrow .wwid .wsep{display:none}
 .clock{gap:6px 8px}.clock .face{gap:6px}.clock .face{flex-basis:100%}.clock .face .lcd{font-size:clamp(30px,11vw,46px)}.clock .face .ap{font-size:11px}.cchip{padding:4px 9px;font-size:12px}
 #hl2{font-size:16px}}.wwid b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}.wwid i{font-style:normal;opacity:.8}.wsep{width:1px;height:16px;background:var(--rule)}.wspark{display:inline-flex;align-items:flex-end;gap:2px;height:18px;width:56px}.wspark i{flex:1;background:var(--co);border-radius:2px 2px 0 0;opacity:.85}.wwid .sm{min-height:28px;padding:2px 10px;font-size:12.5px}.wwid a{font-size:12.5px;color:var(--co)}.wupd{font-size:11px;opacity:.7}.wtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.wtab th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:4px 6px;border-bottom:1px solid var(--rule)}.wtab td{padding:4px 6px;border-bottom:1px solid var(--rule)}.wtab td:last-child{width:40%}.wtab i{display:block;height:8px;border-radius:4px;background:var(--co);min-width:2px}
@@ -193,7 +199,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <div id="drwBg" class="hide"></div>
 <aside id="drw" aria-label="Manage the schedule" aria-hidden="true" tabindex="-1">
 <div class="drw-head"><b id="drwTi">Manage KP's schedule</b><button type="button" class="sm ghost" id="drwX">Close</button></div>
-<div class="dtabs" role="tablist"><button type="button" role="tab" data-tab="plan">14-day plan</button><button type="button" role="tab" data-tab="work">Commitments</button><button type="button" role="tab" data-tab="sleep">Sleep</button><button type="button" role="tab" data-tab="history">History</button><button type="button" role="tab" data-tab="setup">Setup</button></div>
+<div class="dtabs" role="tablist"><button type="button" role="tab" data-tab="plan">14-day plan</button><button type="button" role="tab" data-tab="work">Commitments</button><button type="button" role="tab" data-tab="sleep">Sleep</button><button type="button" role="tab" data-tab="history">History</button><button type="button" role="tab" data-tab="dict">Dictionary</button><button type="button" role="tab" data-tab="setup">Setup</button></div>
 <div class="drw-body"><div class="dtab" data-tab="plan"><p class="sub">Earliest deadline first. Bar length is the work hours available that day.</p><div class="days" id="days"></div></div>
 <div class="dtab" data-tab="work">
  <h3 style="margin:6px 0 0">With a deadline</h3><p class="sub">"Buffer" is the spare time still left before that deadline after everything due earlier or at the same time.</p>
@@ -205,6 +211,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
  <div class="sleep"><div><div class="bars" id="bars"></div><div class="dl" id="dl"></div><p class="note">Last 14 nights. Orange means short of the target. Unlogged nights don't count toward the debt.</p></div>
  <div></div></div></div>
 <div class="dtab" data-tab="history"><h3 style="margin:6px 0 0">History</h3><p class="sub">Logged hours, notes, sleep and one-offs, by month and day.</p><ul class="list hist" id="histList"></ul><div class="dsec"><details><summary id="doneSum">Done</summary><ul class="list" id="doneList"></ul></details></div></div>
+<div class="dtab" data-tab="dict"><h3 style="margin:6px 0 0">Dictionary</h3><p class="sub">Words here turn green in notes. Hover or tap one to see what it means. Web links in notes turn blue on their own.</p>
+<form id="dictF" class="dsec"><div class="row"><label>Word or name<input id="dT" required maxlength="60" style="width:200px"></label><label style="flex:1 1 260px">What it means<input id="dM" required maxlength="400"></label><button id="dB">Add</button><button type="button" class="ghost hide" id="dX">Cancel</button></div><p class="note" id="dMsg"></p></form>
+<ul class="list" id="dictList"></ul></div>
 <div class="dtab" data-tab="setup">
 <p class="note ro-only">Everything behind the plate. Changes need the password.</p>
 <div class="dsec edonly"><h3>Add a commitment</h3> <form id="taskF"><div class="row"><label>Type<select id="tK"><option value="deadline">Has a deadline</option><option value="ongoing">Ongoing, no deadline</option></select></label><label>Task<input id="tT" required style="width:240px"></label><label>Category<select id="tC"></select></label><label>Total hours (best guess)<input id="tE" type="number" min="0.5" step="0.5" required></label><label>Hours already done<input id="tS" type="number" min="0" step="0.5" value="0"></label><label id="tDL">Due<input id="tD" type="date"></label><label id="tPL" class="hide">Target finish<input id="tP" type="date"></label><label style="flex-direction:row;align-items:center;gap:6px;color:var(--ink)"><input type="checkbox" id="tW" checked>Counts as work</label><label class="pjbox"><input type="checkbox" id="tJ" data-pair="tW">Personal project</label><button id="tBtn">Add to plate</button><button type="button" class="ghost" id="tCancel" hidden>Cancel</button></div>
@@ -248,6 +257,18 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 {
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* notes: web links turn blue, dictionary words turn green with their meaning on hover or tap */
+const URLRX=/\b(?:https?:\/\/|www\.)[^\s<>"']+|\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|org|net|io|link|edu|gov|dev|app|co|me|info|bd|us|ai)(?:\/[^\s<>"']*)?/gi;
+let TRX=null,TRXK='';
+function termRx(){const T=(S.terms||[]).filter(t=>t&&t.term&&t.term.trim()),k=T.map(t=>t.term).join('\u0001');if(k===TRXK)return TRX;TRXK=k;
+ TRX=T.length?new RegExp('(?<![\\p{L}\\p{N}_])('+T.map(t=>t.term.trim()).sort((x,y)=>y.length-x.length).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}\\p{M}\\p{N}_])','giu'):null;return TRX}
+function linkOnly(t){let o='',i=0;String(t).replace(URLRX,(m,at)=>{let u=m,tail='';while(/[.,;:!?)\]]$/.test(u)&&!(u.endsWith(')')&&u.includes('('))){tail=u.slice(-1)+tail;u=u.slice(0,-1)}
+ o+=esc(String(t).slice(i,at))+`<a class="nlink" href="${esc(/^https?:/i.test(u)?u:'https://'+u)}" target="_blank" rel="noopener noreferrer">${esc(u)}</a>`+esc(tail);i=at+m.length;return m});return o+esc(String(t).slice(i))}
+function rich(t){t=String(t??'');const rx=termRx();if(!rx)return linkOnly(t);let o='',i=0;rx.lastIndex=0;let m;
+ const spans=[];URLRX.lastIndex=0;let u;while((u=URLRX.exec(t)))spans.push([u.index,u.index+u[0].length]);
+ while((m=rx.exec(t))){const a=m.index,b=a+m[0].length;if(spans.some(([x,y])=>a<y&&b>x))continue;const T=(S.terms||[]).find(x=>x.term.trim().toLowerCase()===m[0].toLowerCase());if(!T)continue;
+  o+=linkOnly(t.slice(i,a))+`<span class="nterm" tabindex="0" role="button" data-term="${esc(T.id)}">${esc(m[0])}</span>`;i=b}
+ return o+linkOnly(t.slice(i))}
 const pad=n=>String(n).padStart(2,'0');
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
@@ -390,7 +411,7 @@ let NEDIT=null,NDEL=null;
 const nTime=n=>{const a=n.at||'';if(!a)return'';return a.slice(0,10)===PDAY?fmtT(a.slice(11,16)):fmtDT(a)};
 const noteHTML=it=>{if(['dn','dnp','skip'].includes(it.k)||!PITEMS.some(x=>x!==it&&x.src===it.src&&x.id===it.id&&['dn','dnp','skip'].includes(x.k))){const N=notesOf(it),k=it.src+':'+it.id;if(!N.length)return'';
  return`<li class="lnotes">${N.map((n,j)=>{const id=k+'|'+j,ed=!RO&&NEDIT===id;
-  return`<div class="nt" data-nk="${esc(k)}" data-nj="${j}"><time>${esc(nTime(n))}</time>${ed?`<textarea maxlength="400" rows="1" data-ntx>${esc(n.t)}</textarea><button type="button" class="sm" data-nsave>Save</button><button type="button" class="sm ghost" data-ncancel>Cancel</button>`:`<span><q>${esc(n.t)}</q>${n.h>0?` <i>${esc(h1(n.h))}</i>`:''}${n.edited?` <i>(edited)</i>`:''}</span>${RO?'':`<span class="nact"><button type="button" class="lk" data-nedit>Edit</button><button type="button" class="lk${NDEL===id?' warn':''}" data-ndel>${NDEL===id?'Delete for good?':'Delete'}</button></span>`}`}</div>`}).join('')}</li>`}return''};
+  return`<div class="nt" data-nk="${esc(k)}" data-nj="${j}"><time>${esc(nTime(n))}</time>${ed?`<textarea maxlength="400" rows="1" data-ntx>${esc(n.t)}</textarea><button type="button" class="sm" data-nsave>Save</button><button type="button" class="sm ghost" data-ncancel>Cancel</button>`:`<span><q>${rich(n.t)}</q>${n.h>0?` <i>${esc(h1(n.h))}</i>`:''}${n.edited?` <i>(edited)</i>`:''}</span>${RO?'':`<span class="nact"><button type="button" class="lk" data-nedit>Edit</button><button type="button" class="lk${NDEL===id?' warn':''}" data-ndel>${NDEL===id?'Delete for good?':'Delete'}</button></span>`}`}</div>`}).join('')}</li>`}return''};
 /* keep the copy of a note in a project's history in step with the day note */
 function histNote(k,dd,old,nu){if(!k.startsWith('task:'))return;const t=S.tasks.find(x=>x.id===k.slice(5));if(!t||!t.hist)return;const e=t.hist.find(h=>h.note===old&&String(h.at||'').slice(0,10)===dd);if(e){if(nu==null)delete e.note;else e.note=nu}}
 document.addEventListener('click',e=>{const row=e.target.closest('.nt');if(!row||RO||!PDAY)return;const k=row.dataset.nk,j=+row.dataset.nj,id=k+'|'+j,g=dlog(PDAY,k);if(!g||!g.notes||!g.notes[j])return;const n=g.notes[j];
@@ -460,7 +481,7 @@ function hideTip(){$('#tip').hidden=true;document.querySelectorAll('.hl').forEac
 
 let TODAY=null;const EMBED=/[?&]embed/.test(location.search);
 function render(){
- try{renderInner()}finally{if(MIG){MIG=false;if(!RO){clearTimeout(tmr);tmr=setTimeout(persist,600)}}try{reSel()}catch(e){}if(EMBED&&TODAY&&LOADED)try{parent.postMessage({type:'kp-plate',...TODAY},location.origin)}catch(e){}}}
+ try{renderInner();renderDict()}finally{if(MIG){MIG=false;if(!RO){clearTimeout(tmr);tmr=setTimeout(persist,600)}}try{reSel()}catch(e){}if(EMBED&&TODAY&&LOADED)try{parent.postMessage({type:'kp-plate',...TODAY},location.origin)}catch(e){}}}
 function renderInner(){
  prepOg();const t0=today(),D=days(S.tasks),A=alap(S.tasks,D),E=edf(S.tasks,D),T={};S.tasks.forEach(t=>T[t.id]=t);
  let tot=0,fx=0,og=0,must=0,fr=0,ogOver=0;for(let i=0;i<7;i++){tot+=D[i].base;fx+=D[i].fixed;og+=D[i].res;ogOver+=D[i].resOver;fr+=A.free[i];must+=D[i].cap-A.free[i]}
@@ -714,7 +735,7 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',syncThe
 syncTheme();
 /* right-side panel with every form and list; anyone may open it, only an unlocked editor can change things */
 const drw=$('#drw');
-const TABS=['plan','work','sleep','history','setup'];let TAB='plan';
+const TABS=['plan','work','sleep','history','dict','setup'];let TAB='plan';
 function showTab(t){TAB=TABS.includes(t)?t:'plan';document.querySelectorAll('.dtab').forEach(d=>d.classList.toggle('on',d.dataset.tab===TAB));document.querySelectorAll('.dtabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===TAB));$('.drw-body').scrollTop=0;try{history.replaceState(null,'','#'+TAB)}catch(e){}}
 function openDrw(t){showTab(t||TAB);drw.classList.add('open');drw.setAttribute('aria-hidden','false');$('#drwBg').classList.remove('hide');$('#drwBtn').setAttribute('aria-expanded','true');setTimeout(()=>drw.focus(),60)}
 function closeDrw(){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}drw.classList.remove('open');drw.setAttribute('aria-hidden','true');$('#drwBg').classList.add('hide');$('#drwBtn').setAttribute('aria-expanded','false')}
@@ -783,7 +804,7 @@ function renderHistory(){const td=today(),D={},day=d=>D[d]=D[d]||{sleep:[],logs:
   const mn=new Date(m+'-15T12:00').toLocaleString('en-US',{month:'long',year:'numeric'});
   return`<li class="hm-row"><button type="button" class="sdt" data-hm="${m}" aria-expanded="${op}"><span class="car">${op?'▾':'▸'}</span><b>${esc(mn)}</b><span class="note">${ds.length} day${ds.length===1?'':'s'}${lh>0?`, ${h1(lh)} logged`:''}${sd.length?`, sleep avg ${slp(sum(sd.map(d=>BD[d]))/sd.length)}`:''}</span></button></li>`+(op?ds.map(d=>{const x=D[d],o2=HDAY.has(d),lh2=logged(d);
    return`<li class="hd-row"><button type="button" class="sdt" data-hdy="${d}" aria-expanded="${o2}"><span class="car">${o2?'▾':'▸'}</span><b>${esc(fmtD(d))}</b><span class="note">${lh2>0?`${h1(lh2)} logged`:'nothing logged'}${BD[d]>0?`, slept ${slp(BD[d])}`:''}</span></button></li>`+(o2?
-    x.logs.slice().sort((a,b)=>b.h-a.h).map(l=>`<li class="hx"><span><span>${l.closed&&l.h>0?'✓ ':''}${esc(l.name)}${l.h>0?'':' <span class="note">skipped</span>'}</span>${l.notes.map(n=>`<span class="hn"><time>${esc(n.at?fmtT(String(n.at).slice(11,16)):'')}</time><q>${esc(n.t)}</q></span>`).join('')}</span><b>${l.h>0?esc(h1(l.h)):''}</b></li>`).join('')
+    x.logs.slice().sort((a,b)=>b.h-a.h).map(l=>`<li class="hx"><span><span>${l.closed&&l.h>0?'✓ ':''}${esc(l.name)}${l.h>0?'':' <span class="note">skipped</span>'}</span>${l.notes.map(n=>`<span class="hn"><time>${esc(n.at?fmtT(String(n.at).slice(11,16)):'')}</time><q>${rich(n.t)}</q></span>`).join('')}</span><b>${l.h>0?esc(h1(l.h)):''}</b></li>`).join('')
      +x.ones.map(o=>`<li class="hx"><span><span>${edLink('one',o.id,esc(o.name))} <span class="note">one-off${o.isWork?', work':''}</span></span></span><span class="hxr"><b>${esc(h1(+o.hours))}</b><button class="sm ghost" data-a="ndel" data-id="${esc(o.id)}">Remove</button></span></li>`).join('')
      +x.sleep.slice().sort((a,b)=>(a.bed||'')<(b.bed||'')?-1:1).map(z=>SLEDIT===z.id?`<li class="sent sedit" data-sid="${esc(z.id)}"><label>Woke up on<input type="date" data-se="date" value="${esc(z.date)}"></label><label>Went to bed<input type="time" data-se="bed" value="${esc(z.bed||'')}"></label><label>Woke at<input type="time" data-se="wake" value="${esc(z.wake||'')}"></label><label>Or hours<input type="number" min="0" max="16" step="0.25" data-se="hours" value="${z.bed?'':esc(z.hours)}"></label><button type="button" class="sm" data-ss="save">Save</button><button type="button" class="sm ghost" data-ss="cancel">Cancel</button></li>`
       :`<li class="sent" data-sid="${esc(z.id)}"><span class="note">Sleep: ${z.bed?`${esc(fmtT(z.bed))} to ${esc(fmtT(z.wake))}, `:''}${slp(+z.hours)}</span><span class="sbtn"><button type="button" class="sm ghost" data-ss="edit">Edit</button><button class="sm ghost" data-a="sdel" data-id="${esc(z.id)}">Delete</button></span></li>`).join('')
@@ -838,6 +859,28 @@ $('#bkC').addEventListener('click',async()=>{try{await navigator.clipboard.write
 $('#bkI').addEventListener('click',()=>{try{const o=JSON.parse($('#bk').value);if(load(o)){save();$('#bkMsg').textContent='Backup imported.'}else $('#bkMsg').textContent='That does not look like a backup from this page.'}catch(e){$('#bkMsg').textContent='Could not read that text.'}});
 false&&$('#exR').addEventListener('click',()=>{S.tasks=S.tasks.filter(x=>!x.ex);S.fixed=S.fixed.filter(x=>!x.ex);S.routines=S.routines.filter(x=>!x.ex);S.weekly=(S.weekly||[]).filter(x=>!x.ex);S.sleep=S.sleep.filter(x=>!x.ex);$('#bkMsg').textContent='Example data removed.';save()});
 
+{const pop=document.createElement('div');pop.id='termPop';pop.className='hide';pop.setAttribute('role','tooltip');document.body.appendChild(pop);let cur=null,hideT=0,shownAt=0;
+ const show=el=>{const T=(S.terms||[]).find(x=>x.id===el.dataset.term);if(!T)return;clearTimeout(hideT);if(cur!==el||pop.classList.contains('hide'))shownAt=Date.now();cur=el;pop.innerHTML=`<b>${esc(T.term)}</b>${linkOnly(T.meaning)}`;pop.classList.remove('hide');
+  const z=parseFloat(getComputedStyle(document.documentElement).zoom)||1,r=el.getBoundingClientRect(),vw=innerWidth/z,vh=innerHeight/z,pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let x=r.left/z,y=r.bottom/z+6;if(x+pw>vw-8)x=Math.max(8,vw-pw-8);if(y+ph>vh-8)y=Math.max(8,r.top/z-ph-6);pop.style.left=x+'px';pop.style.top=y+'px'};
+ const hide=()=>{hideT=setTimeout(()=>{pop.classList.add('hide');cur=null},120)};
+ document.addEventListener('mouseover',e=>{const el=e.target.closest('.nterm');if(el)show(el);else if(e.target.closest('#termPop'))clearTimeout(hideT)});
+ document.addEventListener('mouseout',e=>{if(e.target.closest('.nterm')||e.target.closest('#termPop'))hide()});
+ document.addEventListener('click',e=>{const el=e.target.closest('.nterm');if(el){e.stopPropagation();if(cur===el&&!pop.classList.contains('hide')&&Date.now()-shownAt>500){pop.classList.add('hide');cur=null}else show(el);return}if(!e.target.closest('#termPop')){pop.classList.add('hide');cur=null}},true);
+ document.addEventListener('focusin',e=>{const el=e.target.closest('.nterm');if(el)show(el)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){pop.classList.add('hide');cur=null}});
+ addEventListener('scroll',()=>{if(cur)pop.classList.add('hide')},true)}
+let DEDIT=null;
+function renderDict(){const L=[...(S.terms||[])].sort((a,b)=>a.term.localeCompare(b.term));
+ $('#dictList').innerHTML=L.length?L.map(t=>`<li><span><span class="nterm" tabindex="0" role="button" data-term="${esc(t.id)}">${esc(t.term)}</span><span class="dm">${linkOnly(t.meaning)}</span></span>${RO?'':`<span><button type="button" class="sm ghost" data-de="${esc(t.id)}">Edit</button> <button type="button" class="sm ghost" data-dd="${esc(t.id)}">Delete</button></span>`}</li>`).join(''):'<li class="note">No words yet.</li>'}
+$('#dictF').addEventListener('submit',e=>{e.preventDefault();if(RO)return;const term=$('#dT').value.trim(),meaning=$('#dM').value.trim();if(!term||!meaning)return;S.terms=S.terms||[];
+ const dup=S.terms.find(x=>x.term.toLowerCase()===term.toLowerCase()&&x.id!==DEDIT);if(dup){$('#dMsg').textContent=`"${dup.term}" is already in the dictionary.`;return}
+ if(DEDIT){const t=S.terms.find(x=>x.id===DEDIT);if(t){t.term=term;t.meaning=meaning}}else S.terms.push({id:uid(),term,meaning});
+ DEDIT=null;$('#dT').value='';$('#dM').value='';$('#dB').textContent='Add';$('#dX').classList.add('hide');$('#dMsg').textContent='';save()});
+$('#dX').addEventListener('click',()=>{DEDIT=null;$('#dT').value='';$('#dM').value='';$('#dB').textContent='Add';$('#dX').classList.add('hide')});
+$('#dictList').addEventListener('click',e=>{if(RO)return;const ed=e.target.closest('[data-de]'),dl=e.target.closest('[data-dd]');
+ if(ed){const t=(S.terms||[]).find(x=>x.id===ed.dataset.de);if(!t)return;DEDIT=t.id;$('#dT').value=t.term;$('#dM').value=t.meaning;$('#dB').textContent='Save';$('#dX').classList.remove('hide');$('#dT').focus()}
+ if(dl){if(dl.dataset.sure){S.terms=S.terms.filter(x=>x.id!==dl.dataset.dd);save()}else{dl.dataset.sure=1;dl.textContent='Delete for good?';dl.classList.add('warn')}}});
 setRO(true);render();
 {let lastMin=-1,lastDay=today();const tick=()=>{const n=kNow();let h=n.getHours(),ap=h<12?'AM':'PM';h=h%12||12;$('#clk').innerHTML=`<span class="ap">${ap}</span><span class="lcd" aria-label="${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())} ${ap}"><span class="gh" aria-hidden="true">88:88:88</span><span class="on">${h<10?'!':''}${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())}</span></span>`;
  $('#clkW').textContent=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][n.getDay()];$('#clkD').textContent=`${['January','February','March','April','May','June','July','August','September','October','November','December'][n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;$('#clkZ').textContent=tzName(KTZ());
