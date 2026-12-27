@@ -52,7 +52,7 @@ button.ln:hover,button.ln[aria-pressed=true]{color:var(--on)}
 .sp{height:160px;background:#7f8ea2;border-radius:2px 2px 0 0;color:#fff;font:500 13px/1 "Noto Sans Bengali",Inter;overflow:hidden;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;white-space:nowrap;position:relative}
 .sp.t{background:#fff;border:1.5px solid #7f8ea2;border-bottom:0}.on .sp{background:var(--on)}.on .sp.t{background:#fff;border-color:var(--on)}.sp:hover{filter:brightness(.8)}
 .sh em{position:absolute;top:-12px;font:600 14px/17px Inter;color:var(--ink);text-align:center;white-space:nowrap}.sh small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
-.on1{bottom:26px;font-size:14px;line-height:1.3;color:var(--mute);padding-left:2px}.on1 b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;color:#56606c;margin-top:8px}.on1 small{display:block;font-size:13px;margin-top:8px}.on1.on b{color:var(--on)}.dt{width:15px;height:15px;border-radius:50%;background:#7f8ea2}.dt.o{background:#fff;border:3px solid #7f8ea2}.on .dt{background:var(--on)}.on .dt.o{background:#fff;border-color:var(--on)}
+.vw{padding-left:2px;bottom:8px;font-size:13px;line-height:1.3;color:var(--mute)}.vw b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;color:#56606c}.vw.on b{color:var(--on)}.on1{bottom:26px;font-size:14px;line-height:1.3;color:var(--mute);padding-left:2px}.on1 b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;color:#56606c;margin-top:8px}.on1 small{display:block;font-size:13px;margin-top:8px}.on1.on b{color:var(--on)}.dt{width:15px;height:15px;border-radius:50%;background:#7f8ea2}.dt.o{background:#fff;border:3px solid #7f8ea2}.on .dt{background:var(--on)}.on .dt.o{background:#fff;border-color:var(--on)}
 .mk{display:flex;gap:4px;align-items:center;justify-content:center}.mk img{width:18px;height:18px}.mk.ap{flex-wrap:wrap;gap:3px}
 .sq{width:22px;height:22px;border-radius:5px;background:#56606c;color:#fff;font:700 11px/22px Inter;text-align:center}
 .ax button{height:44px;text-align:center;font-size:14px;color:var(--mute);top:0}.ax button.on{color:#fff;background:var(--on);font-weight:600}.ax{border:0}.ax+.x{border:0}
@@ -111,6 +111,7 @@ const at=(y,c)=>` data-a="${y}" data-b="${c||y+1}"`;
 function lane(l){let k=l[0],h='';
  if(l[4])h+=`<div class="pre" style="width:calc(${PR}% - 16px)">${l[4]}</div>`;
  R.filter(r=>r[0]==k).forEach(r=>h+=`<div class="b${r[2]>=2025?' r':''}"${at(r[2],r[3])} data-t="${r[5]||r[4]}" style="${pos(r[2],r[3])};top:${8+r[1]*36}px">${r[4]}</div>`);
+ if(k=='public')h+=`<div class="vw"${at(2025,NOW)} style="${pos(2013,2015)}"><b>2.4M</b>YouTube views<br>since 2025</div>`;
  if(k=='writing')h+=`<div class="on1"${at(2013,2017)} style="${pos(2013,2015)}"><b>230</b>crime stories<b>1.2M</b>words<small>Online, not in print</small></div><div class="bx" style="${pos(2015,NOW)}"></div><div class="on1"${at(2015,2025)} style="left:calc(${X(2025)}% + 10px);width:calc(${X(NOW)-X(2025)}% - 14px)"><b>26</b>hardcover books, published in<b>2</b>countries</div>`;
  for(const y of yrs){const c=(cls,top,x)=>`<div class="${cls}"${at(y)} style="${pos(y,y+1)};${top}">${x}</div>`;
   if(k=='writing'){const b=B.filter(b=>b[0]==y),s=E.filter(e=>e[1]==y&&e[3]);
