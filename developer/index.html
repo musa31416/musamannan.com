@@ -160,10 +160,10 @@ footer a{text-decoration:none;font-weight:600;color:var(--ink);margin-left:16px}
   <div class="wrap">
     <div class="bar">
       <div class="tabs" role="group" aria-label="Filter">
-        <button type="button" data-f="all" aria-pressed="true">All<span>14</span></button>
-        <button type="button" data-f="win" aria-pressed="false">Windows<span>6</span></button>
-        <button type="button" data-f="web" aria-pressed="false">Web<span>7</span></button>
-        <button type="button" data-f="ext" aria-pressed="false">Browser<span>1</span></button>
+        <button type="button" data-f="all" aria-pressed="true">All<span data-n="all"></span></button>
+        <button type="button" data-f="win" aria-pressed="false">Windows<span data-n="win"></span></button>
+        <button type="button" data-f="web" aria-pressed="false">Web<span data-n="web"></span></button>
+        <button type="button" data-f="ext" aria-pressed="false">Browser<span data-n="ext"></span></button>
       </div>
       <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search software" aria-label="Search software"></label>
     </div>
@@ -225,6 +225,7 @@ footer a{text-decoration:none;font-weight:600;color:var(--ink);margin-left:16px}
     setTimeout(function () { b.classList.remove('go', 'done'); s.textContent = orig; }, 4200);
   });
 
+  document.querySelectorAll('[data-n]').forEach(function (el) { var k = el.getAttribute('data-n'); el.textContent = P.filter(function (p) { return k === 'all' || p.k === k; }).length; });
   var f = 'all', q = '';
   function apply() {
     var n = 0;
