@@ -587,3 +587,6 @@ body { font-size: 14.5px; line-height: 1.6; }
 .kp-tz { font-size: 10px; opacity: .7; margin-left: 4px; letter-spacing: .03em; }
 
 @media print { .life-btn { display: none; } }
+
+.nav-links > a[href="/developer/"] { color: #1a1300; background: #f5b82e; border-color: #e0a10f; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+.nav-links > a[href="/developer/"]:hover { color: #1a1300; background: #e8a810; border-color: #c98f06; }
