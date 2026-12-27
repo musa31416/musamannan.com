@@ -1,7 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Entire Life at a Glance | Musa Ibne Mannan</title>
 <meta name="description" content="Life, writing, research, teaching, public work and software, 1995 to today.">
@@ -15,223 +13,137 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600&display=swap">
 <style>
-*{box-sizing:border-box}
-:root{--line:#e7e7e7;--mute:#6b6b6b}
-body{margin:0;background:#fff;color:#151515;font:14px/1.5 "Inter",-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-.top{border-bottom:1px solid var(--line)}
-.wrap{max-width:1480px;margin:0 auto;padding:0 28px}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#111;font-weight:600}
-.brand img{width:28px;height:28px;border-radius:50%}
-.top nav a{text-decoration:none;color:#111;font-weight:500;font-size:.88rem;padding:8px 10px}
-h1{font-size:1.75rem;font-weight:600;letter-spacing:-.01em;margin:28px 0 16px}
-.stats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:20px}
-.stats div{background:#fff;padding:12px 14px}
-.stats b{display:block;font-size:1.25rem;font-weight:600;line-height:1.2}
-.stats span{font-size:.78rem;color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
-.chips button{font:inherit;font-size:.8rem;font-weight:500;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#333;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.chips button i{width:8px;height:8px;border-radius:2px;background:var(--c,#999)}
-.chips button[aria-pressed="true"]{background:var(--c,#111);border-color:var(--c,#111);color:#fff}
-.chips button[aria-pressed="true"] i{background:#fff}
-.chips .hint{color:var(--mute);font-size:.8rem;margin-left:8px}
-.chart{position:relative}
-#lifesvg{display:block;width:100%;height:auto;font-family:"Inter",Arial,sans-serif;cursor:pointer;user-select:none}
-#lifesvg .lane{transition:opacity .25s}
-#lifesvg.iso .lane{opacity:.12}
-#lifesvg.iso .lane.on{opacity:1}
-.tip{position:absolute;pointer-events:none;background:#111;color:#fff;font-size:.75rem;padding:4px 8px;border-radius:4px;white-space:nowrap;transform:translate(-50%,-130%);opacity:0;transition:opacity .12s}
-.panel{border-top:1px solid #111;margin:6px 0 40px;padding-top:14px}
-.ph{display:flex;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
-.ph h2{font-size:1.25rem;font-weight:600;margin:0}
-.ph .sub{color:var(--mute);font-size:.82rem}
-.ph button{font:inherit;font-size:.82rem;padding:4px 10px;border:1px solid #ccc;background:#fff;border-radius:4px;cursor:pointer}
-.ph button:hover{border-color:#111}
-.ph .sp{flex:1}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{border:1px solid var(--line);border-top:3px solid var(--c);border-radius:6px;padding:10px 14px 12px;cursor:pointer;transition:box-shadow .15s}
-.card:hover{box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.card h3{margin:0 0 6px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-ul.items{margin:0;padding:0;list-style:none}
-ul.items li{padding:3px 0 3px 14px;position:relative;line-height:1.45}
-ul.items li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--c,#999)}
-ul.items li.app{padding-left:0;display:flex;align-items:center;gap:8px}
-ul.items li.app::before{display:none}
-ul.items li.app img{width:20px;height:20px}
-.hist{position:relative;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:6px}
-.hrow{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:9px 14px;border-bottom:1px solid #f0f0f0;cursor:pointer}
-.hrow:last-child{border-bottom:0}
-.hrow:hover{background:#fafafa}
-.hrow.cur{background:color-mix(in srgb,var(--c) 9%,#fff)}
-.hrow b{font-weight:600;color:var(--c)}
-.empty{color:var(--mute)}
-.note{color:#999;font-size:.78rem;margin:-26px 0 40px}
-.list{display:none}
-@media (max-width:760px){
-  .wrap{padding:0 16px} .chart,.note,.chips .hint{display:none} .list{display:block} .panel{display:none}
-  .stats{grid-template-columns:repeat(4,minmax(0,1fr))} .stats div{padding:9px 9px} .stats b{font-size:1.05rem} .stats span{font-size:.72rem;line-height:1.3;display:block}
-  .stats div:last-child{grid-column:span 2} .brand span{display:none} h1{font-size:1.4rem;margin:20px 0 12px}
-  .yc{border-top:1px solid var(--line);padding:12px 0} .yc h2{font-size:1.1rem;font-weight:600;margin:0 0 6px}
-  .yc .blk{margin:6px 0} .yc h3{margin:0 0 2px;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
-}
+:root{color-scheme:light;--ink:#14181d;--mute:#56606c;--line:#dfe4ea;--navy:#1e3a5f;--idle:#a9b5c4;--on:#2f3fe0;--wash:#eceefd;--past:#f4f6f9}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Inter,"Noto Sans Bengali",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+a{color:var(--on);text-underline-offset:3px}ul{list-style:none;margin:0;padding:0}img{display:block}
+.w{max-width:1480px;margin:0 auto;padding:0 clamp(16px,2.4vw,28px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style></head><body>
+<style>
+header .w{display:flex;align-items:center;justify-content:space-between;height:56px}header a{color:var(--ink);text-decoration:none}.br{display:flex;align-items:center;gap:10px;font-weight:600}nav a{font-size:14px;font-weight:500;padding:12px 10px}@media(max-width:640px){.br span{display:none}}header{border-bottom:1px solid var(--line)}header img{border-radius:50%}
+h1{font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.02em;margin:26px 0 8px}
+.st{color:var(--mute);margin:0 0 22px;max-width:none}.st b{color:var(--ink);font-weight:600}.st span{white-space:nowrap;margin-right:18px}
 </style>
-</head>
-<body>
-<header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/img/avatar.jpg" alt="" width="28" height="28"><span>Musa Ibne Mannan</span></a>
-  <nav><a href="/">Home</a><a href="/developer/">Developer</a><a href="/resume/">Résumé</a></nav>
-</div></header>
-<main class="wrap">
-  <h1>My entire life at a glance</h1>
-  <div class="stats">
-    <div><b>26</b><span>books</span></div><div><b>6</b><span>papers</span></div><div><b>860+</b><span>students taught</span></div>
-    <div><b>13</b><span>apps and tools</span></div><div><b>2.4M</b><span>YouTube views</span></div><div><b>3</b><span>albums</span></div><div><b>2</b><span>screenplays</span></div>
-  </div>
-  <div class="chips" id="chips"></div>
-  <div class="chart"><svg id="lifesvg" viewBox="0 0 1680 790" role="img" aria-label="Timeline of Musa Ibne Mannan's life, 1995 to 2026"></svg><div class="tip" id="tip"></div></div>
-  <section class="panel" id="panel" aria-live="polite"></section>
-  <p class="note">Books by first edition; Indian reprints not double counted. Years before 2013 compressed.</p>
-  <div class="list" id="list"></div>
-</main>
-<script>
-(function () {
-'use strict';
-var D = {"years": {"1995": {"life": ["Born on December 31, in Bangladesh"]}, "1998": {"life": ["Learned to read"]}, "1999": {"life": ["Read everything I could find"]}, "2000": {"life": ["Had read about 50 books by age 5", "Started school"], "writing": ["First attempts at stories"]}, "2001": {"life": ["School, reading constantly"], "writing": ["Writing stories"]}, "2002": {"life": ["School, reading constantly"], "writing": ["Writing stories"]}, "2003": {"life": ["School, reading constantly"], "writing": ["Writing stories"]}, "2004": {"life": ["School, reading constantly"], "writing": ["Writing stories"]}, "2005": {"life": ["School, reading constantly"], "writing": ["Writing stories"]}, "2006": {"life": ["Training for the national cricket team, alongside school"], "writing": ["Writing stories"]}, "2007": {"life": ["School and cricket"], "writing": ["Writing stories"]}, "2008": {"life": ["School and cricket"], "writing": ["Writing stories"]}, "2009": {"life": ["School and cricket"], "writing": ["Writing stories"]}, "2010": {"life": ["SSC exam", "Started college (HSC)"]}, "2011": {"life": ["Ran an event management company", "Three big events for BCIC College"]}, "2012": {"life": ["HSC exam", "Event company working toward its own venue"]}, "2013": {"life": ["Started a BSc in mechanical engineering", "The event team scattered to different colleges"], "writing": ["Writing about 8 hours a day, for four years"]}, "2014": {"life": ["Mechanical engineering"], "writing": ["Writing about 8 hours a day"]}, "2015": {"writing": ["Publishers noticed my writing", "Translation: Joyland (272 pages)", "Translation: Velocity (256 pages)"], "public": ["Started writing and speaking publicly in Bangladesh"], "software": ["Spell-check script for my own Bangla manuscripts"]}, "2016": {"writing": ["Novel: মিথস্ক্রিয়া (352 pages)", "Novel: আগুনের দিন শেষ হয়নি (112 pages)", "Translations: Heat Wave, Orphan X, The Girl on the Train", "1.2 million words and 230 stories so far"], "research": ["SCR exhaust after-treatment study begins"], "software": ["Unicode to Bijoy conversion script"]}, "2017": {"life": ["Graduated, BSc in mechanical engineering"], "writing": ["Novel: মৃগতৃষা (368 pages)", "Translation: Fallen by Karin Slaughter (384 pages)", "Screenplay: A Toy Operation Theater"]}, "2018": {"life": ["Marketing executive, Egiye-Cholo.com (January to June)", "Assistant engineer on a refinery project (from September)"], "writing": ["Novel: যে হীরকখণ্ডে ঘুমিয়ে কুকুরদল (448 pages)", "Screenplay: Cracks of 71, for the Bangladesh Army (canceled)"], "public": ["Started making commentary videos regularly, on Facebook"]}, "2019": {"life": ["Caught a faulty pipe platform design after 11 of 151 were built, saving about $1 million", "Became a medical scribe"], "writing": ["Novel: ছারপোকা (432 pages)", "Translations: The Power of Habit, Hit Refresh, The One Minute Manager"]}, "2020": {"life": ["Built a remote ER scribe pilot from scratch for St. John’s in California", "Featured in Business Insider; the program outlasted me"], "writing": ["Novel: জাদুঘর পাতা আছে এই এখানে (448 pages)", "Novel: যে রাতে কাক ডেকেছিল (192 pages)"]}, "2021": {"life": ["Moved to Texas for an MS at Texas State (August)"], "research": ["tRNA biosensor"], "teaching": ["TA for senior design, Texas State"], "writing": ["Books: যুগলবন্দি, মায়াবনবিহারিণী হরিণী, চাহিদারা হন্যে"]}, "2022": {"research": ["Paper: ragweed fiber PLA biocomposites (Int. J. Composite and Constituent Materials)", "Paper: silane-treated ragweed PLA (CAMX 2022)"], "writing": ["Novel: এইখানে জাদুঘর পাতা আমাদের (560 pages)", "Novel: ডিসটোপিয়া", "Started প্রজ্ঞাপারমিতা: every textbook, Class I to XII"], "teaching": ["TA, Texas State"]}, "2023": {"life": ["MS, Texas State (May)", "Started the PhD at UT Dallas (August)"], "research": ["MoS₂ CVD and machine learning begins"], "teaching": ["TA at UTD: MECH 3350 (136 students) and MECH 2320 (about 60)"], "writing": ["Novel: আমরা তোমার শান্তিপ্রিয় শান্ত ছেলে (432 pages)", "প্রজ্ঞাপারমিতা struck down by a militant cyber cell; paused"]}, "2024": {"life": ["Research assistant and lab in-charge, Leem Research Group (June)"], "research": ["CVD growth of MoS₂"], "writing": ["Books: নাস্তিক শিকারী, অবৈজ্ঞানিক কল্পকাহিনী ০১, দাদা ও আমি, জ্যোৎস্নায় নিঃসঙ্গ অন্ধ সুন্দরী"], "software": ["raman|Raman Si Calibrator"]}, "2025": {"research": ["Paper: undergrad SCR work, in Heliyon"], "teaching": ["Instructor of record, ECS 1100 at UTD (35 students)"], "music": ["Album: The Son of Bangladesh", "Album: Dwicharita"], "public": ["Opened AageBangladesh.org", "Started posting video commentary on YouTube"]}, "2026": {"research": ["Review: AI-enabled CVD, npj Advanced Manufacturing (first author)", "Paper: tRF detection, Surfaces and Interfaces", "Under review: hardware-agnostic synthesis, Advanced Materials", "Three more manuscripts finished"], "teaching": ["Instructor of record again (29 students)"], "music": ["Album: Something Bad Happened to Me"], "public": ["YouTube: 25,522 subscribers, 2.4M views, 209,200 hours watched"], "software": ["spell|Bangla Spell Checker, web app", "evidenceshot|Evidence Shot", "schedule|My Schedule", "tubeshift|TubeShift", "avroremote|Avro Remote Patch", "avrotobijoy|Avro to Bijoy, Windows app", "lyricsvideo|Lyrics Video Maker", "texthighlighter|Text Highlighter", "junkcleaner|Junk Cleaner", "promotions|Promotions"]}}, "icons": {"raman": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMmIxZDUyIi8+PHBhdGggZD0iTTI4IDE4NEg1OEw3MCAxNjIgODIgMTg0SDg4TTE2OCAxODRoNmwxMC0yOCAxMCAyOGgzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjggNDZMMTc0IDE4NEg4MnoiIGZpbGw9IiNmZmM4NTciLz48cGF0aCBkPSJNMTAyLjAgMTM2UTEyOCAxMTAuMCAxNTQuMCAxMzZRMTI4IDE2Mi4wIDEwMi4wIDEzNnoiIGZpbGw9IiMyYjFkNTIiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMzYiIHI9IjguOCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yOCAyMDZoMjAwIiBzdHJva2U9IiM4ZjdmZDAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==", "spell": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMTUxNTE1Ii8+PHBhdGggZD0iTTEyOCAzNEwyMjIgMTk2SDM0eiIgZmlsbD0iI2ZmYzg1NyIvPjxwYXRoIGQ9Ik05MC4wIDEyOFExMjggOTAuMCAxNjYuMCAxMjhRMTI4IDE2Ni4wIDkwLjAgMTI4eiIgZmlsbD0iIzE1MTUxNSIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTIuOSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik04MCAyMTZsMjYgMTggNTYtNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIwIi8+PHBhdGggZD0iTTk2IDE3MGwyMiAyMCA0Mi00MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTUxNTE1IiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K", "evidenceshot": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMmExNTM1Ii8+PHBhdGggZD0iTTQ2IDg2VjU4YTEyIDEyIDAgMCAxIDEyLTEyaDI4TTE3MCA0NmgyOGExMiAxMiAwIDAgMSAxMiAxMnYyOE0yMTAgMTUwdjI4YTEyIDEyIDAgMCAxLTEyIDEyaC0yOE04NiAxOTBINThhMTIgMTIgMCAwIDEtMTItMTJ2LTI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjggNjJMMTg0IDE2MEg3MnoiIGZpbGw9IiNmZjcxMzkiLz48cGF0aCBkPSJNOTkuMCAxMjhRMTI4IDk5LjAgMTU3LjAgMTI4UTEyOCAxNTcuMCA5OS4wIDEyOHoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMjgiIHI9IjkuOSIgZmlsbD0iIzJhMTUzNSIvPjxyZWN0IHg9IjcwIiB5PSIyMDYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZmY3MTM5Ii8+PGNpcmNsZSBjeD0iODQiIGN5PSIyMTQiIHI9IjQiIGZpbGw9IiMyYTE1MzUiLz48L3N2Zz4K", "schedule": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMWYxZjI0Ii8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSI5MiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iODAiIGZpbGw9IiNhNmE2YTYiLz48cGF0aCBkPSJNMTI4IDEyOEwxMjggNDhBODAgODAgMCAwIDEgMjA0IDE1MnoiIGZpbGw9IiMwMDAwZmYiLz48cGF0aCBkPSJNMTI4IDEyOEwyMDQgMTUyQTgwIDgwIDAgMCAxIDE1MCAyMDV6IiBmaWxsPSIjMTM1MDFiIi8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIzOCIgZmlsbD0iIzFmMWYyNCIvPjxwYXRoIGQ9Ik0xMjggMTAwTDE1MiAxNDJIMTA0eiIgZmlsbD0iI2ZmYzg1NyIvPjxwYXRoIGQ9Ik0xMTUuMCAxMjhRMTI4IDExNS4wIDE0MS4wIDEyOFExMjggMTQxLjAgMTE1LjAgMTI4eiIgZmlsbD0iIzFmMWYyNCIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iNC40IiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==", "tubeshift": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMGYyYTRhIi8+PHJlY3QgeD0iMjYiIHk9Ijc4IiB3aWR0aD0iMjA0IiBoZWlnaHQ9IjkwIiByeD0iNDUiIGZpbGw9IiM5ZmQzZmYiIG9wYWNpdHk9Ii4yMiIvPjxyZWN0IHg9IjI2IiB5PSI3OCIgd2lkdGg9IjIwNCIgaGVpZ2h0PSI5MCIgcng9IjQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNjZmU5ZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxyZWN0IHg9IjQ4IiB5PSIxMzIiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNCIgcng9IjMiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxODIiIHk9IjEzMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMjggODZMMTY2IDE1NEg5MHoiIGZpbGw9IiNmZmM4NTciLz48cGF0aCBkPSJNMTA4LjAgMTMwUTEyOCAxMTAuMCAxNDguMCAxMzBRMTI4IDE1MC4wIDEwOC4wIDEzMHoiIGZpbGw9IiMwZjJhNGEiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMzAiIHI9IjYuOCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02NiAyMDJoMTEyIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNjggMTg2bDE4IDE2LTE4IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=", "avroremote": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMGIzZDQ2Ii8+PHJlY3QgeD0iNDAiIHk9IjcwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwNCIgcng9IjEyIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSIxNzQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9Ijc4IiB5PSIxOTIiIHdpZHRoPSI3NCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTE1IDg2TDE1MiAxNTJINzh6IiBmaWxsPSIjZmZjODU3Ii8+PHBhdGggZD0iTTk4LjAgMTMwUTExNSAxMTMuMCAxMzIuMCAxMzBRMTE1IDE0Ny4wIDk4LjAgMTMweiIgZmlsbD0iIzBiM2Q0NiIvPjxjaXJjbGUgY3g9IjExNSIgY3k9IjEzMCIgcj0iNS44IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4NCA1NmEzMCAzMCAwIDAgMSAzMCAzME0xODQgMzZhNTAgNTAgMCAwIDEgNTAgNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVmZDNjNSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI4NCIgcj0iNyIgZmlsbD0iIzVmZDNjNSIvPjwvc3ZnPgo=", "avrotobijoy": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMTYzMjRmIi8+PHJlY3QgeD0iMzYiIHk9IjU4IiB3aWR0aD0iODgiIGhlaWdodD0iMTIwIiByeD0iMTAiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI1MCIgeT0iNzgiIHdpZHRoPSI2MCIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjYjhjNGQyIi8+PHJlY3QgeD0iNTAiIHk9Ijk2IiB3aWR0aD0iNDQiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iI2I4YzRkMiIvPjxyZWN0IHg9IjEzMiIgeT0iNzgiIHdpZHRoPSI4OCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMCIgZmlsbD0iI2ZmYzg1NyIvPjxyZWN0IHg9IjE0NiIgeT0iMTUwIiB3aWR0aD0iNjAiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iIzE2MzI0ZiIgb3BhY2l0eT0iLjQ1Ii8+PHJlY3QgeD0iMTQ2IiB5PSIxNjgiIHdpZHRoPSI0NCIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjMTYzMjRmIiBvcGFjaXR5PSIuNDUiLz48cGF0aCBkPSJNMTI4IDg2TDE3MCAxNThIODZ6IiBmaWxsPSIjMTYzMjRmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMDguMCAxMzRRMTI4IDExNC4wIDE0OC4wIDEzNFExMjggMTU0LjAgMTA4LjAgMTM0eiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEzNCIgcj0iNi44IiBmaWxsPSIjMTYzMjRmIi8+PHBhdGggZD0iTTcwIDIwMHE1OCAzNCAxMTYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzYgMTg4bDEyIDEyLTE2IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K", "lyricsvideo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzMzMjQ0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTIxNyIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJwIj48cGF0aCBkPSJNMTI4IDI4TDIzMS45IDIxNkgyNC4xeiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNTYiIGZpbGw9InVybCgjZykiLz48ZyBjbGlwLXBhdGg9InVybCgjcCkiIGZpbGw9IiNmZmM4NTciPjxyZWN0IHg9IjI2IiB5PSIyOCIgd2lkdGg9IjIwNCIgaGVpZ2h0PSIxMDQiLz48cmVjdCB4PSIyNi4wMCIgeT0iMTQ0IiB3aWR0aD0iMjEuNyIgaGVpZ2h0PSI3MiIvPjxyZWN0IHg9IjU2LjM1IiB5PSIxNDQiIHdpZHRoPSIyMS43IiBoZWlnaHQ9IjcyIi8+PHJlY3QgeD0iODYuNzAiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIxMTcuMDUiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIxNDcuNDAiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIxNzcuNzUiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIyMDguMTAiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48L2c+PHBhdGggZD0iTTk0IDEwMlExMjggNjggMTYyIDEwMlExMjggMTM2IDk0IDEwMnoiIGZpbGw9IiMxYjEyMjgiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDIiIHI9IjEyLjciIGZpbGw9IiNmZmYiLz48L3N2Zz4=", "texthighlighter": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTAiIGZpbGw9IiMyMjMxM2YiLz48cmVjdCB4PSI1OCIgeT0iMzYiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTg0IiByeD0iMTAiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iNzgiIHk9IjYyIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExIiByeD0iNSIgZmlsbD0iI2I4YzFjYSIvPjxyZWN0IHg9Ijc4IiB5PSI4NCIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjExIiByeD0iNSIgZmlsbD0iI2I4YzFjYSIvPjxwYXRoIGQ9Ik0zNiAxMTIgTDIyNCAxMDggTDIyMCAxNTQgTDMyIDE1OCBaIiBmaWxsPSIjZmZlNTM0Ii8+PHJlY3QgeD0iNjYiIHk9IjEyNiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxNSIgcng9IjciIGZpbGw9IiMyMjMxM2YiLz4KPHJlY3QgeD0iNzgiIHk9IjE3NiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMSIgcng9IjUiIGZpbGw9IiNiOGMxY2EiLz48cGF0aCBkPSJNMTUwIDEwMCBDMjA2IDkyIDIzNiAxMTIgMjMwIDEzNiBDMjI0IDE2NCAxNTAgMTcyIDEyOCAxNTAgQzExMCAxMzAgMTM0IDEwNCAxNzYgMTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMDMyMmIiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=", "junkcleaner": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTIiIGZpbGw9IiMwZjc2NmUiLz4KPHBhdGggZD0iTTE5MCA0MiBMMTI4IDEyNCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTEwNCAxMDggTDE1MCAxNDIgTDEzOCAxNTggTDkyIDEyNCBaIiBmaWxsPSIjZmJiZjI0Ii8+CjxwYXRoIGQ9Ik04OCAxMjggTDEzNCAxNjIgQzEyNiAxODggMTEyIDIwNiA5MiAyMTggQzc0IDIxMiA1MiAxOTYgNDAgMTgwIEM2MCAxNzAgNzggMTUyIDg4IDEyOCBaIiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik02NiAxOTIgTDk4IDE1OCBNODggMjA2IEwxMTYgMTcwIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE2NCIgY3k9IjIwMCIgcj0iMTAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxOTYiIGN5PSIxODQiIHI9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iMTk4IiBjeT0iMjE0IiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNiIvPjwvc3ZnPgo=", "promotions": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTAiIGZpbGw9IiMxYzFhMjIiLz48cGF0aCBkPSJNNjYgNDZoMTEyYTEyIDEyIDAgMCAxIDEyIDEydjE0MGExMiAxMiAwIDAgMS0xMiAxMkg2NnoiIGZpbGw9IiNmM2VhZDkiLz48cGF0aCBkPSJNNjYgNDZ2MTY0YTE2IDE2IDAgMCAxLTE2LTE2VjYyYTE2IDE2IDAgMCAxIDE2LTE2eiIgZmlsbD0iI2M4YjQ4ZCIvPjxwYXRoIGQ9Ik05NiA3OCBMMjEyIDEyOCBMOTYgMTc4IFoiIGZpbGw9IiNmZjZhNDUiIHN0cm9rZT0iIzFjMWEyMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTEwNiAxMjggUTEzMiAxMDQgMTYwIDEyOCBRMTMyIDE1MiAxMDYgMTI4WiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjEyOCIgcj0iMTEiIGZpbGw9IiMxYzFhMjIiLz48L3N2Zz4K"}, "soft": {"2015": [["script", "Spell-check script"]], "2016": [["script", "Unicode-Bijoy script"]], "2024": [["raman", "Raman Si Calibrator"]], "2026": [["spell", "Illuminati Bangla Spell Checker, web app (Oct)"], ["evidenceshot", "Evidence Shot, Firefox add-on (Oct)"], ["schedule", "My Schedule (Nov)"], ["tubeshift", "TubeShift (Dec)"], ["avroremote", "Avro Remote Patch (Dec)"], ["avrotobijoy", "Avro to Bijoy Converter, Windows app (Dec)"], ["lyricsvideo", "Illuminati Lyrics Video Maker (Dec)"], ["texthighlighter", "Illuminati Text Highlighter (Dec)"], ["junkcleaner", "Illuminati Junk Cleaner (Dec)"], ["promotions", "Illuminati Promotions (Dec)"]]}};
-var LANES = [
-  { k: 'life', name: 'Life', c: '#1e3a5f', y0: 8, y1: 182 },
-  { k: 'writing', name: 'Writing and music', c: '#2f3fe0', y0: 182, y1: 388 },
-  { k: 'research', name: 'Research', c: '#0f7b55', y0: 388, y1: 516 },
-  { k: 'teaching', name: 'Teaching', c: '#c2410c', y0: 516, y1: 560 },
-  { k: 'public', name: 'Public work', c: '#6d28d9', y0: 560, y1: 642 },
-  { k: 'software', name: 'Software', c: '#0e7490', y0: 642, y1: 752 }];
-var BY = {}; LANES.forEach(function (l) { BY[l.k] = l; });
-var BOOKS = { 2015: [0, 2], 2016: [2, 3], 2017: [1, 1], 2018: [1, 0], 2019: [1, 3], 2020: [2, 0], 2021: [3, 0], 2022: [2, 0], 2023: [1, 0], 2024: [4, 0] };
-var PAPERS = { 2022: 2, 2025: 1, 2026: 2 };
-var NS = 'http://www.w3.org/2000/svg';
-function $(id) { return document.getElementById(id); }
-function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-function tx(p, x, y, s, a) { var o = { x: x, y: y, 'font-size': 17, fill: '#222' }; for (var k in (a || {})) o[k] = a[k]; var t = el('text', o, p); t.textContent = s; return t; }
-function tint(hex, f) { var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return 'rgb(' + Math.round(r + (255 - r) * f) + ',' + Math.round(g + (255 - g) * f) + ',' + Math.round(b + (255 - b) * f) + ')'; }
-function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+<div id="frame">
+<header><div class="w"><a class="br" href="/"><img src="/img/avatar.jpg" alt="" width="28" height="28"><span>Musa Ibne Mannan</span></a><nav><a href="/">Home</a><a href="/developer/">Developer</a><a href="/resume/">Résumé</a></nav></div></header>
+<main class="w">
+<h1>My entire life at a glance</h1>
+<p class="st"><span><b>26</b> books</span> <span><b>6,946</b> pages</span> <span><b>5</b> papers, <b>1</b> in review</span> <span><b>860+</b> students</span> <span><b>13</b> apps and tools</span> <span><b>2.4M</b> YouTube views</span> <span><b>3</b> albums</span> <span><b>2</b> screenplays</span></p>
+<style>
+.sc{overflow-x:auto;margin-bottom:8px}.ch{position:relative;min-width:1080px;display:grid;grid-template-columns:104px minmax(0,1fr);user-select:none}
+.tr{position:relative;border-bottom:1px solid var(--line)}.ln{border-bottom:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;justify-content:flex-start;position:sticky;left:0;background:#fff;z-index:6;font-weight:600;font-size:15px;line-height:1.25;color:var(--navy)}
+button.ln:hover,button.ln[aria-pressed=true]{color:var(--on)}
+.ln small b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;color:var(--on);margin-top:14px}.ln small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.bg{position:absolute;inset:0 0 0 104px;pointer-events:none;z-index:0}.bg i{position:absolute;top:0;bottom:0}
+.bg .pr{background:var(--past);left:0}.bg .yr{background:var(--wash);transition:left .15s}
+.tr>*{position:absolute}.tr.dim>*,.ln.dim{opacity:.22}
+.cp:nth-last-child(4){text-indent:10px}.cp{font-weight:600;font-size:14px;color:var(--navy);white-space:nowrap;bottom:0;border-top:3px solid var(--navy);padding-top:5px;height:32px}
+.ms{font-size:13px;line-height:1.3;width:150px;padding-left:8px;border-left:2px solid var(--navy);color:var(--ink)}.ms.r{padding:0 8px 0 0;border:0;border-right:2px solid var(--navy);text-align:right}
+.b{height:34px;font-size:13px;line-height:20px;white-space:nowrap;color:var(--mute)}.b::after{content:"";position:absolute;left:0;right:2px;bottom:4px;height:8px;border-radius:2px;background:var(--idle)}
+.b.r{display:flex;justify-content:flex-end}.b.on{color:var(--ink);font-weight:500}.b.on::after{background:var(--on)}
+.pt{font-size:13px;color:var(--mute);white-space:nowrap}.pt.on{color:var(--ink)}
+.pre{font-size:13px;line-height:1.4;color:var(--mute);left:10px;top:12px}
+.bx{bottom:12px;height:210px;border:1.5px solid #7f8ea2;border-radius:4px;pointer-events:none}.sh{bottom:13px;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:186px}
+.sp{height:160px;background:#7f8ea2;border-radius:2px 2px 0 0;color:#fff;font:500 13px/1 "Noto Sans Bengali",Inter;overflow:hidden;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;white-space:nowrap;position:relative}
+.sp.t{background:#fff;border:1.5px solid #7f8ea2;border-bottom:0}.on .sp{background:var(--on)}.on .sp.t{background:#fff;border-color:var(--on)}.sp:hover{filter:brightness(.8)}
+.sh em{position:absolute;top:-12px;font:600 14px/17px Inter;color:var(--ink);text-align:center;white-space:nowrap}.sh small{display:block;font-size:13px;font-weight:400;color:var(--mute)}
+.on1{bottom:26px;font-size:14px;line-height:1.3;color:var(--mute);padding-left:2px}.on1 b{display:block;font-size:26px;line-height:1.1;letter-spacing:-.02em;color:#56606c;margin-top:8px}.on1 small{display:block;font-size:13px;margin-top:8px}.on1.on b{color:var(--on)}.dt{width:15px;height:15px;border-radius:50%;background:#7f8ea2}.dt.o{background:#fff;border:3px solid #7f8ea2}.on .dt{background:var(--on)}.on .dt.o{background:#fff;border-color:var(--on)}
+.mk{display:flex;gap:4px;align-items:center;justify-content:center}.mk img{width:18px;height:18px}.mk.ap{flex-wrap:wrap;gap:3px}
+.sq{width:22px;height:22px;border-radius:5px;background:#56606c;color:#fff;font:700 11px/22px Inter;text-align:center}
+.ax button{height:44px;text-align:center;font-size:14px;color:var(--mute);top:0}.ax button.on{color:#fff;background:var(--on);font-weight:600}.ax{border:0}.ax+.x{border:0}
+#tip{position:fixed;z-index:20;background:var(--ink);color:#fff;font-size:14px;line-height:1.35;padding:6px 10px;border-radius:4px;pointer-events:none;max-width:280px;display:none}
+</style>
+<div class="sc" id="sc"><div class="ch" id="ch"></div></div>
+<style>
+.pn{padding:18px 0 40px}.pn .hd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:14px}.pn h2{font-size:32px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.nv{width:44px;height:44px;text-align:center;font-size:22px;border:1px solid var(--line);border-radius:6px}.nv:hover{border-color:var(--on)}.hd p{margin:0;color:var(--mute)}
+.cv{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 24px}.cv li{width:112px;font-size:14px;line-height:1.35}.cv img,.nc{width:112px;height:162px;object-fit:cover;border-radius:2px;margin-bottom:6px;box-shadow:0 2px 8px #14181d33}
+.nc{border:1.5px solid #7f8ea2;box-shadow:none;padding:12px 10px;font-weight:600;display:flex;align-items:center;justify-content:center;text-align:center}.cv small{color:var(--mute);font-size:13px;display:block}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 28px}.gr h3{font-size:15px;margin:0 0 4px;color:var(--navy);border-bottom:1px solid var(--line);padding-bottom:4px}
+.gr li{padding:4px 0;font-size:15px;line-height:1.45}.gr small{display:block;color:var(--mute);font-size:13px}.gr li.ic{display:flex;gap:8px;align-items:center}.gr li img{width:20px;height:20px}
+.hy{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:9px 0}.hy b{color:var(--on)}
+.nt{font-size:14px;color:var(--mute);margin:0 0 40px;max-width:75ch}
+#ph{display:none}.phone .sc,.phone .pn{display:none}.phone #ph{display:block}
+.phone .st span{margin-right:12px}
+#ph section{border-left:3px solid var(--line);margin-left:6px;padding:0 0 26px 18px;position:relative}#ph section::before{content:"";position:absolute;left:-9px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--on)}
+#ph h2{font-size:26px;line-height:1.2;margin:0 0 6px}#ph .al{margin:0 0 8px;color:var(--mute);font-size:14px}#ph .c{font-weight:600;color:#fff;background:var(--navy);margin:0 -16px 20px;padding:8px 16px}
+#ph .gr{display:block}#ph .gr h3{margin-top:12px}#ph .cv{gap:10px;margin:6px 0}#ph .cv li{width:88px}#ph .cv img,#ph .nc{width:88px;height:128px}#ph .nc{padding:6px;font-size:13px}
+.mt{display:block;height:6px;background:var(--line);border-radius:3px;margin-top:5px;position:relative}.mt i{position:absolute;top:0;bottom:0;background:var(--on);border-radius:3px}
+</style>
+<section class="pn" id="pn" aria-live="polite"></section>
+<div id="ph"></div>
+<p class="nt">First editions only. Outlined spines are translations.</p>
+</main></div><div id="tip"></div>
+<script>{
+const IC={"raman": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMmIxZDUyIi8+PHBhdGggZD0iTTI4IDE4NEg1OEw3MCAxNjIgODIgMTg0SDg4TTE2OCAxODRoNmwxMC0yOCAxMCAyOGgzNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjggNDZMMTc0IDE4NEg4MnoiIGZpbGw9IiNmZmM4NTciLz48cGF0aCBkPSJNMTAyLjAgMTM2UTEyOCAxMTAuMCAxNTQuMCAxMzZRMTI4IDE2Mi4wIDEwMi4wIDEzNnoiIGZpbGw9IiMyYjFkNTIiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMzYiIHI9IjguOCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yOCAyMDZoMjAwIiBzdHJva2U9IiM4ZjdmZDAiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==", "spell": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMTUxNTE1Ii8+PHBhdGggZD0iTTEyOCAzNEwyMjIgMTk2SDM0eiIgZmlsbD0iI2ZmYzg1NyIvPjxwYXRoIGQ9Ik05MC4wIDEyOFExMjggOTAuMCAxNjYuMCAxMjhRMTI4IDE2Ni4wIDkwLjAgMTI4eiIgZmlsbD0iIzE1MTUxNSIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iMTIuOSIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik04MCAyMTZsMjYgMTggNTYtNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIwIi8+PHBhdGggZD0iTTk2IDE3MGwyMiAyMCA0Mi00MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTUxNTE1IiBzdHJva2Utd2lkdGg9IjEzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K", "evidenceshot": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMmExNTM1Ii8+PHBhdGggZD0iTTQ2IDg2VjU4YTEyIDEyIDAgMCAxIDEyLTEyaDI4TTE3MCA0NmgyOGExMiAxMiAwIDAgMSAxMiAxMnYyOE0yMTAgMTUwdjI4YTEyIDEyIDAgMCAxLTEyIDEyaC0yOE04NiAxOTBINThhMTIgMTIgMCAwIDEtMTItMTJ2LTI4IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMjggNjJMMTg0IDE2MEg3MnoiIGZpbGw9IiNmZjcxMzkiLz48cGF0aCBkPSJNOTkuMCAxMjhRMTI4IDk5LjAgMTU3LjAgMTI4UTEyOCAxNTcuMCA5OS4wIDEyOHoiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMjgiIHI9IjkuOSIgZmlsbD0iIzJhMTUzNSIvPjxyZWN0IHg9IjcwIiB5PSIyMDYiIHdpZHRoPSIxMTYiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjZmY3MTM5Ii8+PGNpcmNsZSBjeD0iODQiIGN5PSIyMTQiIHI9IjQiIGZpbGw9IiMyYTE1MzUiLz48L3N2Zz4K", "schedule": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMWYxZjI0Ii8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSI5MiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iODAiIGZpbGw9IiNhNmE2YTYiLz48cGF0aCBkPSJNMTI4IDEyOEwxMjggNDhBODAgODAgMCAwIDEgMjA0IDE1MnoiIGZpbGw9IiMwMDAwZmYiLz48cGF0aCBkPSJNMTI4IDEyOEwyMDQgMTUyQTgwIDgwIDAgMCAxIDE1MCAyMDV6IiBmaWxsPSIjMTM1MDFiIi8+PGNpcmNsZSBjeD0iMTI4IiBjeT0iMTI4IiByPSIzOCIgZmlsbD0iIzFmMWYyNCIvPjxwYXRoIGQ9Ik0xMjggMTAwTDE1MiAxNDJIMTA0eiIgZmlsbD0iI2ZmYzg1NyIvPjxwYXRoIGQ9Ik0xMTUuMCAxMjhRMTI4IDExNS4wIDE0MS4wIDEyOFExMjggMTQxLjAgMTE1LjAgMTI4eiIgZmlsbD0iIzFmMWYyNCIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEyOCIgcj0iNC40IiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==", "tubeshift": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMGYyYTRhIi8+PHJlY3QgeD0iMjYiIHk9Ijc4IiB3aWR0aD0iMjA0IiBoZWlnaHQ9IjkwIiByeD0iNDUiIGZpbGw9IiM5ZmQzZmYiIG9wYWNpdHk9Ii4yMiIvPjxyZWN0IHg9IjI2IiB5PSI3OCIgd2lkdGg9IjIwNCIgaGVpZ2h0PSI5MCIgcng9IjQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiNjZmU5ZmYiIHN0cm9rZS13aWR0aD0iNiIvPjxyZWN0IHg9IjQ4IiB5PSIxMzIiIHdpZHRoPSIyNiIgaGVpZ2h0PSIxNCIgcng9IjMiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIxODIiIHk9IjEzMiIgd2lkdGg9IjI2IiBoZWlnaHQ9IjE0IiByeD0iMyIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xMjggODZMMTY2IDE1NEg5MHoiIGZpbGw9IiNmZmM4NTciLz48cGF0aCBkPSJNMTA4LjAgMTMwUTEyOCAxMTAuMCAxNDguMCAxMzBRMTI4IDE1MC4wIDEwOC4wIDEzMHoiIGZpbGw9IiMwZjJhNGEiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMzAiIHI9IjYuOCIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik02NiAyMDJoMTEyIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNjggMTg2bDE4IDE2LTE4IDE2IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZjdhM2QiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=", "avroremote": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMGIzZDQ2Ii8+PHJlY3QgeD0iNDAiIHk9IjcwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjEwNCIgcng9IjEyIiBmaWxsPSIjZmZmIi8+PHJlY3QgeD0iMTAwIiB5PSIxNzQiIHdpZHRoPSIzMCIgaGVpZ2h0PSIyMCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9Ijc4IiB5PSIxOTIiIHdpZHRoPSI3NCIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiNmZmYiLz48cGF0aCBkPSJNMTE1IDg2TDE1MiAxNTJINzh6IiBmaWxsPSIjZmZjODU3Ii8+PHBhdGggZD0iTTk4LjAgMTMwUTExNSAxMTMuMCAxMzIuMCAxMzBRMTE1IDE0Ny4wIDk4LjAgMTMweiIgZmlsbD0iIzBiM2Q0NiIvPjxjaXJjbGUgY3g9IjExNSIgY3k9IjEzMCIgcj0iNS44IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE4NCA1NmEzMCAzMCAwIDAgMSAzMCAzME0xODQgMzZhNTAgNTAgMCAwIDEgNTAgNTAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVmZDNjNSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIxODYiIGN5PSI4NCIgcj0iNyIgZmlsbD0iIzVmZDNjNSIvPjwvc3ZnPgo=", "avrotobijoy": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij48cmVjdCB4PSI4IiB5PSI4IiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgcng9IjUyIiBmaWxsPSIjMTYzMjRmIi8+PHJlY3QgeD0iMzYiIHk9IjU4IiB3aWR0aD0iODgiIGhlaWdodD0iMTIwIiByeD0iMTAiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSI1MCIgeT0iNzgiIHdpZHRoPSI2MCIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjYjhjNGQyIi8+PHJlY3QgeD0iNTAiIHk9Ijk2IiB3aWR0aD0iNDQiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iI2I4YzRkMiIvPjxyZWN0IHg9IjEzMiIgeT0iNzgiIHdpZHRoPSI4OCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMCIgZmlsbD0iI2ZmYzg1NyIvPjxyZWN0IHg9IjE0NiIgeT0iMTUwIiB3aWR0aD0iNjAiIGhlaWdodD0iOSIgcng9IjQuNSIgZmlsbD0iIzE2MzI0ZiIgb3BhY2l0eT0iLjQ1Ii8+PHJlY3QgeD0iMTQ2IiB5PSIxNjgiIHdpZHRoPSI0NCIgaGVpZ2h0PSI5IiByeD0iNC41IiBmaWxsPSIjMTYzMjRmIiBvcGFjaXR5PSIuNDUiLz48cGF0aCBkPSJNMTI4IDg2TDE3MCAxNThIODZ6IiBmaWxsPSIjMTYzMjRmIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMDguMCAxMzRRMTI4IDExNC4wIDE0OC4wIDEzNFExMjggMTU0LjAgMTA4LjAgMTM0eiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEyOCIgY3k9IjEzNCIgcj0iNi44IiBmaWxsPSIjMTYzMjRmIi8+PHBhdGggZD0iTTcwIDIwMHE1OCAzNCAxMTYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xNzYgMTg4bDEyIDEyLTE2IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4K", "lyricsvideo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzMzMjQ0YSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzExMTIxNyIvPjwvbGluZWFyR3JhZGllbnQ+PGNsaXBQYXRoIGlkPSJwIj48cGF0aCBkPSJNMTI4IDI4TDIzMS45IDIxNkgyNC4xeiIvPjwvY2xpcFBhdGg+PC9kZWZzPjxyZWN0IHg9IjQiIHk9IjQiIHdpZHRoPSIyNDgiIGhlaWdodD0iMjQ4IiByeD0iNTYiIGZpbGw9InVybCgjZykiLz48ZyBjbGlwLXBhdGg9InVybCgjcCkiIGZpbGw9IiNmZmM4NTciPjxyZWN0IHg9IjI2IiB5PSIyOCIgd2lkdGg9IjIwNCIgaGVpZ2h0PSIxMDQiLz48cmVjdCB4PSIyNi4wMCIgeT0iMTQ0IiB3aWR0aD0iMjEuNyIgaGVpZ2h0PSI3MiIvPjxyZWN0IHg9IjU2LjM1IiB5PSIxNDQiIHdpZHRoPSIyMS43IiBoZWlnaHQ9IjcyIi8+PHJlY3QgeD0iODYuNzAiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIxMTcuMDUiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIxNDcuNDAiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIxNzcuNzUiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48cmVjdCB4PSIyMDguMTAiIHk9IjE0NCIgd2lkdGg9IjIxLjciIGhlaWdodD0iNzIiLz48L2c+PHBhdGggZD0iTTk0IDEwMlExMjggNjggMTYyIDEwMlExMjggMTM2IDk0IDEwMnoiIGZpbGw9IiMxYjEyMjgiLz48Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDIiIHI9IjEyLjciIGZpbGw9IiNmZmYiLz48L3N2Zz4=", "texthighlighter": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTAiIGZpbGw9IiMyMjMxM2YiLz48cmVjdCB4PSI1OCIgeT0iMzYiIHdpZHRoPSIxNDAiIGhlaWdodD0iMTg0IiByeD0iMTAiIGZpbGw9IiNmZmYiLz4KPHJlY3QgeD0iNzgiIHk9IjYyIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjExIiByeD0iNSIgZmlsbD0iI2I4YzFjYSIvPjxyZWN0IHg9Ijc4IiB5PSI4NCIgd2lkdGg9Ijc2IiBoZWlnaHQ9IjExIiByeD0iNSIgZmlsbD0iI2I4YzFjYSIvPjxwYXRoIGQ9Ik0zNiAxMTIgTDIyNCAxMDggTDIyMCAxNTQgTDMyIDE1OCBaIiBmaWxsPSIjZmZlNTM0Ii8+PHJlY3QgeD0iNjYiIHk9IjEyNiIgd2lkdGg9IjEyNCIgaGVpZ2h0PSIxNSIgcng9IjciIGZpbGw9IiMyMjMxM2YiLz4KPHJlY3QgeD0iNzgiIHk9IjE3NiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMSIgcng9IjUiIGZpbGw9IiNiOGMxY2EiLz48cGF0aCBkPSJNMTUwIDEwMCBDMjA2IDkyIDIzNiAxMTIgMjMwIDEzNiBDMjI0IDE2NCAxNTAgMTcyIDEyOCAxNTAgQzExMCAxMzAgMTM0IDEwNCAxNzYgMTAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNlMDMyMmIiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=", "junkcleaner": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTIiIGZpbGw9IiMwZjc2NmUiLz4KPHBhdGggZD0iTTE5MCA0MiBMMTI4IDEyNCIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTEwNCAxMDggTDE1MCAxNDIgTDEzOCAxNTggTDkyIDEyNCBaIiBmaWxsPSIjZmJiZjI0Ii8+CjxwYXRoIGQ9Ik04OCAxMjggTDEzNCAxNjIgQzEyNiAxODggMTEyIDIwNiA5MiAyMTggQzc0IDIxMiA1MiAxOTYgNDAgMTgwIEM2MCAxNzAgNzggMTUyIDg4IDEyOCBaIiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik02NiAxOTIgTDk4IDE1OCBNODggMjA2IEwxMTYgMTcwIiBzdHJva2U9IiMwZjc2NmUiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjE2NCIgY3k9IjIwMCIgcj0iMTAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSIxOTYiIGN5PSIxODQiIHI9IjciIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii44Ii8+PGNpcmNsZSBjeD0iMTk4IiBjeT0iMjE0IiByPSI2IiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuNiIvPjwvc3ZnPgo=", "promotions": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxyZWN0IHg9IjgiIHk9IjgiIHdpZHRoPSIyNDAiIGhlaWdodD0iMjQwIiByeD0iNTAiIGZpbGw9IiMxYzFhMjIiLz48cGF0aCBkPSJNNjYgNDZoMTEyYTEyIDEyIDAgMCAxIDEyIDEydjE0MGExMiAxMiAwIDAgMS0xMiAxMkg2NnoiIGZpbGw9IiNmM2VhZDkiLz48cGF0aCBkPSJNNjYgNDZ2MTY0YTE2IDE2IDAgMCAxLTE2LTE2VjYyYTE2IDE2IDAgMCAxIDE2LTE2eiIgZmlsbD0iI2M4YjQ4ZCIvPjxwYXRoIGQ9Ik05NiA3OCBMMjEyIDEyOCBMOTYgMTc4IFoiIGZpbGw9IiNmZjZhNDUiIHN0cm9rZT0iIzFjMWEyMiIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTEwNiAxMjggUTEzMiAxMDQgMTYwIDEyOCBRMTMyIDE1MiAxMDYgMTI4WiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjEyOCIgcj0iMTEiIGZpbGw9IiMxYzFhMjIiLz48L3N2Zz4K"};
+// ---- ONE LIST. Everything on the page is generated from here. ----
+const NOW=2027;
+const LN=[['life','Life','Study and jobs',88,'School, cricket, an event company'],['writing','Writing and music','<b>6,946</b>pages',284,'Stories since 2000'],['research','Research','',116,''],['teaching','Teaching','860+ students',50,''],['public','Public work','',88,''],['software','Software','',98,'']];
+// lane, row, from, to, label, note
+const R=[['life',0,2013,2017.3,'BSc, mechanical engineering'],['life',1,2018,2018.5,'Marketing','Marketing executive, Egiye-Cholo.com'],['life',0,2018.67,2019.5,'Site engineer','Assistant engineer on a refinery project'],['life',1,2019.5,2021.6,'Medical scribe'],['life',0,2021.6,2023.4,'MS, Texas State'],['life',0,2023.6,NOW,'PhD, UT Dallas'],['life',1,2024.42,NOW,'Lab in-charge','Leem Research Group'],
+['writing',0,2013,2017,'Writing 8 hours a day','230 crime stories, 1.2M words. Online, not in print'],['writing',0,2022,2024,'প্রজ্ঞাপারমিতা','Class I to XII textbooks. Paused in 2023'],
+['research',0,2016,2019,'SCR exhaust study'],['research',0,2021.6,2023.4,'tRNA biosensor'],['research',0,2023.6,NOW,'MoS₂ CVD and machine learning'],['research',1,2022,2023,'Ragweed composites'],
+['teaching',0,2021.67,2023.4,'TA, Texas State'],['teaching',0,2023.6,2024.4,'TA, UT Dallas','MECH 3350 (136 students) and MECH 2320 (about 60)'],['teaching',0,2025.6,NOW,'Instructor','Instructor of record, ECS 1100, UT Dallas'],
+['public',0,2015,2025,'Writer and public commentator, Bangladesh'],['public',0,2025,NOW,'AageBangladesh.org'],['public',1,2018,2025,'Commentary videos, Facebook'],['public',1,2025,NOW,'YouTube commentary']];
+// year, title, pages (0 = missing), original?, cover
+const B=[[2015,'Joyland',272,0,'joyland'],[2015,'Velocity',256,0,'velocity'],[2016,'মিথস্ক্রিয়া',352,1,'mithoskriya'],[2016,'আগুনের দিন শেষ হয়নি',112,1,'aguner-din'],[2016,'Heat Wave',240,0],[2016,'Orphan X',330,0],[2016,'The Girl on the Train',286,0],[2017,'মৃগতৃষা',368,1,'cover-07'],[2017,'Fallen',384,0,'fallen'],[2018,'যে হীরকখণ্ডে ঘুমিয়ে কুকুরদল',448,1,'hirokkhonde'],[2019,'ছারপোকা',432,1,'charpoka'],[2019,'The Power of Habit',302,0,'power-of-habit'],[2019,'Hit Refresh',200,0,'hit-refresh'],[2019,'The One Minute Manager',88,0,'one-minute-manager'],[2020,'জাদুঘর পাতা আছে এই এখানে',448,1,'jadughar-pata-ache'],[2020,'যে রাতে কাক ডেকেছিল',192,1,'je-rate-kak'],[2021,'যুগলবন্দি',160,1,'jugalbandi'],[2021,'মায়াবনবিহারিণী হরিণী',160,1,'mayabonbiharini'],[2021,'চাহিদারা হন্যে',144,1,'chahidara-honye'],[2022,'এইখানে জাদুঘর পাতা আমাদের',560,1,'eikhane-jadughar'],[2022,'ডিসটোপিয়া',160,1,'dystopia'],[2023,'আমরা তোমার শান্তিপ্রিয় শান্ত ছেলে',432,1,'amra-tomar'],[2024,'নাস্তিক শিকারি',118,1,'nastike-shikari'],[2024,'অবৈজ্ঞানিক কল্পকাহিনী ০১',240,1,'ontohin-kolahol'],[2024,'দাদা ও আমি',144,1,'dada-o-ami'],[2024,'জ্যোৎস্নায় নিঃসঙ্গ অন্ধ সুন্দরী',118,1,'jyotsnay-nihshongo']];
+// year, title, venue, link, in review?
+const P=[[2022,'Surface-treated ragweed fiber PLA biocomposites','Int. J. Composite and Constituent Materials'],[2022,'Silane-treated ragweed PLA','CAMX 2022'],[2025,'NOx reduction in diesel exhaust with SCR','Heliyon','https://doi.org/10.1016/j.heliyon.2025.e42399'],[2026,'AI-enabled CVD synthesis, quality control, and autonomous manufacturing of 2D materials','npj Advanced Manufacturing, first author','https://doi.org/10.1038/s44334-026-00109-5'],[2026,'Electrochemical detection of tRF biomarkers','Surfaces and Interfaces','https://doi.org/10.1016/j.surfin.2026.108446'],[2026,'Zero-shot cross-reactor transfer of MoS₂ growth','Advanced Materials, under review','',1]];
+const A='https://aagebangladesh.org/';
+const S=[[2015,'script','Spell-check script'],[2016,'script','Unicode to Bijoy script'],[2024,'raman','Raman Si Calibrator','https://musamannan.com/Mos2/'],[2026,'spell','Bangla Spell Checker',A+'spell/'],[2026,'evidenceshot','Evidence Shot, Firefox add-on'],[2026,'schedule','My Schedule','https://musamannan.com/schedule/'],[2026,'tubeshift','TubeShift'],[2026,'avroremote','Avro Remote Patch',A+'avroremote/'],[2026,'avrotobijoy','Avro to Bijoy Converter',A+'avrotobijoy/'],[2026,'lyricsvideo','Lyrics Video Maker',A+'lyricsvideo/'],[2026,'texthighlighter','Text Highlighter',A+'texthighlighter/'],[2026,'junkcleaner','Junk Cleaner',A+'junkcleaner/'],[2026,'promotions','Promotions',A+'promotions/']];
+// lane, year, text, kind
+const E=[['life',1995,'Born on December 31, in Bangladesh'],['life',1998,'Learned to read'],['life',2000,'50 books read by age 5; started school'],['writing',2000,'First attempts at stories'],['life',2006,'Training for the national cricket team'],['life',2010,'SSC exam; started college'],['life',2011,'Ran an event management company'],['life',2012,'HSC exam'],
+['life',2017,'Graduated, BSc in mechanical engineering'],['life',2019,'Caught a faulty platform design, saving about $1M'],['life',2020,'Built a remote ER scribe pilot, featured in Business Insider'],['life',2021,'Moved to Texas (August)'],['life',2023,'MS (May), PhD began (August)'],
+['writing',2017,'Screenplay: A Toy Operation Theater','s'],['writing',2018,'Screenplay: Cracks of 71 (canceled)','s'],['writing',2025,'Album: The Son of Bangladesh','a'],['writing',2025,'Album: Dwicharita','a'],['writing',2026,'Album: Something Bad Happened to Me','a'],
+['research',2026,'Three more manuscripts'],['teaching',2025,'35 students'],['teaching',2026,'29 students'],['public',2026,'25,522 subscribers, 2.4M views, 209,200 hours']];
+const CH=[[1995,2013,'Growing up'],[2013,2017,'Engineering school'],[2017,2021.6,'Working years'],[2021.6,NOW,'Texas']];
+const M=[[2015,'First books published'],[2019.2,'Caught a design fault, saved about $1M'],[2021.6,'Moved to Texas'],[2024.42,'Took charge of the lab',1],[2020.3,'Remote ER pilot',1],[2026.95,'First-author paper, npj',0,1]];
 
-var Y0 = 1995, Y1 = 2027, NOW = 2026, L = 170, W = 1680, PW = W - L - 10, SPLIT = 0.2, BOT = 752;
-function X(y) { return y <= 2013 ? L + SPLIT * PW * (y - Y0) / 18 : L + SPLIT * PW + (1 - SPLIT) * PW * (y - 2013) / 14; }
-function yearAt(x) { for (var y = Y0; y < Y1; y++) if (x >= X(y) && x < X(y + 1)) return y; return x < L ? null : NOW; }
-var svg = $('lifesvg'), grid = el('g', {}, svg), hl = el('rect', { x: 0, y: 8, width: 0, height: BOT - 8, fill: '#111', opacity: .05 }, svg);
-for (var y = Y0; y <= Y1; y++) { var big = y >= 2013, lab = big ? y < 2027 : (y % 5 === 0);
-  el('line', { x1: X(y), y1: 8, x2: X(y), y2: BOT, stroke: lab ? '#eee' : '#f7f7f7' }, grid);
-  if (lab) tx(grid, big ? (X(y) + X(y + 1)) / 2 : X(y), BOT + 30, String(y), { 'text-anchor': 'middle', 'font-size': big ? 18 : 17, fill: '#666', class: 'ylab', 'data-y': y }); }
-el('line', { x1: X(2013), y1: 8, x2: X(2013), y2: BOT, stroke: '#ccc', 'stroke-dasharray': '5 5' }, grid);
-var G = {}, C;
-LANES.forEach(function (l) { G[l.k] = el('g', { class: 'lane', 'data-k': l.k }, svg); el('rect', { x: 0, y: l.y0, width: W, height: l.y1 - l.y0, fill: 'transparent' }, G[l.k]); });
-function lane(k) { C = G[k]; var l = BY[k], yy = l.y0 + 34; el('rect', { x: 0, y: yy - 13, width: 5, height: 18, fill: l.c }, C); tx(C, 13, yy + 2, l.name === 'Writing and music' ? 'Writing, music' : l.name, { 'font-size': 19, 'font-weight': 600, fill: l.c }); }
-function band(k, a, b, yy, h, label, fs, strong) { var c = BY[k].c;
-  el('rect', { x: X(a) + 1, y: yy, width: Math.max(6, X(b) - X(a) - 3), height: h, rx: 4, fill: tint(c, strong ? .72 : .87), stroke: c, 'stroke-width': 1.4 }, C);
-  if (label) tx(C, X(a) + 9, yy + h / 2 + 6, label, { 'font-size': fs || 17, fill: '#111' }); }
+const pg=b=>b.reduce((s,b)=>s+b[2],0).toLocaleString('en-US')+' pp',$=i=>document.getElementById(i),PR=13,X=y=>y<=2013?(y-1995)/18*PR:PR+(y-2013)/14*(100-PR),pos=(a,b)=>`left:${X(a)}%;width:${X(b)-X(a)}%`;
+const yrs=[...Array(14)].map((_,i)=>2013+i),runs=(y,k)=>R.filter(r=>(!k||r[0]==k)&&r[2]<y+1&&r[3]>y),n=(c,s)=>c+' '+s+(c==1?'':'s');
+let yr=2024,ln=null,hv=null;
+const at=(y,c)=>` data-a="${y}" data-b="${c||y+1}"`;
+function lane(l){let k=l[0],h='';
+ if(l[4])h+=`<div class="pre" style="width:calc(${PR}% - 16px)">${l[4]}</div>`;
+ R.filter(r=>r[0]==k).forEach(r=>h+=`<div class="b${r[2]>=2025?' r':''}"${at(r[2],r[3])} data-t="${r[5]||r[4]}" style="${pos(r[2],r[3])};top:${8+r[1]*36}px">${r[4]}</div>`);
+ if(k=='writing')h+=`<div class="on1"${at(2013,2017)} style="${pos(2013,2015)}"><b>230</b>crime stories<b>1.2M</b>words<small>Online, not in print</small></div><div class="bx" style="${pos(2015,NOW)}"></div><div class="on1"${at(2015,2025)} style="left:calc(${X(2025)}% + 10px);width:calc(${X(NOW)-X(2025)}% - 14px)"><b>26</b>hardcover books, published in<b>2</b>countries</div>`;
+ for(const y of yrs){const c=(cls,top,x)=>`<div class="${cls}"${at(y)} style="${pos(y,y+1)};${top}">${x}</div>`;
+  if(k=='writing'){const b=B.filter(b=>b[0]==y),s=E.filter(e=>e[1]==y&&e[3]);
+   if(s.length)h+=c('pt','top:8px;line-height:17px;text-align:center',s[0][3]=='s'?'Screen-<br>play':s.length>1?s.length+'<br>albums':'1<br>album');
+   if(b.length)h+=c('sh','',`<em>${pg(b)}<small>${n(b.length,'book')}</small></em>`+b.map(b=>`<div class="sp${b[3]?'':' t'}" data-t="${b[1]}${b[2]?', '+b[2]+' pages':''}${b[3]?'':' (translation)'}" style="width:${b[2]/14.4}%">${b[2]>=350&&b[3]?b[1]:''}</div>`).join(''))}
+  if(k=='research'){const p=P.filter(p=>p[0]==y);if(p.length)h+=c('mk','top:86px',p.map(p=>`<i class="dt${p[4]?' o':''}" data-t="${p[1]}. ${p[2]}"></i>`).join(''))}
+  if(k=='software'){const s=S.filter(s=>s[0]==y);if(s.length)h+=c('mk ap',s.length>4?'top:6px':'top:36px',s.map(s=>s[1]=='script'?`<i class="sq" data-t="${s[2]}">{ }</i>`:`<img src="${IC[s[1]]}" alt="${s[2]}" data-t="${s[2]}">`).join(''))}}
+ if(k=='research')h+=`<div class="pt" style="right:${100-X(2022)+.6}%;top:83px">Papers</div>`;
+ return `<button class="ln" data-l="${k}">${l[1]}${l[2]?`<small>${l[2]}</small>`:''}</button><div class="tr" data-l="${k}" style="height:${l[3]}px">${h}</div>`}
+$('ch').innerHTML=`<div class="bg"><i class="pr" style="width:${PR}%"></i><i class="yr" id="cu"></i></div><div class="ln" style="border:0"></div><div class="tr" style="height:124px;border:0">`+M.map(m=>`<div class="ms${m[3]?' r':''}" style="${m[3]?`right:${100-X(m[0])}%`:`left:${X(m[0])}%`};top:${m[2]?46:2}px;height:${m[2]?46:90}px${m[0]==2020.3?';width:84px':''}">${m[1]}</div>`).join('')+CH.map(c=>`<div class="cp" style="left:calc(${X(c[0])}% + 1px);width:calc(${X(c[1])-X(c[0])}% - 4px)">${c[2]}</div>`).join('')+'</div>'+LN.map(lane).join('')+`<div class="ln" style="border:0"></div><div class="tr ax" style="height:44px"><button data-y="0" style="left:0;width:${PR}%">1995 to 2012</button>${yrs.map(y=>`<button data-y="${y}" style="${pos(y,y+1)}">${y}</button>`).join('')}</div>`;
 
-lane('life'); var c0 = BY.life.c;
-band('life', 2000, 2010, 24, 44, 'School'); band('life', 2010, 2012.95, 24, 44, 'College', 11); band('life', 2013, 2017, 24, 44, 'BSc, mechanical engineering');
-band('life', 2018.67, 2019.5, 24, 44, 'Engineer', 13); band('life', 2019.5, 2021.6, 24, 44, 'Medical scribe'); band('life', 2021.6, 2023.4, 24, 44, 'MS, Texas State'); band('life', 2023.6, 2027, 24, 44, 'PhD, UT Dallas');
-band('life', 2006, 2010, 76, 32, 'Cricket', 15, 1); band('life', 2011, 2012.95, 76, 32, '', 0, 1); band('life', 2018, 2018.5, 76, 32, '', 0, 1);
-el('line', { x1: X(1998), y1: 124, x2: X(2027), y2: 124, stroke: c0, 'stroke-width': 2, opacity: .3 }, C);
-tx(C, X(2027) - 6, 116, 'reading, all along', { 'text-anchor': 'end', 'font-size': 14, fill: c0 });
-[[1996, 'Born', 146], [2000, '50 books by age 5', 146], [2010, 'SSC', 168], [2012.4, 'HSC', 146], [2017, 'Graduated', 146], [2018.25, 'Egiye-Cholo.com', 168], [2019.2, '$1M design fault caught', 146], [2020.3, 'Remote ER scribe pilot', 168]].forEach(function (m) {
-  el('line', { x1: X(m[0]), y1: 124, x2: X(m[0]), y2: m[2] - 15, stroke: '#ccc' }, C); el('circle', { cx: X(m[0]), cy: 124, r: 5, fill: c0 }, C); tx(C, X(m[0]) + 4, m[2], m[1], { 'font-size': 15, fill: '#333' }); });
-
-lane('writing'); var B = BY.writing.c;
-band('writing', 2013, 2016.95, 196, 30, '8 h a day: 1.2M words, 230 stories', 15);
-[2017.5, 2018.5].forEach(function (y) { el('path', { d: 'M' + (X(y) - 9) + ' 211l9-10 9 10-9 10z', fill: B }, C); });
-tx(C, X(2018.5) + 15, 217, 'screenplays', { 'font-size': 15, fill: B, 'font-weight': 600 });
-band('writing', 2022, 2023.95, 196, 30, 'প্রজ্ঞাপারমিতা (paused)', 14);
-[[2025, 2], [2026, 1]].forEach(function (m) { var c = (X(m[0]) + X(m[0] + 1)) / 2; for (var i = 0; i < m[1]; i++) tx(C, c + (i - (m[1] - 1) / 2) * 24, 220, '\u266B', { 'text-anchor': 'middle', 'font-size': 25, fill: B }); });
-tx(C, X(2025) - 8, 218, 'albums', { 'text-anchor': 'end', 'font-size': 15, fill: B, 'font-weight': 600 });
-Object.keys(BOOKS).forEach(function (k) { var o = BOOKS[k][0], t = BOOKS[k][1], x = X(+k) + 8, w = X(+k + 1) - X(+k) - 16, yy = 378;
-  for (var i = 0; i < o + t; i++) { yy -= 23; el('rect', { x: x, y: yy, width: w, height: 19, rx: 2, fill: i < o ? B : '#b9bfd6' }, C); }
-  tx(C, x + w / 2, yy - 7, String(o + t), { 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 600, fill: '#111' }); });
-el('rect', { x: 170, y: 262, width: 14, height: 14, rx: 2, fill: B }, C); tx(C, 190, 274, 'original novel', { 'font-size': 15 });
-el('rect', { x: 170, y: 286, width: 14, height: 14, rx: 2, fill: '#b9bfd6' }, C); tx(C, 190, 298, 'translation', { 'font-size': 15 });
-
-lane('research'); var R = BY.research.c;
-band('research', 2016, 2018.95, 404, 30, 'SCR exhaust study'); band('research', 2021.6, 2023.4, 404, 30, 'tRNA biosensor'); band('research', 2023.6, 2027, 404, 30, 'MoS\u2082 CVD and ML');
-band('research', 2022, 2022.95, 438, 22, 'Ragweed', 12, 1);
-tx(C, 13, 484, 'papers', { 'font-size': 15, fill: R });
-Object.keys(PAPERS).forEach(function (k) { var n = PAPERS[k], c = (X(+k) + X(+k + 1)) / 2; for (var i = 0; i < n; i++) el('circle', { cx: c + (i - (n - 1) / 2) * 24, cy: 480, r: 9, fill: R }, C); });
-el('circle', { cx: (X(2026) + X(2027)) / 2 + 12, cy: 503, r: 7.5, fill: '#fff', stroke: R, 'stroke-width': 2.6 }, C);
-tx(C, (X(2026) + X(2027)) / 2, 508, 'in review', { 'text-anchor': 'end', 'font-size': 13, fill: '#555' });
-
-lane('teaching');
-band('teaching', 2021.67, 2023.4, 524, 28, 'TA, Texas State', 15); band('teaching', 2023.6, 2024.4, 524, 28, 'TA, UTD', 14); band('teaching', 2025.6, 2027, 524, 28, 'Instructor', 14);
-tx(C, X(2021.67) - 10, 544, '860+ students in all', { 'text-anchor': 'end', 'font-size': 15, fill: BY.teaching.c, 'font-weight': 600 });
-
-lane('public');
-band('public', 2015, 2025, 568, 28, 'Writer and public commentator, Bangladesh', 15); band('public', 2025, 2027, 568, 28, 'AageBangladesh.org', 14, 1);
-band('public', 2018, 2025, 602, 28, 'Commentary videos, Facebook', 15); band('public', 2025, 2027, 602, 28, 'YouTube, 2.4M views', 13, 1);
-
-lane('software');
-var SZ = 28, GAP = 4, SY = 656;
-Object.keys(D.soft).forEach(function (k) { var list = D.soft[k], wide = list.length > 4, x0 = X(wide ? +k - 1 : +k) + 8, w = X(+k + 1) - x0 - 6, per = Math.max(1, Math.floor((w + GAP) / (SZ + GAP)));
-  list.forEach(function (a, i) { var x = x0 + (i % per) * (SZ + GAP), yy = SY + Math.floor(i / per) * (SZ + GAP);
-    if (a[0] === 'script') { el('rect', { x: x, y: yy, width: SZ, height: SZ, rx: 7, fill: '#555' }, C); tx(C, x + SZ / 2, yy + 19, '{ }', { 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#fff' }); tx(C, x, yy + SZ + 17 + (k === '2016' ? 19 : 0), a[1], { 'font-size': 14, fill: '#333' }); }
-    else { var im = el('image', { x: x, y: yy, width: SZ, height: SZ }, C); im.setAttribute('href', D.icons[a[0]]); } });
-  if (wide) tx(C, x0, SY + 2 * (SZ + GAP) + 16, list.length + ' apps in ' + k, { 'font-size': 14, fill: BY.software.c, 'font-weight': 600 }); });
-tx(C, X(2024) + 8, SY + SZ + 17, 'Raman tool', { 'font-size': 14, fill: '#333' });
-
-/* ---------- state and panel ---------- */
-var S = { lane: null, year: NOW };
-function laneItems(k, y) { var d = D.years[y] || {}; var it = (d[k] || []).slice(); if (k === 'writing' && d.music) it = it.concat(d.music.map(function (m) { return '\u266B ' + m; })); return it; }
-function itemHtml(s) { var p = s.indexOf('|'); if (p > 0 && D.icons[s.slice(0, p)]) return '<li class="app"><img src="' + D.icons[s.slice(0, p)] + '" alt="">' + esc(s.slice(p + 1)) + '</li>'; return '<li>' + esc(s) + '</li>'; }
-function yearsOf(k) { return Object.keys(D.years).map(Number).filter(function (y) { return laneItems(k, y).length; }).sort(function (a, b) { return b - a; }); }
-function groupsOf(k) { var out = []; yearsOf(k).forEach(function (y) { var key = JSON.stringify(laneItems(k, y)), g = out[out.length - 1];
-  if (g && g.key === key && g.from === y + 1) g.from = y; else out.push({ key: key, from: y, to: y }); }); return out; }
-function chipsRender() {
-  $('chips').innerHTML = '<button type="button" data-k="" aria-pressed="' + (!S.lane) + '">All</button>' + LANES.map(function (l) {
-    return '<button type="button" data-k="' + l.k + '" style="--c:' + l.c + '" aria-pressed="' + (S.lane === l.k) + '"><i></i>' + l.name + '</button>'; }).join('') +
-    '<span class="hint">Click a row to isolate it, or a year to see all of it.</span>'; }
-function render(scroll) {
-  chipsRender();
-  svg.classList.toggle('iso', !!S.lane);
-  LANES.forEach(function (l) { G[l.k].classList.toggle('on', S.lane === l.k); });
-  hl.setAttribute('x', X(S.year)); hl.setAttribute('width', X(S.year + 1) - X(S.year));
-  var P = $('panel');
-  if (S.lane) { var l = BY[S.lane], gs = groupsOf(S.lane);
-    P.innerHTML = '<div class="ph"><h2 style="color:' + l.c + '">' + l.name + '</h2><span class="sub">newest first</span><span class="sp"></span><button type="button" id="pAll">Show all lanes</button></div>' +
-      '<div class="hist" id="hist">' + gs.map(function (g) { var on = S.year >= g.from && S.year <= g.to; return '<div class="hrow' + (on ? ' cur' : '') + '" data-y="' + g.to + '" style="--c:' + l.c + '"><b>' + (g.from === g.to ? g.to : g.from + ' to ' + g.to) + '</b><ul class="items" style="--c:' + l.c + '">' + laneItems(S.lane, g.to).map(itemHtml).join('') + '</ul></div>'; }).join('') + '</div>';
-    $('pAll').onclick = function () { S.lane = null; render(); };
-    Array.prototype.forEach.call(P.querySelectorAll('.hrow'), function (r) { r.onclick = function () { S.year = +r.getAttribute('data-y'); render(); }; });
-    var cur = P.querySelector('.hrow.cur'); if (cur && scroll !== false) { var h = $('hist'); h.scrollTop = cur.offsetTop - h.clientHeight / 2 + cur.clientHeight / 2; }
-  } else {
-    var cards = LANES.map(function (l) { var it = laneItems(l.k, S.year); return it.length ? '<div class="card" data-k="' + l.k + '" style="--c:' + l.c + '"><h3>' + l.name + '</h3><ul class="items" style="--c:' + l.c + '">' + it.map(itemHtml).join('') + '</ul></div>' : ''; }).join('');
-    P.innerHTML = '<div class="ph"><h2>' + S.year + '</h2><button type="button" id="pPrev" aria-label="Previous year">&#8249;</button><button type="button" id="pNext" aria-label="Next year">&#8250;</button><span class="sub">Click a card to follow that lane through every year.</span></div>' +
-      (cards ? '<div class="cards">' + cards + '</div>' : '<p class="empty">Growing up.</p>');
-    $('pPrev').onclick = function () { step(-1); }; $('pNext').onclick = function () { step(1); };
-    Array.prototype.forEach.call(P.querySelectorAll('.card'), function (c) { c.onclick = function () { S.lane = c.getAttribute('data-k'); render(); }; });
-  }
-}
-function step(d) { var y = S.year + d; if (y < Y0 || y > NOW) return; S.year = y; render(); }
-function pt(e) { var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
-function laneAt(y) { for (var i = 0; i < LANES.length; i++) if (y >= LANES[i].y0 && y < LANES[i].y1) return LANES[i].k; return null; }
-svg.addEventListener('click', function (e) { var p = pt(e), yr = yearAt(p.x), ln = laneAt(p.y);
-  if (p.y >= BOT) { if (yr) { S.year = Math.min(yr, NOW); S.lane = null; } }
-  else if (ln) { if (S.lane === ln && (!yr || Math.min(yr, NOW) === S.year)) S.lane = null; else { S.lane = ln; if (yr) S.year = Math.min(yr, NOW); } }
-  render(); });
-var tip = $('tip');
-svg.addEventListener('mousemove', function (e) { var p = pt(e), yr = yearAt(p.x), ln = laneAt(p.y), r = svg.getBoundingClientRect();
-  var label = p.y >= BOT ? (yr ? 'Everything in ' + Math.min(yr, NOW) : '') : (ln ? BY[ln].name + (yr ? ' · ' + Math.min(yr, NOW) : '') : '');
-  tip.textContent = label; tip.style.opacity = label ? 1 : 0; tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; });
-svg.addEventListener('mouseleave', function () { tip.style.opacity = 0; });
-$('chips').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S.lane = b.getAttribute('data-k') || null; render(); listRender(); });
-document.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'Escape') { S.lane = null; render(); } });
-render();
-
-/* ---------- phone: year cards, filtered by the lane chips ---------- */
-function listRender() {
-  var ys = Object.keys(D.years).map(Number).sort(function (a, b) { return b - a; }).filter(function (y) { return y >= 2010 || [1995, 2000, 2006].indexOf(y) > -1; });
-  $('list').innerHTML = ys.map(function (y) { var blocks = LANES.filter(function (l) { return !S.lane || l.k === S.lane; }).map(function (l) { var it = laneItems(l.k, y); return it.length ? '<div class="blk"><h3 style="--c:' + l.c + '">' + l.name + '</h3><ul class="items" style="--c:' + l.c + '">' + it.map(itemHtml).join('') + '</ul></div>' : ''; }).join('');
-    return blocks ? '<div class="yc"><h2>' + y + '</h2>' + blocks + '</div>' : ''; }).join(''); }
-listRender();
-})();
-</script>
-</body>
-</html>
+const span=r=>(r[2]|0)+(r[3]==NOW?' to now':(Math.ceil(r[3])-1)==(r[2]|0)?'':' to '+(Math.ceil(r[3])-1)),lk=(t,u)=>u?`<a href="${u}">${t}</a>`:t;
+const covers=y=>{const b=B.filter(b=>b[0]==y);return b.length?`<ul class="cv">${b.map(b=>`<li>${b[4]?`<img src="/img/books/${b[4]}.jpg" alt="" loading="lazy">`:`<div class="nc">${b[1]}</div>`}${b[4]?b[1]:''}<small>${b[2]+' pages'+(b[3]?'':', translation')}</small></li>`).join('')}</ul>`:''};
+function items(k,y,ph){let r=runs(y,k);if(ph)r=r.filter(r=>(r[2]|0)==y);
+ return r.map(r=>`<li>${r[4]}<small>${r[5]?r[5]+'. ':''}${span(r)}</small>${ph?`<span class="mt"><i style="left:${(r[2]-2013)/.14}%;width:${(r[3]-r[2])/.14}%"></i></span>`:''}</li>`).join('')
+ +E.filter(e=>e[0]==k&&e[1]==y).map(e=>`<li>${e[2]}</li>`).join('')+(k=='research'?P.filter(p=>p[0]==y).map(p=>`<li>${lk(p[1],p[3])}<small>${p[2]}</small></li>`).join(''):'')
+ +(k=='software'?S.filter(s=>s[0]==y).map(s=>`<li class="ic">${IC[s[1]]?`<img src="${IC[s[1]]}" alt="">`:''}<span>${lk(s[2],s[3])}</span></li>`).join(''):'')}
+const grid=(y,ph)=>'<div class="gr">'+LN.map(l=>{const h=items(l[0],y,ph);return h?`<div><h3>${l[1]}</h3><ul>${h}</ul></div>`:''}).join('')+'</div>';
+const early=()=>E.filter(e=>e[1]<2013).map(e=>`<div class="hy"><b>${e[1]}</b><span>${e[2]}</span></div>`).join('');
+function mark(y){const a=y||1995,b=y?y+1:2013;$('cu').style.cssText=pos(a,b);document.querySelectorAll('#ch [data-a]').forEach(e=>e.classList.toggle('on',+e.dataset.a<b&&+e.dataset.b>a));document.querySelectorAll('.ax button').forEach(e=>e.classList.toggle('on',+e.dataset.y==y))}
+function draw(){mark(yr);document.querySelectorAll('#ch [data-l]').forEach(e=>{e.classList.toggle('dim',!!ln&&e.dataset.l!=ln);if(e.tagName=='BUTTON')e.setAttribute('aria-pressed',e.dataset.l==ln)});
+ let h='';if(ln){const l=LN.find(l=>l[0]==ln);h=`<div class="hd"><h2>${l[1]}</h2><button class="nv" data-g="x" aria-label="Back to one year">×</button></div>`+[...yrs].reverse().map(y=>{const b=ln=='writing'?B.filter(b=>b[0]==y).map(b=>`<li>${b[1]}<small>${b[3]?'Original':'Translation'}${b[2]?', '+b[2]+' pages':''}</small></li>`).join(''):'',x=b+items(ln,y,1);return x?`<div class="hy"><b>${y}</b><ul class="gr">${x}</ul></div>`:''}).join('')}
+ else{const r=yr?runs(yr).length:0,b=B.filter(b=>b[0]==yr).length;h=`<div class="hd"><h2>${yr||'1995 to 2012'}</h2><button class="nv" data-g="-1" aria-label="Earlier">‹</button><button class="nv" data-g="1" aria-label="Later">›</button><p>${yr?r+' running'+(b?', '+n(b,'book')+', '+pg(B.filter(b=>b[0]==yr)).replace('pp','pages'):''):''}</p></div>`+(yr?covers(yr)+grid(yr):early())}
+ $('pn').innerHTML=h}
+const go=d=>{ln=null;yr=!yr?(d>0?2013:0):yr+d<2013?0:Math.min(2026,yr+d);draw()};
+$('pn').onclick=e=>{const g=e.target.closest('[data-g]');if(g)g.dataset.g=='x'?(ln=null,draw()):go(+g.dataset.g)};
+const yAt=e=>{const r=document.querySelector('.ax').getBoundingClientRect(),p=(e.clientX-r.left)/r.width*100;return p<0?null:p<PR?0:Math.min(2026,2013+Math.floor((p-PR)/(100-PR)*14))};
+$('ch').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.l)ln=ln==b.dataset.l?null:b.dataset.l;else if(b&&b.dataset.y)yr=+b.dataset.y,ln=null;else{const y=yAt(e);if(y==null)return;yr=y;ln=null}draw()};
+$('ch').onpointermove=e=>{if(e.pointerType!='mouse')return;const y=e.target.closest('button.ln')?yr:yAt(e)??yr;if(y!==hv)mark(hv=y);const t=e.target.closest('[data-t]'),T=$('tip');T.style.display=t?'block':'none';if(t){T.textContent=t.dataset.t;T.style.left=Math.min(e.clientX+14,innerWidth-T.offsetWidth-8)+'px';T.style.top=e.clientY+18+'px'}};
+$('ch').onpointerleave=()=>{hv=null;mark(yr);$('tip').style.display='none'};
+addEventListener('keydown',e=>{if(e.key=='ArrowLeft'||e.key=='ArrowRight'){if(document.activeElement==$('sc'))return;go(e.key=='ArrowLeft'?-1:1)}if(e.key=='Escape'){ln=null;draw()}});
+$('ph').innerHTML=[...yrs].reverse().map(y=>{const c=[...CH].reverse().find(c=>(c[1]==NOW?2026:Math.ceil(c[1])-1)==y&&c[0]>=2013);return(c?`<div class="c">${c[2]}</div>`:'')+`<section><h2>${y}</h2>${(o=>o.length?`<p class="al">Still running: ${o.map(r=>r[4]).join('; ')}</p>`:'')(runs(y).filter(r=>(r[2]|0)<y))}${covers(y)}${grid(y,1)}</section>`}).join('')+`<div class="c">Growing up, 1995 to 2012</div>`+early();
+let ph=null;const view=()=>{const p=innerWidth<640;if(p===ph)return;ph=p;$('frame').className=p?'phone':'';if(!p)$('sc').scrollLeft=9999};
+addEventListener('resize',view);
+draw();view();
+}</script></body></html>
