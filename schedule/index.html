@@ -28,9 +28,12 @@ h1{font-size:clamp(32px,5vw,50px)}
 .sub{color:var(--mut);margin:6px 0 0}
 header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 #save{font-size:13px;color:var(--mut)}
-.clock .face{display:inline-flex;align-items:baseline;gap:8px;padding:6px 16px 8px;border-radius:12px;background:linear-gradient(180deg,#25304f,#111830);color:#f3f5fb;font:600 clamp(32px,5vw,50px)/1.05 'Source Serif 4',Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 3px 0 #070b18,0 10px 20px rgba(12,18,38,.22)}
-.clock .face .ap{font:700 .32em/1 Inter,system-ui,sans-serif;letter-spacing:.08em;color:#f39a3d}
-
+@font-face{font-family:DSEG7;src:url(fonts/DSEG7Classic-Italic.woff2) format('woff2');font-display:swap}
+.clock .face{position:relative;display:inline-flex;align-items:flex-end;gap:10px;color:var(--ink);font-weight:400;line-height:1;white-space:nowrap}
+.clock .face .ap{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;align-self:center;margin-bottom:-.6em}
+.clock .face .lcd{position:relative;font:clamp(32px,5vw,50px)/1 DSEG7,'Source Serif 4',monospace}
+.clock .face .lcd .gh{position:absolute;inset:0;opacity:.1}
+.clock .face .lcd .on{position:relative}
 .cchip{display:inline-block;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
 .cchip.cw{background:var(--co);color:#fff}
 .cchip.cd{background:light-dark(#fdeedd,#3a2714);color:light-dark(#9a4806,#f6b46c)}
@@ -139,7 +142,7 @@ body.ro a[href="#setup"]{display:none}.ppb{background:repeating-linear-gradient(
 .chips{display:inline-flex;flex-wrap:wrap;gap:4px;margin-right:6px;vertical-align:middle}.chip{min-height:30px;padding:0 10px;font-size:13px;border-radius:99px;background:var(--pale);color:var(--ink);border:1px dashed var(--og)}
 #pwP,#edP{position:fixed;inset:0;background:rgba(10,14,30,.45);display:grid;place-items:center;z-index:20;padding:16px;overflow:auto}#pwP>form,#edP>form{background:var(--bg);border-radius:14px;padding:22px;max-width:560px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}#edP.hide,#pwP.hide{display:none}.ehl{margin:0;padding:10px 12px;background:var(--pale);border-radius:8px}
 .lnk{all:unset;cursor:pointer;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:3px}.lnk:hover{text-decoration-color:var(--co)}.lnk:focus-visible{outline:3px solid var(--or)}
-header .wrap{flex-direction:column-reverse;align-items:stretch!important}.clock{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:6px}.clock #save{margin:0 0 0 auto!important;font-size:13px}.clock #clkZ{font-size:11px;color:var(--mut);letter-spacing:.02em}
+header .wrap{flex-direction:column-reverse;align-items:stretch!important}.clock{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 10px;padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:6px}.clock #save{margin:0 0 0 auto!important;font-size:13px}.clock #clkZ{font-size:11px;color:var(--mut);letter-spacing:.02em}
 #adjP{position:fixed;inset:0;background:rgba(10,14,30,.45);display:grid;place-items:center;z-index:20;padding:16px}#adjP>form{background:var(--bg);border-radius:14px;padding:20px;max-width:440px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
 .day .rt{font-size:13px;text-align:right;white-space:nowrap;color:var(--mut)}
 .day .tl{grid-column:2/4;font-size:13px;color:var(--mut);margin-top:-4px}
@@ -833,7 +836,7 @@ $('#bkI').addEventListener('click',()=>{try{const o=JSON.parse($('#bk').value);i
 false&&$('#exR').addEventListener('click',()=>{S.tasks=S.tasks.filter(x=>!x.ex);S.fixed=S.fixed.filter(x=>!x.ex);S.routines=S.routines.filter(x=>!x.ex);S.weekly=(S.weekly||[]).filter(x=>!x.ex);S.sleep=S.sleep.filter(x=>!x.ex);$('#bkMsg').textContent='Example data removed.';save()});
 
 setRO(true);render();
-{let lastMin=-1,lastDay=today();const tick=()=>{const n=kNow();let h=n.getHours(),ap=h<12?'AM':'PM';h=h%12||12;$('#clk').innerHTML=`${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())}<span class="ap">${ap}</span>`;
+{let lastMin=-1,lastDay=today();const tick=()=>{const n=kNow();let h=n.getHours(),ap=h<12?'AM':'PM';h=h%12||12;$('#clk').innerHTML=`<span class="ap">${ap}</span><span class="lcd" aria-label="${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())} ${ap}"><span class="gh" aria-hidden="true">88:88:88</span><span class="on">${h<10?'!':''}${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())}</span></span>`;
  $('#clkW').textContent=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][n.getDay()];$('#clkD').textContent=`${['January','February','March','April','May','June','July','August','September','October','November','December'][n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;$('#clkZ').textContent=tzName(KTZ());
  const m=n.getMinutes();if(m!==lastMin){const first=lastMin<0;lastMin=m;const busy=ED||adjId||(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));if(!first&&!busy&&(m%5===0||today()!==lastDay)){lastDay=today();render()}}};tick();setInterval(tick,1000)}
 (async()=>{try{TOKEN=localStorage.getItem('kp_tok')||sessionStorage.getItem('kp_tok')||''}catch(e){}
