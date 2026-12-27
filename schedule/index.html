@@ -66,7 +66,7 @@ a.nlink{color:light-dark(rgb(0,0,255),#9db4ff);text-decoration:underline;text-un
 .nterm:focus-visible{outline:2px solid var(--or)}
 #termPop{position:fixed;z-index:60;max-width:300px;padding:10px 12px;border-radius:10px;background:var(--bg);color:var(--ink);border:1px solid var(--rule);box-shadow:0 10px 28px rgba(10,14,30,.22);font-size:13px;line-height:1.45;font-style:normal;pointer-events:auto}
 #termPop.hide{display:none}#termPop b{display:block;color:light-dark(#0b7a32,#5fd38a);margin-bottom:2px}
-#dictList li>span{flex:1 1 240px}#dictList .dm{display:block;color:var(--mut);font-size:13px}.hlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}.hlrow:not(:has(>:not(.hide))){display:none}.hlrow .wwid{margin:0}header .wrap>div{min-width:0}
+#dictList li>span{flex:1 1 240px}.dimp input[type=file]{font-size:13px;padding:6px 0;border:0;background:none}#dictList .dm{display:block;color:var(--mut);font-size:13px}.hlrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:8px}.hlrow:not(:has(>:not(.hide))){display:none}.hlrow .wwid{margin:0}header .wrap>div{min-width:0}
 @media(max-width:600px){.hlrow{gap:6px}.hlrow .wwid{width:auto;justify-content:flex-start;gap:4px 8px;padding:6px 10px;font-size:11px;border-radius:10px}.hlrow .wwid b{font-size:12.5px}.hlrow .wwid .sm{min-height:24px;padding:1px 8px;font-size:11px}.hlrow .wwid a,.hlrow .wwid .wupd{font-size:11px}.hlrow .wwid .wsep{display:none}
 .clock{gap:6px 8px}.clock .face{gap:6px}.clock .face{flex-basis:100%}.clock .face .lcd{font-size:clamp(30px,11vw,46px)}.clock .face .ap{font-size:11px}.cchip{padding:4px 9px;font-size:12px}
 #hl2{font-size:16px}}.wwid b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums}.wwid i{font-style:normal;opacity:.8}.wsep{width:1px;height:16px;background:var(--rule)}.wspark{display:inline-flex;align-items:flex-end;gap:2px;height:18px;width:56px}.wspark i{flex:1;background:var(--co);border-radius:2px 2px 0 0;opacity:.85}.wwid .sm{min-height:28px;padding:2px 10px;font-size:12.5px}.wwid a{font-size:12.5px;color:var(--co)}.wupd{font-size:11px;opacity:.7}.wtab{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.wtab th{text-align:left;font-weight:600;color:var(--mut);font-size:12px;padding:4px 6px;border-bottom:1px solid var(--rule)}.wtab td{padding:4px 6px;border-bottom:1px solid var(--rule)}.wtab td:last-child{width:40%}.wtab i{display:block;height:8px;border-radius:4px;background:var(--co);min-width:2px}
@@ -212,7 +212,9 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
  <div></div></div></div>
 <div class="dtab" data-tab="history"><h3 style="margin:6px 0 0">History</h3><p class="sub">Logged hours, notes, sleep and one-offs, by month and day.</p><ul class="list hist" id="histList"></ul><div class="dsec"><details><summary id="doneSum">Done</summary><ul class="list" id="doneList"></ul></details></div></div>
 <div class="dtab" data-tab="dict"><h3 style="margin:6px 0 0">Dictionary</h3><p class="sub">Words here turn green in notes. Hover or tap one to see what it means. Web links in notes turn blue on their own.</p>
-<form id="dictF" class="dsec"><div class="row"><label>Word or name<input id="dT" required maxlength="60" style="width:200px"></label><label style="flex:1 1 260px">What it means<input id="dM" required maxlength="400"></label><button id="dB">Add</button><button type="button" class="ghost hide" id="dX">Cancel</button></div><p class="note" id="dMsg"></p></form>
+<form id="dictF" class="dsec"><div class="row"><label>Word or name<input id="dT" required maxlength="60" style="width:200px"></label><label style="flex:1 1 260px">What it means<input id="dM" required maxlength="400"></label><button id="dB">Add</button><button type="button" class="ghost hide" id="dX">Cancel</button></div>
+<div class="row" style="margin-top:10px;align-items:center"><label class="dimp">Import a file (CSV, TXT, XLS, XLSX)<input type="file" id="dF" accept=".csv,.tsv,.txt,.xls,.xlsx,text/csv,text/plain"></label><button type="button" class="ghost" id="dE">Download as CSV</button></div>
+<p class="note">One word per row: the word in the first column, its meaning in the second. In a .txt file, put "word: meaning" on each line. A word already in the dictionary gets the new meaning.</p><p class="note" id="dMsg" aria-live="polite"></p></form>
 <ul class="list" id="dictList"></ul></div>
 <div class="dtab" data-tab="setup">
 <p class="note ro-only">Everything behind the plate. Changes need the password.</p>
@@ -877,6 +879,28 @@ $('#dictF').addEventListener('submit',e=>{e.preventDefault();if(RO)return;const 
  const dup=S.terms.find(x=>x.term.toLowerCase()===term.toLowerCase()&&x.id!==DEDIT);if(dup){$('#dMsg').textContent=`"${dup.term}" is already in the dictionary.`;return}
  if(DEDIT){const t=S.terms.find(x=>x.id===DEDIT);if(t){t.term=term;t.meaning=meaning}}else S.terms.push({id:uid(),term,meaning});
  DEDIT=null;$('#dT').value='';$('#dM').value='';$('#dB').textContent='Add';$('#dX').classList.add('hide');$('#dMsg').textContent='';save()});
+function parseCSV(t,sep){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];
+ if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+ else if(c==='"'&&f==='')q=true;else if(c===sep){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=c}
+ if(f!==''||row.length){row.push(f);R.push(row)}return R}
+function rowsFromText(t,name){t=t.replace(/^\uFEFF/,'');const ext=(name.split('.').pop()||'').toLowerCase(),first=t.split(/\r?\n/).find(l=>l.trim())||'';
+ if(ext==='tsv'||first.includes('\t'))return parseCSV(t,'\t');
+ if(ext==='csv')return parseCSV(t,',');
+ return t.split(/\r?\n/).map(l=>{const m=l.match(/^\s*([^:=\t]+?)\s*(?::|=|\s+-\s+)\s*(.+)$/);return m?[m[1],m[2]]:(l.includes(',')?parseCSV(l,',')[0]:[l])})}
+let XLSXP=null;const loadXLSX=()=>XLSXP=XLSXP||new Promise((ok,no)=>{if(window.XLSX)return ok(window.XLSX);const sc=document.createElement('script');sc.src='vendor/xlsx.full.min.js';sc.onload=()=>ok(window.XLSX);sc.onerror=()=>{XLSXP=null;no(new Error('load'))};document.head.appendChild(sc)});
+function mergeTerms(rows){S.terms=S.terms||[];let add=0,upd=0,skip=0;
+ rows=rows.map(r=>(r||[]).map(c=>String(c??'').trim())).filter(r=>r.some(Boolean));
+ if(rows.length&&/^(word|term|name|words|terms)$/i.test(rows[0][0]||'')&&/mean|desc|defin|context/i.test(rows[0][1]||''))rows.shift();
+ for(const r of rows){const term=(r[0]||'').slice(0,60),meaning=r.slice(1).filter(Boolean).join(', ').slice(0,400);if(!term||!meaning){skip++;continue}
+  const ex=S.terms.find(x=>x.term.toLowerCase()===term.toLowerCase());if(ex){if(ex.meaning!==meaning){ex.meaning=meaning;upd++}else skip++}else{S.terms.push({id:uid(),term,meaning});add++}}
+ return{add,upd,skip}}
+$('#dF').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||RO)return;const ext=(f.name.split('.').pop()||'').toLowerCase();$('#dMsg').textContent='Reading '+f.name+'…';
+ try{let rows;if(ext==='xls'||ext==='xlsx'){const X=await loadXLSX(),wb=X.read(await f.arrayBuffer(),{type:'array'});rows=X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:false})}
+  else rows=rowsFromText(await f.text(),f.name);
+  const r=mergeTerms(rows);$('#dMsg').textContent=`${f.name}: ${r.add} added, ${r.upd} updated${r.skip?`, ${r.skip} skipped (blank, no meaning, or unchanged)`:''}.`;if(r.add||r.upd)save()}
+ catch(err){$('#dMsg').textContent=ext.startsWith('xls')?'Could not read that spreadsheet. Save it as CSV and try again.':'Could not read that file.'}});
+$('#dE').addEventListener('click',()=>{const q=v=>/[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v,L=[...(S.terms||[])].sort((a,b)=>a.term.localeCompare(b.term));
+ const csv='\uFEFFword,meaning\r\n'+L.map(t=>q(t.term)+','+q(t.meaning)).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='kp-dictionary.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
 $('#dX').addEventListener('click',()=>{DEDIT=null;$('#dT').value='';$('#dM').value='';$('#dB').textContent='Add';$('#dX').classList.add('hide')});
 $('#dictList').addEventListener('click',e=>{if(RO)return;const ed=e.target.closest('[data-de]'),dl=e.target.closest('[data-dd]');
  if(ed){const t=(S.terms||[]).find(x=>x.id===ed.dataset.de);if(!t)return;DEDIT=t.id;$('#dT').value=t.term;$('#dM').value=t.meaning;$('#dB').textContent='Save';$('#dX').classList.remove('hide');$('#dT').focus()}
