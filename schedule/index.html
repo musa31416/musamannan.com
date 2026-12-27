@@ -28,12 +28,11 @@ h1{font-size:clamp(32px,5vw,50px)}
 .sub{color:var(--mut);margin:6px 0 0}
 header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
 #save{font-size:13px;color:var(--mut)}
-@font-face{font-family:DSEG7;src:url(fonts/DSEG7Classic-Italic.woff2) format('woff2');font-display:swap}
-.clock .face{position:relative;display:inline-flex;align-items:flex-end;gap:10px;color:var(--ink);font-weight:400;line-height:1;white-space:nowrap}
-.clock .face .ap{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;align-self:center;margin-bottom:-.6em}
-.clock .face .lcd{position:relative;font:clamp(32px,5vw,50px)/1 DSEG7,'Source Serif 4',monospace}
-.clock .face .lcd .gh{position:absolute;inset:0;opacity:.1}
-.clock .face .lcd .on{position:relative}
+@font-face{font-family:DSEG7;src:url(fonts/DSEG7Classic-Bold.woff2) format('woff2');font-weight:700;font-display:swap}
+.clock .face{display:inline-flex;align-items:flex-start;gap:8px;color:var(--ink);line-height:1;white-space:nowrap}
+.clock .face .ap{font:700 13px/1 Inter,system-ui,sans-serif;letter-spacing:.06em;margin-top:2px}
+.clock .face .lcd{display:inline-flex;align-items:flex-end;gap:.12em;font:700 clamp(32px,5vw,50px)/1 DSEG7,'Source Serif 4',monospace}
+.clock .face .lcd .ss{font-size:.5em;margin-left:.1em}
 .cchip{display:inline-block;padding:6px 11px;border-radius:7px;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap}
 .cchip.cw{background:var(--co);color:#fff}
 .cchip.cd{background:light-dark(#fdeedd,#3a2714);color:light-dark(#9a4806,#f6b46c)}
@@ -920,7 +919,7 @@ $('#dictList').addEventListener('click',e=>{if(RO)return;const ed=e.target.close
  if(ed){const t=(S.terms||[]).find(x=>x.id===ed.dataset.de);if(!t)return;DEDIT=t.id;$('#dT').value=t.term;$('#dM').value=t.meaning;$('#dB').textContent='Save';$('#dX').classList.remove('hide');$('#dT').focus()}
  if(dl){if(dl.dataset.sure){S.terms=S.terms.filter(x=>x.id!==dl.dataset.dd);save()}else{dl.dataset.sure=1;dl.textContent='Delete for good?';dl.classList.add('warn')}}});
 setRO(true);render();
-{let lastMin=-1,lastDay=today();const tick=()=>{const n=kNow();let h=n.getHours(),ap=h<12?'AM':'PM';h=h%12||12;$('#clk').innerHTML=`<span class="ap">${ap}</span><span class="lcd" aria-label="${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())} ${ap}"><span class="gh" aria-hidden="true">88:88:88</span><span class="on">${h<10?'!':''}${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())}</span></span>`;
+{let lastMin=-1,lastDay=today();const tick=()=>{const n=kNow();let h=n.getHours(),ap=h<12?'AM':'PM';h=h%12||12;$('#clk').innerHTML=`<span class="ap">${ap}</span><span class="lcd" aria-label="${h}:${pad(n.getMinutes())}:${pad(n.getSeconds())} ${ap}"><span aria-hidden="true">${h}:${pad(n.getMinutes())}</span><span class="ss" aria-hidden="true">${pad(n.getSeconds())}</span></span>`;
  $('#clkW').textContent=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][n.getDay()];$('#clkD').textContent=`${['January','February','March','April','May','June','July','August','September','October','November','December'][n.getMonth()]} ${n.getDate()}, ${n.getFullYear()}`;$('#clkZ').textContent=tzName(KTZ());
  const m=n.getMinutes();if(m!==lastMin){const first=lastMin<0;lastMin=m;const busy=ED||adjId||(document.activeElement&&/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName));if(!first&&!busy&&(m%5===0||today()!==lastDay)){lastDay=today();render()}}};tick();setInterval(tick,1000)}
 (async()=>{try{TOKEN=localStorage.getItem('kp_tok')||sessionStorage.getItem('kp_tok')||''}catch(e){}
